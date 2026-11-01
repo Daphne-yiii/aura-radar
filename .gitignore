@@ -1,0 +1,19 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# ---- Secrets (paid-tier API keys) ----
+.env
+.env.*
+!.env.example
+
+# ---- Build output (regenerate with PyInstaller, ~27 MB) ----
+build/
+dist/
+
+# ---- Runtime logs ----
+*.log
+data/state.json.tmp

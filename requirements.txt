@@ -1,0 +1,8 @@
+flask>=3.0
+feedparser>=6.0
+requests>=2.31
+python-dotenv>=1.0
+beautifulsoup4>=4.12
+# Trend Hunter collector (Sep 2026): impersonates a real Chrome TLS
+# signature so the WAF lets the request through.
+curl_cffi>=0.16

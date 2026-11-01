@@ -1,0 +1,8 @@
+# Aura Radar — desktop launcher dependencies
+# Use only when you want to run the dashboard as a native window.
+# pip install -r requirements-desktop.txt
+
+pywebview>=6.0  # native OS window wrapping Edge WebView2 / WKWebView / WebKitGTK
+# pywin32 is needed by pywebview on Windows for window/icon handling;
+# the installer pulls it transitively, listed here for clarity.
+pywin32>=306; sys_platform == "win32"

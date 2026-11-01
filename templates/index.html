@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aura Radar — Beauty &amp; Personal Care Trend Intelligence</title>
+<link rel="icon" href="{{ url_for('static', filename='img/favicon.ico') }}?v=13" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='img/favicon.png') }}?v=13">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='img/logo-180.png') }}?v=13">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=15">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark"><img src="{{ url_for('static', filename='img/logo.png') }}?v=13" alt="Beauty"></div>
+    <div>
+      <h1>Aura <span>Radar</span></h1>
+      <p>Real-time beauty &amp; personal care trend intelligence</p>
+    </div>
+  </div>
+  <div class="topbar-controls">
+    <div class="refresh-meta" id="refreshMeta">loading…</div>
+    <button class="btn-refresh" id="btnRefresh" title="Refresh all sources">
+      <span class="spin" id="refreshIcon">⟳</span> Refresh
+    </button>
+  </div>
+</header>
+
+<nav class="controls">
+  <div class="selects">
+    <label>Month
+      <select id="monthSelect"><option value="ALL">All months</option></select>
+    </label>
+    <label>Search
+      <input id="searchInput" type="search" placeholder="e.g. lip stain, longevity…">
+    </label>
+  </div>
+  <div class="tabs" id="regionTabs">
+    <button data-region="ALL" class="active">All Regions</button>
+    <button data-region="USA">USA</button>
+    <button data-region="EU">Europe</button>
+    <button data-region="APAC">Asia-Pacific</button>
+    <button data-region="GLOBAL">Global</button>
+  </div>
+</nav>
+
+<!-- ====================== BEAUTY CONSUMER INSIGHTS ====================== -->
+{% set ins = insights or {} %}
+{% if ins.hero_stats %}
+<section class="insights" id="consumerPulse">
+  <div class="insights-head">
+    <div>
+      <p class="eyebrow insights-kicker">Beauty Consumer Pulse</p>
+      <h2 class="insights-title">{{ ins.section_title }}</h2>
+      <p class="insights-sub">{{ ins.subtitle }}</p>
+    </div>
+    <div class="insights-meta">
+      <span class="meta-pill">Updated {{ ins.last_refreshed }}</span>
+      <span class="meta-pill">{{ ins.sources|length }} sources</span>
+    </div>
+  </div>
+
+  <div class="insights-hero">
+    {% for s in ins.hero_stats %}
+    <div class="insight-stat">
+      <div class="insight-stat-v">{{ s.value }}</div>
+      <div class="insight-stat-l">{{ s.label }}</div>
+      {% if s.sublabel %}<div class="insight-stat-sub">{{ s.sublabel }}</div>{% endif %}
+      <div class="insight-stat-src">{{ s.source }}</div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="insights-grid">
+    <div class="insight-panel">
+      <div class="insight-panel-head">
+        <h3>Top Pain Points</h3>
+        <p class="insight-hint">What consumers are wrestling with in beauty decisions</p>
+      </div>
+      <ul class="bars">
+        {% for p in ins.pain_points %}
+        {% set w = 60 if p.tier == 'top3' else (35 if p.tier == 'rising' else (p.value / 70.0 * 100) if p.value else 0) %}
+        {% set cls = '' if p.tier == 'num' else (' bar-tier-top3' if p.tier == 'top3' else ' bar-tier-rising') %}
+        <li class="bar">
+          <span class="bar-rank">#{{ p.rank }}</span>
+          <span class="bar-label" title="{{ p.evidence }}">{{ p.label }}</span>
+          <span class="bar-track"><span class="bar-fill{{ cls }}" style="width: {{ '%0.2f'|format(w) }}%"></span></span>
+          <span class="bar-value">
+            {% if p.value is not none %}{{ '%g'|format(p.value) }}%
+            {% else %}<em class="bar-tier-lbl">{{ 'Top 3' if p.tier == 'top3' else 'Rising' }}</em>{% endif %}
+          </span>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="insight-panel">
+      <div class="insight-panel-head">
+        <h3>Demand Evolution · 2020 → 2026</h3>
+        <p class="insight-hint">Theme heat scale: 1 = niche · 5 = mainstream</p>
+      </div>
+      <table class="heatmap">
+        <thead>
+          <tr>
+            <th class="h-theme"></th>
+            <th>2020</th><th>2021</th><th>2022</th>
+            <th>2023</th><th>2024</th><th>2025</th><th>2026</th>
+            <th class="h-trend">Trajectory</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for d in ins.demand_themes %}
+          <tr>
+            <th class="h-theme">{{ d.theme }}</th>
+            {% for v in d.trajectory %}
+            <td class="h-cell h{{ v }}">{{ v }}</td>
+            {% endfor %}
+            <td class="h-trend">{{ d.tagline }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="insights-cards">
+    {% for c in ins.evidence_cards %}
+    <article class="insight-card">
+      <h4 class="insight-card-title">{{ c.title }}</h4>
+      <p class="insight-card-lead">{{ c.lead }}</p>
+      <p class="insight-card-body">{{ c.body }}</p>
+      <p class="insight-card-impl"><strong>Opportunity</strong> · {{ c.implication }}</p>
+      <p class="insight-card-src">{{ c.source }}</p>
+    </article>
+    {% endfor %}
+  </div>
+
+  <details class="insights-sources">
+    <summary>Sources & methodology · {{ ins.sources|length }} authoritative reports</summary>
+    <div class="insights-sources-body">
+      <p class="insights-method">{{ ins.methodology }}</p>
+      <ol class="source-list">
+        {% for s in ins.sources %}
+        <li><a href="{{ s.url }}" target="_blank" rel="noopener noreferrer">{{ s.name }}</a></li>
+        {% endfor %}
+      </ol>
+    </div>
+  </details>
+</section>
+{% endif %}
+
+<!-- ====================== CONSUMER PERSONAS (SEGMENTS) ====================== -->
+{% set ps = personas or {} %}
+{% if ps.personas %}
+<section class="personas" id="consumerPersonas">
+  <div class="personas-head">
+    <div>
+      <p class="eyebrow personas-kicker">Consumer Personas</p>
+      <h2 class="personas-title">{{ ps.section_title }}</h2>
+      <p class="personas-sub">{{ ps.subtitle }}</p>
+    </div>
+    <div class="personas-meta">
+      <span class="meta-pill">Updated {{ ps.last_refreshed }}</span>
+      <span class="meta-pill">{{ ps.personas|length }} personas</span>
+      <span class="meta-pill">{{ ps.sources|length }} sources</span>
+    </div>
+  </div>
+
+  <div class="personas-stats">
+    {% for s in ps.persona_stats %}
+    <div class="persona-stat">
+      <div class="persona-stat-v">{{ s.value }}</div>
+      <div class="persona-stat-l">{{ s.label }}</div>
+      {% if s.sublabel %}<div class="persona-stat-sub">{{ s.sublabel }}</div>{% endif %}
+      <div class="persona-stat-src">{{ s.source }}</div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="persona-cards">
+    {% for p in ps.personas %}
+    {% set roman = ['I', 'II', 'III', 'IV'][loop.index0] if loop.index0 < 4 else loop.index|string %}
+    <article class="persona-card persona-{{ p.id }}">
+      <header class="persona-card-head">
+        <div class="persona-num">{{ roman }}</div>
+        <div class="persona-id">
+          <div class="persona-tag-{{ p.id }}">
+            <span class="persona-tag-en">{{ p.tag_en }}</span>
+            <span class="persona-tag-zh">{{ p.tag_zh }}</span>
+          </div>
+          <h3 class="persona-label">{{ p.label }}</h3>
+          <p class="persona-age">{{ p.age_range }}</p>
+        </div>
+        <div class="persona-headline">
+          <div class="persona-headline-v">{{ p.headline_stat.value }}</div>
+          <div class="persona-headline-l">{{ p.headline_stat.label }}</div>
+        </div>
+      </header>
+
+      <p class="persona-def">{{ p.definition }}</p>
+
+      <div class="persona-grid">
+        <div class="persona-col">
+          <h5 class="persona-col-title">Defining behaviours</h5>
+          <ul class="persona-behaviors">
+            {% for b in p.behaviors %}
+            <li>{{ b }}</li>
+            {% endfor %}
+          </ul>
+          <h5 class="persona-col-title">Top categories</h5>
+          <div class="persona-chips">
+            {% for c in p.hot_categories %}
+            <span class="persona-chip">{{ c }}</span>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="persona-col">
+          <h5 class="persona-col-title">Trends to watch</h5>
+          <ol class="persona-watch">
+            {% for w in p.watch %}
+            <li class="persona-watch-item">
+              <span class="persona-watch-t">{{ w.trend }}</span>
+              <span class="persona-watch-e">{{ w.evidence }}</span>
+              <span class="persona-watch-s">— {{ w.source }}</span>
+            </li>
+            {% endfor %}
+          </ol>
+        </div>
+      </div>
+
+      <blockquote class="persona-voice">
+        <span class="persona-voice-q">“{{ p.voice }}”</span>
+        <cite class="persona-voice-c">— {{ p.voice_attr }}</cite>
+      </blockquote>
+
+      <p class="persona-source">Source: {{ p.source }}</p>
+    </article>
+    {% endfor %}
+  </div>
+
+  <div class="persona-matrix">
+    <div class="persona-matrix-head">
+      <h3>{{ ps.affinity_matrix.title }}</h3>
+      <p>{{ ps.affinity_matrix.subtitle }}</p>
+    </div>
+    <table class="affinity">
+      <thead>
+        <tr>
+          <th class="aff-cat"></th>
+          {% for p in ps.personas %}
+          <th class="aff-persona">
+            <span class="aff-persona-en">{{ p.tag_en }}</span>
+            <span class="aff-persona-zh">{{ p.label }}</span>
+          </th>
+          {% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in ps.affinity_matrix.matrix %}
+        <tr>
+          <th class="aff-cat">{{ row.category }}</th>
+          {% for p in ps.personas %}
+          {% set v = row[p.id] %}
+          <td class="aff-cell aff-{{ p.id }} h{{ v }}" title="{{ p.label }} · {{ v }}/5">
+            <span class="aff-dots">
+              {% for i in range(1, 6) %}
+              <span class="aff-dot{% if i <= v %} on{% endif %}"></span>
+              {% endfor %}
+            </span>
+            <span class="aff-v">{{ v }}</span>
+          </td>
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <details class="personas-sources">
+    <summary>Sources & methodology · {{ ps.sources|length }} authoritative reports</summary>
+    <div class="personas-sources-body">
+      <p class="personas-method">{{ ps.methodology }}</p>
+      <ol class="source-list">
+        {% for s in ps.sources %}
+        <li><a href="{{ s.url }}" target="_blank" rel="noopener noreferrer">{{ s.name }}</a></li>
+        {% endfor %}
+      </ol>
+    </div>
+  </details>
+</section>
+{% endif %}
+
+<!-- ============================ MONTHLY BRIEF ============================ -->
+<section class="brief" id="briefSection">
+  <div class="brief-head">
+    <div>
+      <p class="eyebrow" id="briefEyebrow">Monthly Brief</p>
+      <h2 id="briefTitle">This Month in Beauty</h2>
+    </div>
+    <div class="brief-stats" id="briefStats"></div>
+  </div>
+  <ol class="headline-list" id="headlineList"></ol>
+</section>
+
+<!-- ============================ REGION RADAR ============================= -->
+<section class="regions">
+  <p class="eyebrow">Regional Radar</p>
+  <h2>Trends by Market</h2>
+  <div class="region-grid" id="regionGrid"></div>
+</section>
+
+<!-- ============================ CATEGORY GRID ============================ -->
+<section class="catalog">
+  <div class="catalog-head">
+    <div>
+      <p class="eyebrow">Trend Catalog</p>
+      <h2>By Product Category</h2>
+    </div>
+    <div class="cat-chips" id="catChips"></div>
+  </div>
+  <div class="cat-strip" id="catStrip"></div>
+  <div class="trend-grid" id="trendGrid"></div>
+  <div class="empty" id="emptyState" hidden>No trends match these filters yet.</div>
+</section>
+
+<!-- ======================= QUARTERLY TOP 10 PRODUCTS ===================== -->
+<section class="quarterly">
+  <div class="q-head">
+    <div>
+      <p class="eyebrow">Quarterly Retail Board</p>
+      <h2>Top 10 Bestselling Products</h2>
+      <p class="q-sub" id="qSub"></p>
+    </div>
+    <div class="q-ctrl">
+      <label>Quarter
+        <select id="qSelect"></select>
+      </label>
+      <div class="q-meta" id="qMeta"></div>
+    </div>
+  </div>
+
+  <div class="q-retailers" id="qRetailers"></div>
+
+  <div class="q-grid" id="qGrid"></div>
+</section>
+
+<footer class="foot">
+  <div class="legend" id="tierLegend"></div>
+  <div class="sources-note" id="sourcesNote"></div>
+  <p class="copy">Aura Radar · curated + live intelligence from Mintel · NielsenIQ · TikTok · Rednote · Allure · WWD · Trend Hunter · Google Trends · industry press</p>
+  <p class="copy">Quarterly Retail Board aggregates sell-through and review data across Amazon · Target · Walmart · Sephora · Ulta Beauty · Tmall · Taobao · JD.com. Product packshots are the real images published by each brand's official site.cial site (or Open Beauty Facts); every card credits its source and links to the retailer.</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/app.js') }}?v=13"></script>
+</body>
+</html>

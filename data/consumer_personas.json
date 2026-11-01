@@ -1,0 +1,125 @@
+{
+  "section_title": "Consumer Personas",
+  "subtitle": "How three core segments actually behave in beauty — baseline 2025-2026",
+  "last_refreshed": "2026-09-23",
+  "methodology": "This panel synthesises 10 industry reports and consumer studies from 2024-2026 (Grand View Research / Future Market Insights / Cosmetics Business / Cosmetics China Agency / Razorfish Gen Alpha / Attest Gen Z Beauty 2026 / Tinuiti Beauty Marketing 2025 / NielsenIQ Beauty Across Generations / CNBC / The Kit Sephora Kids / Clinique 2026). Matrix heat is editorially scored from purchase frequency, basket size, brand volume and social buzz (1 = low · 5 = core buying power).",
+  "persona_stats": [
+    { "value": "51%",   "label": "Gen Alpha beauty & skincare penetration",        "sublabel": "Razorfish study: Gen Alpha beauty/skincare usage",       "source": "Razorfish Gen Alpha" },
+    { "value": "$1.5B", "label": "Menopause skincare 2026 market size",      "sublabel": "~15% growth vs. 2025 ($1.3B)",                "source": "Grand View Research 2026" },
+    { "value": "$19.2B","label": "Global men's skincare 2026",             "sublabel": "Projected $52.1B by 2036 · 10.5% CAGR",            "source": "Future Market Insights 2026" },
+    { "value": "¥21.3B","label": "China men's skincare 2025",             "sublabel": "Gen Z + KOLs push it into mainstream growth",          "source": "Cosmetics China Agency 2026" },
+    { "value": "$67.8B","label": "Global men's grooming 2026",             "sublabel": ">7% YoY · shaving + skincare + fragrance",       "source": "Cosmetics Business 2026" },
+    { "value": "69.8%", "label": "China hair loss before age 30",          "sublabel": "Scalp & anti-hairfall now core for both 30+ and 50+",        "source": "Proya x CAS Shanghai Institute of Nutrition & Health, 《2026 China Skin Health White Paper》" }
+  ],
+  "personas": [
+    {
+      "id": "genz",
+      "tag_zh": "Digital natives · TikTok-first",
+      "tag_en": "Gen Z + Gen Alpha",
+      "label": "Younger generation",
+      "age_range": "Gen Z 14-29 · Gen Alpha 1-15",
+      "headline_stat": { "value": "51%", "label": "Gen Alpha beauty & skincare penetration" },
+      "definition": "The first beauty-consumer cohort raised entirely inside TikTok / Rednote / Instagram Reels. Gen Z drives 'skinimalism', the ingredient-savvy mindset, and 'fragrance as personality'; Gen Alpha starts full routines at 8-10, as the Sephora Kids phenomenon sweeps North America and APAC.",
+      "behaviors": [
+        "TikTok / Rednote drive discovery — viral products sell out within 24-48h",
+        "Skinimalism: a 3-5 step routine replaces the classic 10+ step K-beauty layering",
+        "Ingredient-savvy: reads INCI, checks patent origin, ingredient source and concentration",
+        "Fragrance as mood: multiple scents per person — vanilla girl / strawberry / coffee / bookish",
+        "Sceptical of 'clean' labels; demands verifiable clinical data",
+        "Gen Alpha starts early: skincare at 8-10, with 'Sephora Kids' buying anti-ageing products"
+      ],
+      "hot_categories": ["Light skincare", "Fragrance", "Lip & cheek tint", "Body mist", "Sun care"],
+      "watch": [
+        { "trend": "Skinimalism · less is more",   "evidence": "The 10+ step K-beauty routine collapses to 3-5 steps, led by Gen Z", "source": "Vancouver Laser / Nanoflower 2025" },
+        { "trend": "Sephora Kids · premature anti-ageing",  "evidence": "Under-10s buying retinoids — dermatologists issue public warnings",  "source": "CBS News 2025 / The Kit 2024" },
+        { "trend": "De-influencing · anti-haul","evidence": "TikTok 'do not buy' videos triple the buzz on some products",     "source": "Attest Gen Z Beauty 2026" },
+        { "trend": "Fragrance wardrobe · scent rotation","evidence": "5-10 bottles per person, rotated by mood and occasion",                "source": "Mintel Gen Z 2026" }
+      ],
+      "voice": "They look up things on Sephora or ask Alexa.",
+      "voice_attr": "Tara Tersigni on Sephora Kids, The Kit 2024",
+      "source": "Attest Gen Z 2026 + Tinuiti Beauty 2025 + Razorfish Gen Alpha + NielsenIQ Beauty Across Generations"
+    },
+    {
+      "id": "mature",
+      "tag_zh": "Pro-age · Skin Longevity",
+      "tag_en": "Mature 50+",
+      "label": "Mature 50+",
+      "age_range": "50+ · with a 40+ perimenopausal sub-segment",
+      "headline_stat": { "value": "$1.5B", "label": "Menopause skincare 2026 market size" },
+      "definition": "Late boomers and the tail of Gen X. Navigating perimenopausal and menopausal hormonal shifts, they have spun up menopause skincare as its own category. The narrative moves from 'anti-ageing' to 'skin longevity', favouring derm-cosmetics and peptide/biotech actives.",
+      "behaviors": [
+        "Pro-age replaces anti-age: embrace ageing, pursue 'healthy skin lifespan'",
+        "High basket size: $50-200 per order, though less frequent than younger cohorts",
+        "Values clinical evidence: prefers 'dermatologist-tested' and derm co-created labels",
+        "Layered needs: barrier + antioxidant + anti-glycation + anti-inflammatory",
+        "Scalp and anti-hairfall become core needs (69.8% of Chinese hair loss starts before 30)",
+        "Physical retail still matters: in-store testing and counter advice beat pure e-commerce"
+      ],
+      "hot_categories": ["Barrier cream", "Retinal / Retinol", "Peptide serum", "Neck & eye", "Hair density"],
+      "watch": [
+        { "trend": "Skin longevity goes mainstream",     "evidence": "Antioxidant + anti-glycation + anti-inflammatory replace the 'erase wrinkles' story",       "source": "Coptis Longevity Beauty 2026" },
+        { "trend": "Menopause as a dedicated category",         "evidence": "$1.3B (2025) → $1.5B (2026), per Grand View",      "source": "Grand View Research 2026" },
+        { "trend": "Quiet Beauty · understated luxury",   "evidence": "Matte packaging, restrained claims and desaturated palettes replace loud anti-ageing", "source": "Future Market Insights 2026" },
+        { "trend": "Peptides & biotech",         "evidence": "Peptides, growth factors and exosomes see peak acceptance among 50+",       "source": "Net-a-Porter 2026 / Clinique 2026" }
+      ],
+      "voice": "70% of consumers face efficacy vs safety dilemma — want anti-aging but fear irritation.",
+      "voice_attr": "Clinique, 《2026 Sensitive-Skin Calm-Healing White Paper》",
+      "source": "Grand View Research 2026 + Future Market Insights + Clinique 2026 + McKinsey"
+    },
+    {
+      "id": "male",
+      "tag_zh": "Mainstreaming · Simplified",
+      "tag_en": "Men's Grooming",
+      "label": "Men",
+      "age_range": "All ages · Gen Z men growing fastest",
+      "headline_stat": { "value": "$67.8B", "label": "Global men's grooming 2026 market size" },
+      "definition": "Gen Z men are the inflection point, moving from one-off purchases to a full routine (cleanser + serum + moisturiser + SPF + fragrance). Tier 1/2 Chinese cities lead a ¥21.3B market (2025). Fragrance is often the entry ticket that expands into skincare.",
+      "behaviors": [
+        "One-off buys become a full routine (cleanser + serum + moisturiser + SPF)",
+        "Gen Z men are the most aggressive: skincare + base makeup + fragrance in one basket",
+        "Simplified story: 3-step kits with gender-neutral packaging",
+        "High repeat rate: daily shaving and cleansing drive stronger brand loyalty than women's",
+        "Tier 1/2 Chinese cities lead a ¥21.3B market (2025)",
+        "Fragrance as the entry ticket: the first bottle leads into skincare"
+      ],
+      "hot_categories": ["Cleanser", "Moisturizer", "Sunscreen", "Beard oil/wax", "Fragrance"],
+      "watch": [
+        { "trend": "Global men's grooming at $67.8B",        "evidence": ">7% YoY in 2026, powered by fragrance + skincare + shaving",     "source": "Cosmetics Business 2026" },
+        { "trend": "Beard care becomes its own category",      "evidence": "$4.2B (2026) → $5.7B (2030), 7.7% CAGR",            "source": "Grand View Research 2024-2030" },
+        { "trend": "Men's beauty goes mainstream in China",         "evidence": "¥21.3B (2025); Gen Z + KOLs push it into mainstream growth",     "source": "Cosmetics China Agency 2026" },
+        { "trend": "Gender-fluid · unisex packaging", "evidence": "Unisex formulas and neutral design replace the pink/blue split",           "source": "Mintel / McKinsey 2025" }
+      ],
+      "voice": "This is no longer niche. Men are forming routines.",
+      "voice_attr": "Linda Dang, Sukoshi CEO · CNBC 2026",
+      "source": "Cosmetics Business 2026 + Grand View Research + Cosmetics China Agency 2026 + FMI + CNBC"
+    }
+  ],
+  "affinity_matrix": {
+    "title": "Category x persona heat matrix",
+    "subtitle": "Relative purchase appeal of each category by persona · 1 = low · 5 = core buying power",
+    "categories": ["Skincare", "Makeup", "Fragrance", "Hair/Scalp", "Body", "Tools/Devices"],
+    "matrix": [
+      { "category": "Skincare",      "genz": 5, "mature": 5, "male": 4 },
+      { "category": "Makeup",        "genz": 3, "mature": 2, "male": 2 },
+      { "category": "Fragrance",     "genz": 5, "mature": 3, "male": 4 },
+      { "category": "Hair/Scalp",    "genz": 3, "mature": 5, "male": 4 },
+      { "category": "Body",          "genz": 4, "mature": 3, "male": 2 },
+      { "category": "Tools/Devices", "genz": 2, "mature": 3, "male": 3 }
+    ]
+  },
+  "sources": [
+    { "name": "Grand View Research《Menopause Skin Care Market Report 2026-2033》",                       "url": "https://www.grandviewresearch.com/industry-analysis/menopause-skin-care-market-report" },
+    { "name": "Grand View Research《Beard Care Products Market Report 2024-2030》",                         "url": "https://www.grandviewresearch.com/industry-analysis/beard-care-products-market" },
+    { "name": "Future Market Insights《Men's Skincare Products Market 2026-2036》",                        "url": "https://www.futuremarketinsights.com/reports/mens-skincare-products-market" },
+    { "name": "Cosmetics Business《Momentum in Men's Grooming (2026)》",                                    "url": "https://www.cosmeticsbusiness.com/" },
+    { "name": "Cosmetics China Agency《Men's Cosmetics Market in China: 2026 Snapshot》",                   "url": "https://cosmeticschinaagency.com/mens-cosmetics-taking-china/" },
+    { "name": "Attest《Gen Z Beauty Trends 2025: Authenticity, Inclusivity》",                              "url": "https://www.askattest.com/blog/research/gen-z-beauty-trends" },
+    { "name": "Tinuiti《2025 Beauty Marketing Study: How Gen Z is reshaping beauty shopping》",              "url": "https://www.gcimagazine.com/consumers-markets/news/22936010/consumer-survey-how-gen-z-and-new-technologies-are-reshaping-beauty-shopping-trends" },
+    { "name": "Razorfish《Growing Up Beautiful: How Gen Alpha is Reshaping Beauty》",                       "url": "http://www.spcexpo.com.cn/eng/news.asp?id=1636" },
+    { "name": "NielsenIQ《Beauty Behavior Through the Generations (2024)》",                                "url": "https://nielseniq.com/global/en/insights/commentary/2024/navigating-beauty-trends-across-generations-a-glimpse-into-our-latest-report/" },
+    { "name": "CBS News《Sephora Kids investigation: California lawmakers kill bill (2025)》",               "url": "https://www.cbsnews.com/news/california-sephora-kids-bill-skincare-concerns/" },
+    { "name": "The Kit《Sephora Kids: How Moms are Dealing with Tween Skincare Fervor》",                    "url": "https://thekit.ca/beauty/sephora-kids-how-moms-are-dealing/" },
+    { "name": "Clinique x Estée Lauder, 《2026 Sensitive-Skin Calm-Healing White Paper》",                                              "url": "https://k.sina.com.cn/article_7746407306_1cdb8cb8a00102y9qe.html" },
+    { "name": "Coptis《Longevity Beauty 2026》",                                                            "url": "https://www.coptis.com/resources/longevity-beauty/" }
+  ]
+}
