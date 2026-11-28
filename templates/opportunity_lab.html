@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product Opportunity Lab · Aura Radar</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/opportunity.css') }}">
+  <script defer src="{{ url_for('static', filename='js/opportunity.js') }}"></script>
+</head>
+<body>
+  <header class="lab-top"><a href="{{ url_for('index', category=workspace_category) }}">← Workspace overview</a><span>Product research</span></header>
+  <main class="lab-shell">
+    <h1>Product Opportunity Lab</h1>
+    <p class="lab-muted">Save your product brief, compare your target positioning, and explore an opportunity.</p>
+    <div class="lab-grid">
+      <section class="lab-panel" aria-labelledby="profile-heading">
+        <h2 id="profile-heading">Brand profile</h2>
+        <form id="brand-form">
+          <label>Brand name<input name="name" maxlength="80" required placeholder="e.g. Studio Bloom"></label>
+          <label>Target audience<input name="audience" maxlength="180" required placeholder="e.g. Sensitive-skin shoppers"></label>
+          <label>Product development brief<textarea name="brief" maxlength="1600" rows="4" required placeholder="Describe the product, benefit, and constraints."></textarea></label>
+          <label>Category<select name="category">
+            {% for value, label in categories.items() %}<option value="{{ value }}"{% if value == default_category %} selected{% endif %}>{{ label }}</option>{% endfor %}
+          </select></label>
+          <div class="lab-fields">
+            <label>Currency<select name="currency"><option>USD</option><option>CNY</option></select></label>
+            <label>Target price<input name="price" type="number" min=".01" max="100000" step=".01" required></label>
+            <label>Target rating / 5<input name="rating" type="number" min="1" max="5" step=".01" required></label>
+          </div>
+          <div class="lab-actions">
+            <button class="lab-button" id="save-profile">Save brand profile</button>
+          </div>
+          <p class="lab-status" id="profile-status" role="status"></p>
+          <p class="lab-muted lab-small">Saved to the database. Access is linked to this browser.</p>
+        </form>
+      </section>
+      <section class="lab-panel" aria-labelledby="map-heading">
+        <h2 id="map-heading">Brand positioning map</h2>
+        <p class="lab-muted" id="map-caption">Save a profile to plot your target against comparable products.</p>
+        <div id="lab-map"></div>
+      </section>
+      <section class="lab-panel lab-analysis" aria-labelledby="analysis-heading">
+        <h2 id="analysis-heading">Explore an opportunity</h2>
+        <div class="lab-actions">
+          <label>Analysis direction<select id="lab-direction">
+            <option value="needs">Consumer needs</option>
+            <option value="gaps">Market gaps</option>
+            <option value="concept">Product concept</option>
+          </select></label>
+          <button type="button" class="lab-button" id="generate-ai" disabled>Generate with AI</button>
+          <button type="button" class="lab-button lab-secondary" id="generate-preview" disabled>Run rules-based preview</button>
+        </div>
+        <p class="lab-muted lab-small" id="ai-availability">Checking AI configuration…</p>
+        <p class="lab-status" id="analysis-status" role="status"></p>
+        <div id="lab-result"></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -12,14 +12,70 @@
     { "value": "9.41%", "label": "Clean Beauty 2025-2035 CAGR",   "sublabel": "$173B → $426B",           "source": "Spherical Insights & Consulting" }
   ],
   "pain_points": [
-    { "rank": 1, "label": "Ingredient overload / hard-to-read INCI",     "value": 50.0, "tier": "num", "evidence": "50% of consumers cite 'overly complex, hard-to-understand ingredients' as their #1 purchase barrier", "source": "Liandanlu, 《2026 Sensitive-Skin Consumer Insight》" },
-    { "rank": 2, "label": "Forced efficacy-vs-safety choice",            "value": 70.0, "tier": "num", "evidence": "Want anti-ageing yet fear irritation; want brightening yet fear redness — forced to abandon high-end goals",         "source": "Clinique, 《2026 Sensitive-Skin Calm-Healing White Paper》" },
-    { "rank": 3, "label": "Sensitive skin / barrier damage",           "value": 36.1, "tier": "num", "evidence": "China self-reported sensitive-skin rate 36.1%, up 6.7 ppt YoY; absolute base > 200M people",    "source": "Proya x CAS Shanghai Institute of Nutrition & Health, 《2026 China Skin Health White Paper》" },
-    { "rank": 4, "label": "Few samples / fear of reaction",         "value": null, "tier": "top3", "evidence": "Second-biggest barrier for sensitive-skin buyers, driving the 'less is more' minimalist routine",     "source": "Liandanlu, 《2026 Sensitive-Skin Consumer Insight》" },
-    { "rank": 5, "label": "Claims vs. results mismatch",       "value": null, "tier": "top3", "evidence": "White-label overload + hyped claims have eroded trust",                       "source": "Liandanlu / Hangye Insight Net, 《2026 Consumer Selection White Paper》" },
-    { "rank": 6, "label": "Scalp / premature hair loss",           "value": 69.8, "tier": "num",  "evidence": "69.8% of pre-30 hair-loss sufferers; anti-hairfall care market expanding fast",        "source": "Proya x CAS Shanghai Institute of Nutrition & Health, 《2026 China Skin Health White Paper》" },
-    { "rank": 7, "label": "Hormonal skin concerns",       "value": null, "tier": "rising", "evidence": "Perimenopause, PCOS, and post-pubertal acne are the fastest-growing sub-segments",       "source": "McKinsey 2025 / Midi Health" },
-    { "rank": 8, "label": "Trust crisis / fake social buzz",  "value": null, "tier": "rising", "evidence": "'Persuading sceptical consumers' has become the industry's new mandate",              "source": "McKinsey, 《State of the Consumer 2025: When disruption becomes permanent》" }
+    {
+      "rank": 1, "label": "Ingredient overload / hard-to-read INCI", "value": 50.0, "tier": "num",
+      "evidence": "The existing research summary reports that 50% cited hard-to-understand ingredients as their top purchase barrier.",
+      "source": "Liandanlu, 《2026 Sensitive-Skin Consumer Insight》",
+      "source_ids": ["liandanlu-sensitive"],
+      "analysis": "Shoppers have to interpret unfamiliar ingredient names while deciding whether a formula will work for them. This is a purchase-friction signal from sensitive-skin research; the figure should not be generalized to all beauty shoppers.",
+      "marketing_direction": "Lead product pages with a plain-language ingredient guide: what each key ingredient does, who the formula is for, and where to read the full ingredient list. Test whether the guide improves comprehension and add-to-cart rates."
+    },
+    {
+      "rank": 2, "label": "Forced efficacy-vs-safety choice", "value": 70.0, "tier": "num",
+      "evidence": "The existing research summary reports that 70% felt caught between desired results and fear of irritation.",
+      "source": "Clinique, 《2026 Sensitive-Skin Calm-Healing White Paper》",
+      "source_ids": ["clinique-sensitive"],
+      "analysis": "The trade-off is not about a lack of interest in visible results. It is about whether the expected benefit is worth a possible reaction. The reported percentage describes a perceived trade-off, not a measured irritation rate.",
+      "marketing_direction": "Pair each substantiated performance claim with clear usage guidance and tolerability information. Test a gradual-start regimen against a results-only message."
+    },
+    {
+      "rank": 3, "label": "Sensitive skin / barrier damage", "value": 36.1, "tier": "num",
+      "evidence": "The existing research summary cites a 36.1% self-reported sensitive-skin rate in China, up 6.7 percentage points year over year.",
+      "source": "Proya x CAS Shanghai Institute of Nutrition & Health, 《2026 China Skin Health White Paper》",
+      "source_ids": ["proya-skin-health"],
+      "analysis": "Self-reported sensitivity describes how people experience their skin; it does not establish diagnosed barrier damage. Common triggers and routine complexity are useful segmentation hypotheses to test separately.",
+      "marketing_direction": "Position a short, barrier-support routine around the consumer's everyday triggers. Compare comfort and routine-adherence messaging, and avoid presenting self-reported sensitivity as a diagnosis."
+    },
+    {
+      "rank": 4, "label": "Few samples / fear of reaction", "value": null, "tier": "top3",
+      "evidence": "The existing research summary ranks concern about reactions among the top reported barriers for sensitive-skin shoppers. It does not quantify sample availability.",
+      "source": "Liandanlu, 《2026 Sensitive-Skin Consumer Insight》",
+      "source_ids": ["liandanlu-sensitive"],
+      "analysis": "Buying a full-size product before trying it raises the cost of finding out whether it suits the shopper. The source summary supports the concern about reactions; sample scarcity and the value of trial sizes still need testing.",
+      "marketing_direction": "Pilot a low-cost trial size with usage guidance and a redeemable full-size credit. Track trial uptake, full-size conversion, and returns or reaction reports."
+    },
+    {
+      "rank": 5, "label": "Claims vs. results mismatch", "value": null, "tier": "top3",
+      "evidence": "The existing research summary links overstated claims and lookalike products to lower consumer trust. A comparable percentage was not provided.",
+      "source": "Liandanlu / Hangye Insight Net, 《2026 Consumer Selection White Paper》",
+      "source_ids": ["consumer-selection"],
+      "analysis": "Shoppers may interpret a headline promise as a guaranteed result, even when study conditions differ from how they use the product. This is a qualitative trust signal, not a measured claim-failure rate.",
+      "marketing_direction": "Put the tested outcome, timeframe, and conditions beside each claim. Test evidence-led copy against benefit-only copy and monitor expectation-related returns."
+    },
+    {
+      "rank": 6, "label": "Scalp / premature hair loss", "value": 69.8, "tier": "num",
+      "evidence": "The existing research summary cites 69.8% in connection with hair loss before age 30, but it does not identify a clear denominator.",
+      "source": "Proya x CAS Shanghai Institute of Nutrition & Health, 《2026 China Skin Health White Paper》",
+      "source_ids": ["proya-skin-health"],
+      "analysis": "Early hair-loss concerns may bring people into scalp care, but the available summary does not establish prevalence among people under 30. It also does not distinguish different causes or needs.",
+      "marketing_direction": "Test a daily scalp-care concept around substantiated cosmetic benefits such as scalp comfort. Validate what early adopters actually want before making any hair-loss-related claim."
+    },
+    {
+      "rank": 7, "label": "Hormonal skin concerns", "value": null, "tier": "rising",
+      "evidence": "The existing editorial summary flags skin concerns around perimenopause, PCOS and adult acne. No linked study verifies the comparative growth of these segments.",
+      "source": "McKinsey 2025 / Midi Health (specific supporting report not identified)",
+      "source_ids": [],
+      "analysis": "Life-stage and symptom-driven needs may differ significantly even when grouped under the same label. Treat this as a hypothesis for discovery, not evidence that these segments are the fastest growing.",
+      "marketing_direction": "Interview consumers by life stage and self-described concern. Test education and routine guidance for one clearly defined group before pursuing a broad positioning; avoid medical treatment claims."
+    },
+    {
+      "rank": 8, "label": "Trust crisis / fake social buzz", "value": null, "tier": "rising",
+      "evidence": "McKinsey's consumer sentiment report is contextual evidence for consumer scepticism. It does not establish how widespread fake reviews or social engagement are.",
+      "source": "McKinsey, 《State of the Consumer 2025: When disruption becomes permanent》",
+      "source_ids": ["mckinsey-consumer"],
+      "analysis": "Highly polished endorsements can make it harder to judge whether a product fits one's needs. Separate the broad trust issue from the specific, unquantified claim of fake social engagement.",
+      "marketing_direction": "Make verified-buyer reviews and creator disclosures easy to find. Test whether showing a balanced set of reviews and explaining how they are collected improves purchase confidence."
+    }
   ],
   "demand_themes": [
     { "theme": "Skin barrier repair",            "trajectory": [1, 2, 5, 5, 5, 5, 5], "tagline": "From soothing to 'proactive barrier rebuild'" },
@@ -64,10 +120,10 @@
     }
   ],
   "sources": [
-    { "name": "Proya x CAS Shanghai Institute of Nutrition & Health x Qingyan Intelligence, 《2026 China Skin Health White Paper》", "url": "https://www.sgpjbg.com.cn/searchtag/26344921.html" },
-    { "name": "Clinique x Estée Lauder, 《2026 Sensitive-Skin Calm-Healing White Paper》", "url": "https://k.sina.com.cn/article_7746407306_1cdb8cb8a00102y9qe.html" },
-    { "name": "Liandanlu, 《2026 Sensitive-Skin Consumer Insight》", "url": "https://www.sgpjbg.com.cn/labelsyh/minganjixiaofeizhedongcha/1/6715831.html" },
-    { "name": "McKinsey《State of the Consumer 2025: When disruption becomes permanent》", "url": "https://www.mckinsey.com/capabilities/growth-marketing-and-sales/our-insights/global-insights-on-consumer-sentiment" },
+    { "id": "proya-skin-health", "name": "Proya x CAS Shanghai Institute of Nutrition & Health x Qingyan Intelligence, 《2026 China Skin Health White Paper》", "url": "https://www.sgpjbg.com.cn/searchtag/26344921.html", "link_type": "Report listing" },
+    { "id": "clinique-sensitive", "name": "Clinique x Estée Lauder, 《2026 Sensitive-Skin Calm-Healing White Paper》", "url": "https://k.sina.com.cn/article_7746407306_1cdb8cb8a00102y9qe.html", "link_type": "Media coverage" },
+    { "id": "liandanlu-sensitive", "name": "Liandanlu, 《2026 Sensitive-Skin Consumer Insight》", "url": "https://www.sgpjbg.com.cn/labelsyh/minganjixiaofeizhedongcha/1/6715831.html", "link_type": "Report listing" },
+    { "id": "mckinsey-consumer", "name": "McKinsey《State of the Consumer 2025: When disruption becomes permanent》", "url": "https://www.mckinsey.com/capabilities/growth-marketing-and-sales/our-insights/global-insights-on-consumer-sentiment", "link_type": "Publisher report" },
     { "name": "McKinsey《The future of the beauty industry in 2025 and beyond》", "url": "https://www.mckinsey.com/industries/consumer-packaged-goods/our-insights/a-close-look-at-the-global-beauty-industry-in-2025" },
     { "name": "Mintel, 《2026 Global Beauty & Personal Care Trend Forecast》", "url": "https://china.mintel.com/" },
     { "name": "Net-a-Porter《7 Skincare Trends For 2026》", "url": "https://www.net-a-porter.com/en-au/porter/article-8951621ec5e7bc03/beauty/beauty-memo/skincare-trends-2026" },
@@ -75,7 +131,7 @@
     { "name": "BeautyMatter《Beautiful Bacteria: Microbiome Mainstreaming (2025)》", "url": "https://beautymatter.com/articles/beautiful-bacteria-microbiome-mainstreaming" },
     { "name": "Spherical Insights & Consulting: Global Clean Beauty Market 2025-2035", "url": "https://zhuanlan.zhihu.com/p/2084299838309638943" },
     { "name": "Caldic《Beauty & Personal Care Trends 2026》", "url": "https://www.caldic.com/en-cn/markets/beauty-personal-care/" },
-    { "name": "Hangye Insight Net, 《2026 Beauty & Skincare Consumer Selection Reference White Paper》", "url": "https://www.hangyeob.com/archives/699994.html" },
+    { "id": "consumer-selection", "name": "Hangye Insight Net, 《2026 Beauty & Skincare Consumer Selection Reference White Paper》", "url": "https://www.hangyeob.com/archives/699994.html", "link_type": "Report coverage" },
     { "name": "Healthevoke《Top 2025 Skincare Trends Backed by Dermatologists》", "url": "https://www.healthevoke.com/top-2025-skincare-trends-backed-dermatologist/" }
   ]
 }

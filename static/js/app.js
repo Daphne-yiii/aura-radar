@@ -12,9 +12,36 @@ const CAT_EMOJI = {
 };
 const REGION_LABELS = { USA: "United States", EU: "Europe", APAC: "Asia-Pacific", GLOBAL: "Global" };
 
-const state = { month: "ALL", region: "ALL", category: "ALL", q: "" };
+const state = { month: "ALL", region: "ALL", category: document.body.dataset.workspaceCategory, q: "" };
+const workspaceLabel = document.body.dataset.workspaceLabel;
 let CATEGORIES = {};
 let digestCache = {};
+let evidenceLastUpdated = null;
+const evidenceItems = new Map();
+const SAVED_KEY = "aura-radar-saved-v1";
+let savedState;
+try {
+  savedState = JSON.parse(localStorage.getItem(SAVED_KEY) || '{"favorites":[],"history":[]}');
+} catch {
+  savedState = { favorites: [], history: [] };
+}
+if (!Array.isArray(savedState.favorites)) savedState.favorites = [];
+if (!Array.isArray(savedState.history)) savedState.history = [];
+
+function persistSaved() {
+  try {
+    localStorage.setItem(SAVED_KEY, JSON.stringify(savedState));
+    $("savedCount").textContent = String(savedState.favorites.length);
+  } catch {
+    $("savedCount").textContent = "!";
+  }
+}
+
+function rememberTrend(trend, collection = "history") {
+  const items = savedState[collection];
+  savedState[collection] = [trend, ...items.filter((item) => item.id !== trend.id)].slice(0, 50);
+  persistSaved();
+}
 
 const $ = (id) => document.getElementById(id);
 
@@ -34,33 +61,43 @@ function catLabel(c) { return CATEGORIES[c] || c; }
 
 /* ------------------------------------------------ data loading ---------- */
 async function loadStatus() {
-  const st = await (await fetch("/api/status")).json();
+  const response = await fetch("/api/status");
+  if (!response.ok) throw new Error("Could not load source status.");
+  const st = await response.json();
+  evidenceLastUpdated = st.last_refresh;
   CATEGORIES = st.categories || {};
   const sel = $("monthSelect");
-  const cur = sel.value;
-  sel.innerHTML = '<option value="ALL">All months</option>' +
-    (st.months || []).map((m) => `<option value="${m}">${m}</option>`).join("");
-  if ((st.months || []).includes(cur) || cur === "ALL") sel.value = cur;
-  else if (st.months?.length) { sel.value = st.months[0]; state.month = st.months[0]; }
+  if (sel) {
+    const cur = sel.value;
+    sel.innerHTML = '<option value="ALL">All months</option>' +
+      (st.months || []).map((m) => `<option value="${m}">${m}</option>`).join("");
+    if ((st.months || []).includes(cur) || cur === "ALL") sel.value = cur;
+    else if (st.months?.length) { sel.value = st.months[0]; state.month = st.months[0]; }
+  }
 
   $("refreshMeta").innerHTML = st.last_refresh
     ? `${st.total_trends} signals · updated ${new Date(st.last_refresh).toLocaleString()}`
     : "first harvest running…";
+  renderRefreshStatus(st.refresh);
 
   const legend = Object.entries(st.tier_colors || {})
     .map(([t, c]) => `<span><i style="background:${c}"></i>${t} source</span>`).join("");
-  $("tierLegend").innerHTML = legend +
-    `<span><i style="background:#000"></i>heat = source weight + recency + keyword density</span>`;
-  $("sourcesNote").textContent =
-    `Live sources: ${Object.keys(st.sources || {}).join(" · ")} + curated research intelligence.`;
+  if ($("tierLegend")) {
+    $("tierLegend").innerHTML = legend +
+      `<span><i style="background:#000"></i>heat = source weight + recency + keyword density</span>`;
+    $("sourcesNote").textContent =
+      `Live sources: ${Object.keys(st.sources || {}).join(" · ")} + curated research intelligence.`;
+  }
   return st;
 }
 
 async function loadTrends() {
   const p = new URLSearchParams({ region: state.region, category: state.category, q: state.q });
   if (state.month !== "ALL") p.set("month", state.month);
-  const r = await (await fetch(`/api/trends?${p}`)).json();
-  return r.trends || [];
+  const response = await fetch(`/api/trends?${p}`);
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || "Could not load trends.");
+  return data.trends;
 }
 
 async function loadDigest() {
@@ -68,27 +105,33 @@ async function loadDigest() {
     const st = await (await fetch("/api/status")).json();
     const m = (st.months || [])[0];
     if (!m) return null;
-    state.month = m;
-    $("monthSelect").value = m;
+    return fetchDigest(m);
   }
-  if (digestCache[state.month]) return digestCache[state.month];
-  const r = await fetch(`/api/digest/${state.month}`);
-  if (!r.ok) return null;
+  return fetchDigest(state.month);
+}
+
+async function fetchDigest(month) {
+  if (digestCache[month]) return digestCache[month];
+  const r = await fetch(`/api/digest/${month}?category=${encodeURIComponent(state.category)}`);
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error("Could not load the monthly brief.");
   const d = await r.json();
-  digestCache[state.month] = d;
+  digestCache[month] = d;
   return d;
 }
 
 /* ------------------------------------------------ rendering ------------- */
 function renderBrief(digest) {
-  const sec = $("briefSection");
   if (!digest) {
-    sec.style.display = "none";
+    $("briefTitle").textContent = workspaceLabel + " Trends";
+    $("briefStats").replaceChildren();
+    $("headlineList").replaceChildren();
+    $("briefEmpty").hidden = false;
     return;
   }
-  sec.style.display = "";
+  $("briefEmpty").hidden = true;
   $("briefEyebrow").textContent = `Monthly Brief · ${digest.month}`;
-  $("briefTitle").textContent = "This Month in Beauty";
+  $("briefTitle").textContent = workspaceLabel + " Trends";
   $("briefStats").innerHTML = `
     <div class="stat"><div class="n">${digest.total_signals}</div><div class="l">Trend signals</div></div>
     <div class="stat"><div class="n">${digest.total_sources.length}</div><div class="l">Sources</div></div>
@@ -130,23 +173,6 @@ function renderRegions(digest) {
     el.addEventListener("click", () => setRegion(el.dataset.region)));
 }
 
-function renderCatStrip(trends, digest) {
-  const counts = {};
-  trends.forEach((t) => t.categories.forEach((c) => counts[c] = (counts[c] || 0) + 1));
-  const cats = Object.keys(CATEGORIES);
-  $("catStrip").innerHTML = cats.map((c) => `
-    <div class="cat-cell ${state.category === c ? "active" : ""}" data-cat="${c}"
-         style="--cat-color:${CAT_COLORS[c] || "#d95d6e"}">
-      <div class="n">${counts[c] || 0}</div>
-      <div class="l"><span class="dot"></span>${esc(catLabel(c))}</div>
-    </div>`).join("");
-  $("catChips").innerHTML =
-    `<button data-cat="ALL" class="${state.category === "ALL" ? "active" : ""}">All</button>` +
-    cats.map((c) => `<button data-cat="${c}" class="${state.category === c ? "active" : ""}"
-      style="${state.category === c ? `--cat-color:${CAT_COLORS[c]}` : ""}">${esc(catLabel(c))}</button>`).join("");
-  document.querySelectorAll("[data-cat]").forEach((el) =>
-    el.addEventListener("click", () => setCategory(el.dataset.cat)));
-}
 
 function renderTrends(trends) {
   const grid = $("trendGrid");
@@ -161,6 +187,7 @@ function renderTrends(trends) {
   empty.hidden = !visible.length || !!trends.length && !visible.length;
   grid.innerHTML = visible.map((t) => {
     const ev = t.evidence || {};
+    evidenceItems.set(String(t.id), t);
     const cats = t.categories.map((c) =>
       `<span class="tag cat" style="background:${(CAT_COLORS[c] || "#3D7BD6")}22;color:${CAT_COLORS[c] || "#3D7BD6"}">${esc(catLabel(c))}</span>`).join("");
     const regs = t.regions.map((r) =>
@@ -185,11 +212,18 @@ function renderTrends(trends) {
           <span class="src">${esc(t.source)}</span>
           <span class="date">${fmtDate(t.published)}</span>
         </div>
-        <div class="t-title"><a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.title)}</a></div>
+        <div class="t-title"><a data-history-trend="${esc(t.id)}" href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">${esc(t.title)}</a></div>
         <div class="t-summary">${esc(t.summary)}</div>
         ${evidence}
         <div class="t-tags">${cats}${regs}</div>
-        <a class="t-link" href="${esc(t.url)}" target="_blank" rel="noopener">View source ↗</a>
+        <div class="t-evidence-actions">
+          <a class="t-link" href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">View source ↗</a>
+          <button class="evidence-button" type="button" data-evidence-trend="${esc(t.id)}">View Evidence</button>
+          <button class="favorite-toggle" type="button" data-favorite-trend="${esc(t.id)}"
+            aria-pressed="${savedState.favorites.some((item) => item.id === t.id)}">
+            ${savedState.favorites.some((item) => item.id === t.id) ? "Saved" : "Save"}
+          </button>
+        </div>
       </div>
     </article>`;
   }).join("");
@@ -208,15 +242,13 @@ function compactNum(n) {
 
 function renderQuarterly(data) {
   const q = data.quarter;
-  $("qSub").textContent =
-    `Ranked from sales, review volume and sell-through across ${data.retailer_count} retail platforms — ` +
-    `${data.period}. Product imagery is the real manufacturer packshot; rebuilt automatically each ` +
-    `quarter with live momentum applied inside the quarter.`;
+  $("qSub").textContent = `${data.period} · ${data.products.length} products from the quarterly retail snapshot`;
+  $("qEmpty").hidden = data.products.length > 0;
   $("qRetailers").innerHTML = data.all_retailers.map((r) =>
     `<span class="rl ${r.region === "CN" ? "cn" : ""}" title="${esc(r.region)}">${esc(r.label)}</span>`).join("");
 
   $("qMeta").innerHTML =
-    `Avg rating <strong>${data.avg_rating}</strong><br>` +
+    `Avg rating <strong>${data.avg_rating ?? "—"}</strong><br>` +
     `${compactNum(data.total_reviews)} reviews analysed<br>` +
     `Updated ${data.updated_at ? new Date(data.updated_at).toLocaleString() : "—"}`;
 
@@ -263,8 +295,11 @@ function renderQuarterly(data) {
 }
 
 async function loadQuarterly(quarter) {
-  const url = "/api/products/top" + (quarter ? `?quarter=${encodeURIComponent(quarter)}` : "");
-  const data = await (await fetch(url)).json();
+  const params = new URLSearchParams({ category: state.category });
+  if (quarter) params.set("quarter", quarter);
+  const response = await fetch(`/api/products/top?${params}`);
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || "Could not load retail products.");
   const sel = $("qSelect");
   if (!sel.dataset.filled) {
     sel.innerHTML = (data.quarters || []).map((q) =>
@@ -280,62 +315,383 @@ function setRegion(r) {
   state.region = r;
   document.querySelectorAll("#regionTabs button").forEach((b) =>
     b.classList.toggle("active", b.dataset.region === r));
-  refreshViews(false);
-}
-function setCategory(c) {
-  state.category = c;
-  refreshViews(false);
+  refreshViews(false).catch(showLoadError);
 }
 async function refreshViews(reloadStatus = true) {
   if (reloadStatus) await loadStatus();
+  if (!$("trendGrid")) return;
   const [digest, trends] = await Promise.all([loadDigest(), loadTrends()]);
   renderBrief(digest);
   renderRegions(digest);
-  renderCatStrip(trends, digest);
   renderTrends(trends);
 }
 
+async function loadPage() {
+  if ($("qSelect")) {
+    await Promise.all([loadStatus(), loadQuarterly($("qSelect").value)]);
+    return;
+  }
+  await refreshViews();
+}
+
 /* ------------------------------------------------ wiring ---------------- */
-$("regionTabs").addEventListener("click", (e) => {
+const evidenceDialog = $("evidenceDialog");
+const evidenceBody = $("evidenceBody");
+
+function evidenceField(parent, label, value) {
+  const row = document.createElement("div");
+  row.className = "evidence-field";
+  const key = document.createElement("dt");
+  key.textContent = label;
+  const detail = document.createElement("dd");
+  detail.textContent = value || "Not provided by the source.";
+  row.append(key, detail);
+  parent.append(row);
+}
+
+function evidenceLink(parent, label, url) {
+  const row = document.createElement("div");
+  row.className = "evidence-field";
+  const key = document.createElement("dt");
+  key.textContent = label;
+  const detail = document.createElement("dd");
+  if (url && /^https?:\/\//i.test(url)) {
+    const link = document.createElement("a");
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "Open source ↗";
+    detail.append(link);
+  } else {
+    detail.textContent = "No source URL available.";
+  }
+  row.append(key, detail);
+  parent.append(row);
+}
+
+function openTrendEvidence(trend) {
+  $("evidenceTitle").textContent = trend.title || "Trend evidence";
+  evidenceBody.replaceChildren();
+  const list = document.createElement("dl");
+  list.className = "evidence-fields";
+  evidenceField(list, "Source", trend.source);
+  evidenceField(list, "Published", trend.published || "Not provided by publisher");
+  evidenceField(list, "Last updated", evidenceLastUpdated
+    ? new Date(evidenceLastUpdated).toLocaleString() : "Not recorded");
+  evidenceField(list, "Sample size", "Not included in this source record.");
+  const methodology = trend.tier === "paid"
+    ? "Market-data signal. Underlying panel size and collection method are not included in this record."
+    : trend.tier === "curated"
+      ? "Curated source content. Underlying research sample and methodology are not included in this record."
+      : "Publisher article or editorial signal. Any underlying study sample and methodology are not included in this record.";
+  evidenceField(list, "Methodology", methodology);
+  evidenceLink(list, "Source URL", trend.url);
+  evidenceBody.append(list);
+  const ev = trend.evidence || {};
+  if (ev.quote || trend.summary) {
+    const section = document.createElement("section");
+    section.className = "evidence-raw";
+    const heading = document.createElement("h3");
+    heading.textContent = "Source text";
+    section.append(heading);
+    const summary = document.createElement("p");
+    summary.textContent = trend.summary || "";
+    section.append(summary);
+    if (ev.quote) {
+      const quote = document.createElement("blockquote");
+      quote.textContent = ev.quote;
+      section.append(quote);
+    }
+    if (ev.product) {
+      const product = document.createElement("p");
+      product.textContent = `Related product: ${ev.product}`;
+      section.append(product);
+    }
+    evidenceBody.append(section);
+  }
+  evidenceDialog.showModal();
+}
+
+document.querySelectorAll("[data-evidence-scope]").forEach((button) => {
+  button.addEventListener("click", async () => {
+    const previousFocus = button;
+    $("evidenceTitle").textContent = "Loading evidence…";
+    evidenceBody.replaceChildren();
+    const loading = document.createElement("p");
+    loading.textContent = "Loading source records…";
+    evidenceBody.append(loading);
+    evidenceDialog.showModal();
+    try {
+      const response = await fetch(`/api/evidence/${encodeURIComponent(button.dataset.evidenceScope)}`);
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.error || "Could not load evidence.");
+      $("evidenceTitle").textContent = payload.title;
+      evidenceBody.replaceChildren();
+      const meta = document.createElement("dl");
+      meta.className = "evidence-fields";
+      evidenceField(meta, "Data updated", payload.updated_at || "Not provided");
+      evidenceField(meta, "Last source refresh", payload.last_updated
+        ? new Date(payload.last_updated).toLocaleString() : "Not recorded");
+      evidenceField(meta, "Sample size", "Varies by report; see report publication. Values are not available in this dataset.");
+      evidenceField(meta, "Methodology", payload.methodology);
+      evidenceBody.append(meta);
+      const heading = document.createElement("h3");
+      heading.textContent = `Source records · ${payload.records.length}`;
+      evidenceBody.append(heading);
+      const list = document.createElement("ol");
+      list.className = "evidence-records";
+      for (const record of payload.records) {
+        const item = document.createElement("li");
+        const title = document.createElement("strong");
+        title.textContent = record.name;
+        item.append(title);
+        const fields = document.createElement("dl");
+        fields.className = "evidence-fields";
+        evidenceField(fields, "Source type", record.type);
+        evidenceField(fields, "Sample size", record.sample_size || "Not available in the dataset");
+        evidenceField(fields, "Publication date", record.published_at || "Not verified");
+        evidenceLink(fields, "Source URL", record.url);
+        item.append(fields);
+        list.append(item);
+      }
+      evidenceBody.append(list);
+    } catch (error) {
+      evidenceBody.replaceChildren();
+      const message = document.createElement("p");
+      message.textContent = `${error.message} `;
+      const retry = document.createElement("button");
+      retry.type = "button";
+      retry.className = "evidence-button";
+      retry.textContent = "Retry";
+      retry.addEventListener("click", () => previousFocus.click());
+      message.append(retry);
+      evidenceBody.append(message);
+    }
+  });
+});
+
+document.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-evidence-trend]");
+  if (button) {
+    const trend = evidenceItems.get(button.dataset.evidenceTrend);
+    if (trend) openTrendEvidence(trend);
+  }
+});
+evidenceDialog.addEventListener("close", () => {
+  const focused = document.activeElement;
+  if (focused instanceof HTMLElement) focused.focus({ preventScroll: true });
+});
+
+document.querySelectorAll("[data-pain-dialog]").forEach((button) => {
+  const dialog = document.getElementById(button.dataset.painDialog);
+  button.addEventListener("click", () => dialog.showModal());
+  dialog.addEventListener("close", () => button.focus({ preventScroll: true }));
+});
+
+$("regionTabs")?.addEventListener("click", (e) => {
   const b = e.target.closest("button[data-region]");
   if (b) setRegion(b.dataset.region);
 });
-$("monthSelect").addEventListener("change", async (e) => {
-  state.month = e.target.value;
-  delete digestCache[state.month];
-  await refreshViews(false);
-});
-$("qSelect").addEventListener("change", (e) => loadQuarterly(e.target.value));
-let searchTimer;
-$("searchInput").addEventListener("input", (e) => {
-  clearTimeout(searchTimer);
-  searchTimer = setTimeout(() => { state.q = e.target.value.trim(); refreshViews(false); }, 350);
-});
-$("btnRefresh").addEventListener("click", async () => {
-  const btn = $("btnRefresh");
-  btn.classList.add("busy");
-  await fetch("/api/refresh", { method: "POST" });
-  let tries = 0;
-  const poll = setInterval(async () => {
-    tries++;
-    const st = await (await fetch("/api/status")).json();
-    if (new Date(st.last_refresh || 0) > new Date(window.__lastLoad || 0) || tries > 30) {
-      clearInterval(poll);
-      btn.classList.remove("busy");
-      window.__lastLoad = new Date(st.last_refresh || Date.now()).toISOString();
-      await refreshViews(true);
+
+function renderSavedItems(view = document.querySelector('[data-saved-tab][aria-selected="true"]')?.dataset.savedTab || "favorites") {
+  const container = $("savedItems");
+  const items = savedState[view] || [];
+  container.replaceChildren();
+  if (!items.length) {
+    container.textContent = view === "favorites" ? "No favorites saved in this browser." : "No viewed trends in this browser.";
+    return;
+  }
+  for (const item of items) {
+    const row = document.createElement("div");
+    row.className = "saved-entry";
+    const details = document.createElement("div");
+    const link = document.createElement("a");
+    link.href = item.url || "#";
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = item.title || "Untitled trend";
+    details.append(link);
+    const meta = document.createElement("small");
+    meta.textContent = [item.source, fmtDate(item.published)].filter(Boolean).join(" · ");
+    details.append(meta);
+    row.append(details);
+    if (view === "favorites") {
+      const remove = document.createElement("button");
+      remove.className = "saved-remove";
+      remove.type = "button";
+      remove.textContent = "Remove";
+      remove.addEventListener("click", () => {
+        savedState.favorites = savedState.favorites.filter((entry) => entry.id !== item.id);
+        persistSaved();
+        const cardButton = [...document.querySelectorAll("[data-favorite-trend]")].find((el) => el.dataset.favoriteTrend === item.id);
+        if (cardButton) {
+          cardButton.setAttribute("aria-pressed", "false");
+          cardButton.textContent = "Save";
+        }
+        renderSavedItems(view);
+      });
+      row.append(remove);
     }
-  }, 4000);
-  const st = await (await fetch("/api/status")).json();
-  window.__lastLoad = st.last_refresh || new Date().toISOString();
+    container.append(row);
+  }
+}
+
+document.addEventListener("click", (event) => {
+  const favorite = event.target.closest("[data-favorite-trend]");
+  if (favorite) {
+    const trend = evidenceItems.get(favorite.dataset.favoriteTrend);
+    if (!trend) return;
+    if (savedState.favorites.some((item) => item.id === trend.id)) {
+      savedState.favorites = savedState.favorites.filter((item) => item.id !== trend.id);
+    } else {
+      rememberTrend(trend, "favorites");
+    }
+    const saved = savedState.favorites.some((item) => item.id === trend.id);
+    persistSaved();
+    favorite.setAttribute("aria-pressed", String(saved));
+    favorite.textContent = saved ? "Saved" : "Save";
+    renderSavedItems();
+  }
+  const historyLink = event.target.closest("[data-history-trend]");
+  if (historyLink) {
+    const trend = evidenceItems.get(historyLink.dataset.historyTrend);
+    if (trend) rememberTrend(trend);
+  }
+  const tab = event.target.closest("[data-saved-tab]");
+  if (tab) {
+    document.querySelectorAll("[data-saved-tab]").forEach((item) =>
+      item.setAttribute("aria-selected", String(item === tab)));
+    renderSavedItems(tab.dataset.savedTab);
+  }
 });
 
+$("savedToggle").addEventListener("click", () => {
+  renderSavedItems();
+  $("savedDialog").showModal();
+});
+persistSaved();
+
+$("monthSelect")?.addEventListener("change", (e) => {
+  state.month = e.target.value;
+  delete digestCache[state.month];
+  refreshViews(false).catch(showLoadError);
+});
+$("qSelect")?.addEventListener("change", (e) => loadQuarterly(e.target.value).catch(showLoadError));
+let searchTimer;
+$("searchInput")?.addEventListener("input", (e) => {
+  clearTimeout(searchTimer);
+  const query = e.target.value.trim();
+  $("searchValidation").textContent = query.length > 120 ? "Search is limited to 120 characters." : "";
+  if (query.length > 120) return;
+  searchTimer = setTimeout(() => {
+    state.q = query;
+    refreshViews(false).catch(showLoadError);
+  }, 350);
+});
+function renderRefreshStatus(refresh) {
+  if (!refresh || refresh.state === "idle") return;
+  const panel = $("refreshStatus");
+  panel.hidden = ["complete", "idle"].includes(refresh.state);
+  $("btnRefresh").classList.toggle("busy", refresh.state === "running");
+  $("retryRefresh").hidden = !["failed", "partial"].includes(refresh.state);
+  const errors = $("refreshErrors");
+  errors.replaceChildren();
+  for (const item of refresh.errors || []) {
+    const li = document.createElement("li");
+    li.textContent = `${item} did not respond successfully.`;
+    errors.append(li);
+  }
+  if (refresh.error) {
+    const li = document.createElement("li");
+    li.textContent = refresh.error;
+    errors.append(li);
+  }
+  if (refresh.state === "running") {
+    const pct = Math.round((refresh.completed || 0) / Math.max(refresh.total || 1, 1) * 100);
+    $("refreshMessage").textContent = refresh.phase === "saving" ? "Saving and preparing the refreshed signals…" :
+      refresh.phase === "collecting" ? `Loading sources · ${refresh.completed || 0} / ${refresh.total || 0}` : "Starting refresh…";
+    $("refreshProgress").value = pct;
+    $("refreshPercent").textContent = `${pct}%`;
+  } else {
+    $("refreshProgress").value = refresh.state === "complete" ? 100 : 0;
+    $("refreshPercent").textContent = "";
+    $("refreshMessage").textContent = refresh.state === "partial" ? "Refresh finished with source errors." :
+      refresh.state === "failed" ? "Refresh failed." : "Refresh complete.";
+  }
+}
+
+let refreshPoll = null;
+let refreshRequestPending = false;
+let retryAction = startRefresh;
+async function startRefresh() {
+  if (refreshRequestPending || refreshPoll) return;
+  retryAction = startRefresh;
+  $("retryRefresh").textContent = "Retry refresh";
+  refreshRequestPending = true;
+  const btn = $("btnRefresh");
+  btn.classList.add("busy");
+  $("refreshStatus").hidden = false;
+  $("refreshMessage").textContent = "Starting refresh…";
+  $("retryRefresh").hidden = true;
+  try {
+    const response = await fetch("/api/refresh", { method: "POST" });
+    const payload = await response.json().catch(() => ({}));
+    if (!response.ok && response.status !== 409) throw new Error(payload.error || "Could not start refresh.");
+    if (refreshPoll) clearInterval(refreshPoll);
+    const poll = async () => {
+      try {
+        const response = await fetch("/api/refresh/status");
+        if (!response.ok) throw new Error("Could not read refresh status.");
+        const status = await response.json();
+        renderRefreshStatus(status);
+        if (["complete", "partial", "failed"].includes(status.state)) {
+          clearInterval(refreshPoll);
+          refreshPoll = null;
+          btn.classList.remove("busy");
+          if (status.state !== "failed") {
+            for (const month of Object.keys(digestCache)) delete digestCache[month];
+            await loadPage();
+          }
+        }
+      } catch (error) {
+        if (refreshPoll) clearInterval(refreshPoll);
+        refreshPoll = null;
+        renderRefreshStatus({ state: "failed", error: error.message });
+        btn.classList.remove("busy");
+      }
+    };
+    await poll();
+    if (btn.classList.contains("busy") && !refreshPoll) refreshPoll = setInterval(poll, 1800);
+  } catch (error) {
+    renderRefreshStatus({ state: "failed", error: error.message });
+    btn.classList.remove("busy");
+  } finally {
+    refreshRequestPending = false;
+  }
+}
+
+$("btnRefresh").addEventListener("click", startRefresh);
+
+function showLoadError(error) {
+  retryAction = async () => {
+    try {
+      await loadPage();
+      $("refreshStatus").hidden = true;
+    } catch (loadError) {
+      showLoadError(loadError);
+    }
+  };
+  renderRefreshStatus({ state: "failed", error: error.message || "Could not load dashboard data." });
+  $("retryRefresh").textContent = "Retry loading data";
+}
+
+$("retryRefresh").addEventListener("click", () => retryAction());
+
 (async function init() {
-  window.__lastLoad = (await (await fetch("/api/status")).json()).last_refresh;
-  await refreshViews(true);
-  loadQuarterly().catch(() => {});
-  setInterval(() => loadStatus().then((st) => {
-    $("refreshMeta").innerHTML =
-      `${st.total_trends} signals · updated ${st.last_refresh ? new Date(st.last_refresh).toLocaleString() : "…"}`;
-  }), 60000);
+  try {
+    await loadPage();
+  } catch (error) {
+    showLoadError(error);
+  }
+  setInterval(() => loadStatus().catch(() => {}), 60000);
 })();

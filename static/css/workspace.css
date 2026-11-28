@@ -1,0 +1,47 @@
+.workspace-intro, .workspace-categories {
+  padding-inline: clamp(16px, 4vw, 48px);
+}
+.workspace-intro { padding-block: 20px 14px; }
+.workspace-intro h2 { font-size: 24px; }
+.workspace-back { display: inline-block; margin-bottom: 8px; color: var(--blue-800); font-size: 14px; }
+.workspace-categories { display: flex; flex-wrap: wrap; gap: 2px 14px; }
+.workspace-categories { border-block: 1px solid var(--line); background: var(--card); }
+.workspace-categories a { padding: 10px 6px; border-bottom: 3px solid transparent; color: var(--ink-soft); text-decoration: none; font-weight: 600; font-size: 14px; }
+.workspace-categories a[aria-current="page"] { color: var(--blue-800); border-bottom-color: var(--blue-700); }
+.workspace-categories a:hover { color: var(--blue-600); }
+.workspace-tiles {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
+  padding: 16px clamp(16px, 4vw, 48px) 24px;
+}
+.workspace-tile {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+  padding: 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--card);
+}
+.workspace-tile h3 { font-size: 17px; line-height: 1.25; }
+.workspace-tile a {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: auto; padding-block: 5px;
+  color: var(--blue-800); font-size: 14px; font-weight: 600; text-underline-offset: 3px;
+}
+.workspace-section { border-radius: 0; box-shadow: none; }
+.workspace-note { margin-top: 12px; color: var(--ink-soft); font-size: 14px; }
+.workspace-pains { list-style: none; margin-top: 16px; }
+.workspace-pains li { border-bottom: 1px solid var(--line); }
+.workspace-pains button {
+  width: 100%; display: flex; justify-content: space-between; gap: 12px; padding: 11px 5px;
+  text-align: left; font: inherit; color: var(--ink); border: 0; background: transparent; cursor: pointer;
+}
+.workspace-pains button:hover { background: var(--blue-50); }
+.workspace-persona { padding: 15px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+.workspace-persona p, .workspace-persona details { margin-top: 7px; }
+.workspace-persona summary { cursor: pointer; color: var(--blue-800); }
+.workspace-persona details p { line-height: 1.5; }
+section[id] { scroll-margin-top: 90px; }
+@media (max-width: 760px) {
+  .topbar { position: static; flex-wrap: wrap; gap: 10px; }
+  .topbar-controls { justify-content: flex-start; }
+  section[id] { scroll-margin-top: 12px; }
+}
+@media (max-width: 640px) {
+  .workspace-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .workspace-tile { padding: 10px; }
+}

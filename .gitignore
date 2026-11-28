@@ -17,3 +17,4 @@ dist/
 # ---- Runtime logs ----
 *.log
 data/state.json.tmp
+data/opportunity.sqlite3*

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Competitive Market Map · Aura Radar</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/competitive.css') }}">
+  <script defer src="{{ url_for('static', filename='js/competitive.js') }}?v=2"></script>
+</head>
+<body>
+  <header class="competitive-top">
+    <a id="competitive-home" href="{{ url_for('index', category=category) if category != 'ALL' else url_for('index') }}">← Aura Radar</a>
+    <a href="{{ url_for('opportunity.page') }}">Opportunity Lab</a>
+  </header>
+  <main class="competitive-shell">
+    <div class="competitive-heading">
+      <div>
+        <p class="eyebrow">Competitive intelligence</p>
+        <h1>Market positioning map</h1>
+      </div>
+      <p id="market-updated" class="competitive-muted" aria-live="polite">Loading market snapshots…</p>
+    </div>
+
+    <section class="competitive-controls" aria-label="Map controls">
+      <label>Horizontal axis
+        <select id="axis-x">
+          <option value="price">Price</option>
+          <option value="rating">Customer rating</option>
+          <option value="reviews">Review volume</option>
+          <option value="index">Sales index</option>
+          <option value="momentum">Momentum</option>
+        </select>
+      </label>
+      <label>Vertical axis
+        <select id="axis-y">
+          <option value="rating">Customer rating</option>
+          <option value="price">Price</option>
+          <option value="reviews">Review volume</option>
+          <option value="index">Sales index</option>
+          <option value="momentum">Momentum</option>
+        </select>
+      </label>
+      <label>Category
+        <select id="category-filter">
+          <option value="ALL">All categories</option>
+          {% for key, (label, _, _affinity) in groups.items() %}
+          <option value="{{ key }}"{% if key == category %} selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Currency
+        <select id="currency-filter">
+          <option value="USD">USD</option>
+          <option value="CNY">CNY</option>
+        </select>
+      </label>
+    </section>
+
+    <div class="competitive-layout">
+      <section class="competitive-map-section" aria-labelledby="map-title">
+        <div class="competitive-map-head">
+          <div><h2 id="map-title">Selected products</h2><p id="map-summary" class="competitive-muted" aria-live="polite"></p></div>
+          <p class="bubble-key"><span aria-hidden="true"></span> Bubble size · sales index</p>
+        </div>
+        <div class="competitive-plot-frame">
+          <span id="axis-y-label" class="competitive-y-label">Customer rating</span>
+          <div class="competitive-plot-wrap">
+            <div id="market-map" class="competitive-plot" role="group" aria-label="Interactive market positioning map"></div>
+            <div class="competitive-x-label" id="axis-x-label">Price</div>
+          </div>
+        </div>
+        <p id="map-status" class="competitive-status" role="status"></p>
+      </section>
+
+      <aside class="competitive-picker" aria-labelledby="picker-title">
+        <div class="picker-head">
+          <div><h2 id="picker-title">Competitors</h2><p id="selected-count" class="competitive-muted"></p></div>
+          <div class="picker-actions">
+            <button type="button" id="select-visible">Select visible</button>
+            <button type="button" id="clear-visible">Clear visible</button>
+          </div>
+        </div>
+        <label class="picker-search">Search products
+          <input id="competitor-search" type="search" maxlength="100" placeholder="Brand or product">
+        </label>
+        <div id="competitor-list" class="competitor-list" aria-label="Choose competitors to plot"></div>
+      </aside>
+
+      <section class="competitive-detail" aria-labelledby="detail-title">
+        <div id="detail-empty" class="detail-empty">
+          <p class="eyebrow">Product detail</p>
+          <h2 id="detail-title">Select a bubble</h2>
+          <p class="competitive-muted">Choose a plotted product to inspect its market snapshot and retail evidence.</p>
+        </div>
+        <article id="product-detail" hidden></article>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

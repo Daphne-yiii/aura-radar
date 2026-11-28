@@ -14,7 +14,7 @@ def _safe(name, fn):
         return name, {"error": str(exc)}
 
 
-def collect_all():
+def collect_all(on_progress=None):
     """Run every source, return (items, source_status)."""
     jobs = {
         "Mintel": lambda: press.collect("Mintel"),
@@ -36,6 +36,8 @@ def collect_all():
         out = _safe(name, fn)
         with lock:
             results.append(out)
+            if on_progress:
+                on_progress(name, len(results), len(jobs))
 
     for name, fn in jobs.items():
         t = threading.Thread(target=run, args=(name, fn), daemon=True)
@@ -59,10 +61,14 @@ def collect_all():
     return items, status
 
 
-def refresh():
+def refresh(on_progress=None):
     """Full refresh cycle: collect -> dedup -> enrich photos -> persist -> digest."""
+    if on_progress:
+        on_progress("collecting", 0, len(collect_jobs()))
     state = store.load_state()
-    items, status = collect_all()
+    items, status = collect_all(on_progress)
+    if on_progress:
+        on_progress("saving", len(status), len(status))
     added = store.upsert_trends(state, items)
     store.record_refresh(state, status)
 
@@ -78,5 +84,14 @@ def refresh():
     if d:
         store.set_digest(state, month, d)
     store.save_state(state)
+    if on_progress:
+        on_progress("complete", len(status), len(status))
     return {"added": added, "total": len(state["trends"]),
             "enriched": enriched, "status": status}
+
+
+def collect_jobs():
+    return (
+        "Mintel", "Allure", "WWD", "Cosmetics Business", "Global Cosmetics News",
+        "Manufacturing Chemist", "NielsenIQ", "Google Trends", "TikTok", "Rednote", "TrendHunter",
+    )
