@@ -1,0 +1,101 @@
+.competitive-top {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px clamp(16px, 4vw, 48px); background: var(--card);
+  border-bottom: 1px solid var(--line); font-size: 13px;
+}
+.competitive-top a { color: var(--blue-800); font-weight: 700; }
+.competitive-shell { width: min(1440px, calc(100% - 40px)); margin: 30px auto 56px; }
+.competitive-heading { display: flex; justify-content: space-between; align-items: end; gap: 20px; }
+.competitive-heading h1 { font: 700 34px/1.15 'Playfair Display', Georgia, serif; }
+.competitive-muted { color: var(--ink-soft); font-size: 13px; }
+.competitive-controls {
+  display: grid; grid-template-columns: repeat(4, minmax(130px, 1fr)); gap: 12px;
+  padding: 16px 0; margin-top: 16px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+}
+.competitive-controls label, .picker-search { display: grid; gap: 5px; font-size: 12px; color: var(--ink-soft); font-weight: 700; }
+.competitive-controls select, .picker-search input {
+  width: 100%; min-width: 0; min-height: 38px; border: 1px solid var(--line-strong);
+  border-radius: 6px; padding: 7px 10px; background: var(--card); color: var(--ink); font: inherit;
+}
+.competitive-layout { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(280px, .75fr); gap: 14px; margin-top: 16px; }
+.competitive-map-section, .competitive-picker, .competitive-detail {
+  min-width: 0; background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+}
+.competitive-map-section { padding: 18px; }
+.competitive-map-head, .picker-head { display: flex; justify-content: space-between; align-items: start; gap: 14px; }
+.competitive-map-head h2, .picker-head h2, .competitive-detail h2 { font: 700 20px/1.2 'Playfair Display', Georgia, serif; }
+.competitive-map-head .competitive-muted, .picker-head .competitive-muted { margin-top: 4px; }
+.bubble-key { display: flex; align-items: center; gap: 7px; color: var(--ink-soft); font-size: 11px; white-space: nowrap; }
+.bubble-key span { display: inline-block; width: 13px; height: 13px; border-radius: 50%; background: #3d7bd6; border: 1px solid #1b3a73; }
+.competitive-plot-frame { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 7px; margin-top: 14px; }
+.competitive-y-label { writing-mode: vertical-rl; transform: rotate(180deg); align-self: center; text-align: center; font-size: 12px; font-weight: 600; color: var(--ink-soft); }
+.competitive-plot-wrap { min-width: 0; }
+.competitive-plot {
+  position: relative; height: clamp(320px, 43vw, 520px); overflow: hidden;
+  border-left: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong);
+  background-color: #fff;
+  background-image: linear-gradient(to right, transparent calc(25% - .5px), var(--line) 25%, transparent calc(25% + .5px)),
+    linear-gradient(to right, transparent calc(50% - .5px), var(--line) 50%, transparent calc(50% + .5px)),
+    linear-gradient(to right, transparent calc(75% - .5px), var(--line) 75%, transparent calc(75% + .5px)),
+    linear-gradient(to top, transparent calc(25% - .5px), var(--line) 25%, transparent calc(25% + .5px)),
+    linear-gradient(to top, transparent calc(50% - .5px), var(--line) 50%, transparent calc(50% + .5px)),
+    linear-gradient(to top, transparent calc(75% - .5px), var(--line) 75%, transparent calc(75% + .5px));
+}
+.competitive-x-label { text-align: center; padding-top: 8px; font-size: 12px; font-weight: 600; color: var(--ink-soft); }
+.competitive-bubble {
+  position: absolute; transform: translate(-50%, 50%); display: grid; place-items: center;
+  width: var(--bubble-size); height: var(--bubble-size); min-width: 14px; min-height: 14px;
+  max-width: 38px; max-height: 38px; border: 2px solid #1b3a73; border-radius: 50%;
+  background: rgba(61, 123, 214, .78); color: #10254a; font: 700 9px/1 Inter, sans-serif;
+  padding: 0; cursor: pointer; overflow: visible;
+}
+.competitive-bubble:nth-of-type(3n) { background: rgba(225, 111, 70, .82); border-color: #9b3d25; color: #431d13; }
+.competitive-bubble:nth-of-type(3n + 1) { background: rgba(62, 151, 126, .82); border-color: #21664f; color: #123c30; }
+.competitive-bubble:hover, .competitive-bubble:focus-visible, .competitive-bubble.is-active {
+  z-index: 2; outline: 3px solid #1b2635; outline-offset: 2px;
+}
+.competitive-status { min-height: 18px; margin-top: 8px; color: #8b252b; font-size: 12px; }
+.competitive-picker { padding: 16px; display: flex; flex-direction: column; max-height: 610px; }
+.picker-actions { display: flex; gap: 5px; }
+.picker-actions button {
+  border: 1px solid var(--line-strong); border-radius: 5px; padding: 5px 7px;
+  background: var(--card); color: var(--blue-800); font: inherit; font-size: 11px; cursor: pointer;
+}
+.picker-search { margin-top: 12px; }
+.competitor-list { overflow: auto; min-height: 180px; margin-top: 10px; border-top: 1px solid var(--line); }
+.competitor-option {
+  display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 8px; align-items: start;
+  padding: 9px 2px; border-bottom: 1px solid var(--line); cursor: pointer;
+}
+.competitor-option input { margin-top: 3px; accent-color: var(--blue-700); }
+.competitor-option span { min-width: 0; }
+.competitor-option strong { display: block; font-size: 12px; line-height: 1.35; }
+.competitor-option small { display: block; margin-top: 3px; color: var(--ink-soft); font-size: 11px; }
+.competitive-detail { grid-column: 1 / -1; padding: 16px 18px; }
+.detail-empty h2 { margin: 3px 0 7px; }
+.product-detail-grid { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 16px; }
+.product-detail-image { width: 140px; aspect-ratio: 1; object-fit: contain; background: #f5f8fc; border: 1px solid var(--line); border-radius: 6px; }
+.product-detail-main { min-width: 0; }
+.product-detail-main h2 { margin: 2px 0 5px; overflow-wrap: anywhere; }
+.product-detail-brand { color: var(--blue-800); font-weight: 700; font-size: 13px; }
+.product-facts { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 10px 0; color: var(--ink-soft); font-size: 12px; }
+.product-detail-main p { margin-top: 7px; font-size: 13px; line-height: 1.5; }
+.product-retailers { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.product-retailers a { color: var(--blue-800); font-size: 12px; font-weight: 700; }
+@media (max-width: 920px) {
+  .competitive-layout { grid-template-columns: minmax(0, 1.4fr) minmax(250px, .8fr); }
+  .competitive-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .competitive-shell { width: min(calc(100% - 24px), 1440px); margin-top: 20px; }
+  .competitive-heading { align-items: start; flex-direction: column; gap: 7px; }
+  .competitive-heading h1 { font-size: 28px; }
+  .competitive-layout { grid-template-columns: minmax(0, 1fr); }
+  .competitive-picker { max-height: 430px; }
+  .competitive-detail { grid-column: auto; }
+  .competitive-map-section { padding: 13px; }
+  .competitive-map-head { flex-direction: column; }
+  .competitive-plot { height: 350px; }
+  .product-detail-grid { grid-template-columns: 88px minmax(0, 1fr); gap: 10px; }
+  .product-detail-image { width: 88px; }
+}
