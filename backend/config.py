@@ -133,9 +133,19 @@ SOURCES = {
     "Cosmetics Business":    {"tier": "live", "weight": 6, "default_region": "EU"},
     "Global Cosmetics News": {"tier": "live", "weight": 6, "default_region": "GLOBAL"},
     "Manufacturing Chemist": {"tier": "live", "weight": 6, "default_region": "EU"},
+    "Vogue Beauty":          {"tier": "live", "weight": 7, "default_region": "GLOBAL"},
+    "Elle Beauty":           {"tier": "live", "weight": 7, "default_region": "USA"},
+    "Fashionista":           {"tier": "live", "weight": 7, "default_region": "USA"},
+    "Popsugar":              {"tier": "live", "weight": 6, "default_region": "USA"},
+    "Beauty Independent":    {"tier": "live", "weight": 7, "default_region": "USA"},
+    "Premium Beauty News":   {"tier": "live", "weight": 6, "default_region": "EU"},
+    "Happi":                 {"tier": "live", "weight": 6, "default_region": "USA"},
+    "Refinery29":            {"tier": "live", "weight": 7, "default_region": "USA"},
+    "Open Beauty Facts":     {"tier": "live", "weight": 6, "default_region": "GLOBAL"},
+    "Makeup Catalog":        {"tier": "live", "weight": 6, "default_region": "USA"},
 }
 
-TIER_COLORS = {"paid": "#000000", "live": "#4a4a4a", "curated": "#8a8a8a"}
+TIER_COLORS = {"paid": "#933B59", "live": "#BD5678", "curated": "#DF9FB7"}
 
 # ------------------------------------------------------------------ files ---
 DATA_DIR = os.path.join(BASE_DIR, "data")

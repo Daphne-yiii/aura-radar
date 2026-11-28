@@ -2,8 +2,8 @@
 <dialog class="pain-dialog" id="pain-{{ p.rank }}" aria-labelledby="pain-title-{{ p.rank }}">
   <header class="pain-dialog-head">
     <div>
-      <p class="eyebrow">{{ category_label }} · Consumer pain point</p>
-      <h2 id="pain-title-{{ p.rank }}">{{ p.label }}</h2>
+      <p class="eyebrow"><span data-i18n-cat="{{ category }}">{{ category_label }}</span> · <span data-i18n="tile.pains.title">Consumer pain point</span></p>
+      <h2 id="pain-title-{{ p.rank }}" data-i18n="pain_item.{{ p.rank }}.label">{{ p.label }}</h2>
     </div>
     <form method="dialog">
       <button class="pain-close" aria-label="Close pain point details" autofocus>&times;</button>
@@ -11,45 +11,45 @@
   </header>
   <div class="pain-dialog-body">
     <section>
-      <h3>Detailed analysis</h3>
-      <p>{{ p.analysis }}</p>
+      <h3 data-i18n="pain.analysis">Detailed analysis</h3>
+      <p data-i18n="pain_item.{{ p.rank }}.analysis">{{ p.analysis }}</p>
     </section>
     <section>
-      <h3>Supporting evidence</h3>
+      <h3 data-i18n="pain.evidence">Supporting evidence</h3>
       <div class="pain-summary">
-        <strong>Research summary</strong>
-        <p>{{ p.evidence }}</p>
+        <strong data-i18n="pain.summary">Research summary</strong>
+        <p data-i18n="pain_item.{{ p.rank }}.evidence">{{ p.evidence }}</p>
       </div>
       {% set reports = ins.sources | selectattr('id', 'defined') | selectattr('id', 'in', p.source_ids) | list %}
       {% for source in reports %}
       <dl class="pain-source">
-        <dt>Report</dt><dd>{{ source.name }}</dd>
-        <dt>Sample size</dt><dd>{{ source.sample_size or 'Not available in the current dataset' }}</dd>
-        <dt>Publication date</dt><dd>{{ source.published_at or 'Exact date not verified' }}</dd>
-        <dt>Source link</dt>
-        <dd><a href="{{ source.url }}" target="_blank" rel="noopener noreferrer">{{ source.link_type }} &#8599;</a></dd>
+        <dt data-i18n="pain.report">Report</dt><dd>{{ source.name }}</dd>
+        <dt data-i18n="pain.sample">Sample size</dt><dd>{{ source.sample_size or 'Not available in the current dataset' }}</dd>
+        <dt data-i18n="pain.date">Publication date</dt><dd>{{ source.published_at or 'Exact date not verified' }}</dd>
+        <dt data-i18n="pain.link">Source link</dt>
+        <dd><a href="{{ source.url }}">{{ source.link_type }} &#8599;</a></dd>
       </dl>
       {% else %}
       <dl class="pain-source">
-        <dt>Report</dt><dd>{{ p.source }}</dd>
-        <dt>Sample size</dt><dd>Not available in the current dataset</dd>
-        <dt>Publication date</dt><dd>Not verified</dd>
-        <dt>Source link</dt><dd>No verified link for this claim</dd>
+        <dt data-i18n="pain.report">Report</dt><dd>{{ p.source }}</dd>
+        <dt data-i18n="pain.sample">Sample size</dt><dd>Not available in the current dataset</dd>
+        <dt data-i18n="pain.date">Publication date</dt><dd>Not verified</dd>
+        <dt data-i18n="pain.link">Source link</dt><dd>No verified link for this claim</dd>
       </dl>
       {% endfor %}
-      <h4>Original consumer comments</h4>
+      <h4 data-i18n="pain.comments">Original consumer comments</h4>
       {% for comment in p.original_comments or [] %}
       <blockquote class="pain-comment">
         <p>{{ comment.text }}</p>
-        {% if comment.url %}<a href="{{ comment.url }}" target="_blank" rel="noopener noreferrer">Original comment &#8599;</a>{% endif %}
+        {% if comment.url %}<a href="{{ comment.url }}" data-i18n="pain.original_comment">Original comment &#8599;</a>{% endif %}
       </blockquote>
       {% else %}
-      <p class="pain-note">No original consumer comments are available in the current dataset.</p>
+      <p class="pain-note" data-i18n="pain.no_comments">No original consumer comments are available in the current dataset.</p>
       {% endfor %}
     </section>
     <section>
-      <h3>Marketing direction</h3>
-      <p>{{ p.marketing_direction }}</p>
+      <h3 data-i18n="pain.marketing">Marketing direction</h3>
+      <p data-i18n="pain_item.{{ p.rank }}.marketing">{{ p.marketing_direction }}</p>
     </section>
   </div>
 </dialog>

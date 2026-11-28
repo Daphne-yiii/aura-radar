@@ -80,9 +80,11 @@ def read_profile(key):
 
 
 def market_map(profile):
-    # Most recent curated snapshot per product, without treating carried-forward rows as new data.
+    # Most recent snapshot per product from SQLite (or static BOARDS fallback).
+    state = store.load_state()
+    boards = state.get("product_boards") or products.BOARDS
     seen, peers = set(), []
-    for quarter, rows in sorted(products.BOARDS.items(), reverse=True):
+    for quarter, rows in sorted(boards.items(), reverse=True):
         for row in rows:
             key = (row["brand"], row["name"])
             if key in seen or row["category"] != profile["category"]:

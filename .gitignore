@@ -14,7 +14,11 @@ venv/
 build/
 dist/
 
-# ---- Runtime logs ----
+# ---- Runtime logs & caches ----
 *.log
 data/state.json.tmp
+data/img_cache/
 data/opportunity.sqlite3*
+data/*.sqlite3-wal
+data/*.sqlite3-shm
+data/*.sqlite3-journal

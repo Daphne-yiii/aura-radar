@@ -4,98 +4,137 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Competitive Market Map · Aura Radar</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/competitive.css') }}">
-  <script defer src="{{ url_for('static', filename='js/competitive.js') }}?v=2"></script>
+  <link rel="icon" href="{{ url_for('static', filename='img/favicon.ico') }}?v=13" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="{{ url_for('static', filename='js/theme.js') }}?v=1"></script>
+  <script src="{{ url_for('static', filename='js/i18n.js') }}?v=3"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=28">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/competitive.css') }}?v=6">
+  <script defer src="{{ url_for('static', filename='js/competitive.js') }}?v=6"></script>
 </head>
-<body>
-  <header class="competitive-top">
-    <a id="competitive-home" href="{{ url_for('index', category=category) if category != 'ALL' else url_for('index') }}">← Aura Radar</a>
-    <a href="{{ url_for('opportunity.page') }}">Opportunity Lab</a>
-  </header>
-  <main class="competitive-shell">
-    <div class="competitive-heading">
-      <div>
-        <p class="eyebrow">Competitive intelligence</p>
-        <h1>Market positioning map</h1>
+<body class="sanctuary-body">
+  {% set nav_cat = category if category != 'ALL' else 'skincare' %}
+  <div class="sanctuary-window">
+    <header class="competitive-top">
+      <div class="brand">
+        <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+        <a id="competitive-home" class="brand-home" href="{{ url_for('index', category=category) if category != 'ALL' else url_for('index') }}">
+          <span class="crescent-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M13.5 5.2A7 7 0 0 0 13.5 18.8"/></svg>
+          </span>
+          <span>&larr; Aura Radar</span>
+        </a>
       </div>
-      <p id="market-updated" class="competitive-muted" aria-live="polite">Loading market snapshots…</p>
-    </div>
-
-    <section class="competitive-controls" aria-label="Map controls">
-      <label>Horizontal axis
-        <select id="axis-x">
-          <option value="price">Price</option>
-          <option value="rating">Customer rating</option>
-          <option value="reviews">Review volume</option>
-          <option value="index">Sales index</option>
-          <option value="momentum">Momentum</option>
-        </select>
-      </label>
-      <label>Vertical axis
-        <select id="axis-y">
-          <option value="rating">Customer rating</option>
-          <option value="price">Price</option>
-          <option value="reviews">Review volume</option>
-          <option value="index">Sales index</option>
-          <option value="momentum">Momentum</option>
-        </select>
-      </label>
-      <label>Category
-        <select id="category-filter">
-          <option value="ALL">All categories</option>
-          {% for key, (label, _, _affinity) in groups.items() %}
-          <option value="{{ key }}"{% if key == category %} selected{% endif %}>{{ label }}</option>
-          {% endfor %}
-        </select>
-      </label>
-      <label>Currency
-        <select id="currency-filter">
-          <option value="USD">USD</option>
-          <option value="CNY">CNY</option>
-        </select>
-      </label>
-    </section>
-
-    <div class="competitive-layout">
-      <section class="competitive-map-section" aria-labelledby="map-title">
-        <div class="competitive-map-head">
-          <div><h2 id="map-title">Selected products</h2><p id="map-summary" class="competitive-muted" aria-live="polite"></p></div>
-          <p class="bubble-key"><span aria-hidden="true"></span> Bubble size · sales index</p>
+      <div class="top-notch sub-notch">
+        <span class="notch-pill-static" data-sub="Positioning · Scatter Radar" data-i18n="notch.comp_title" data-i18n-sub="notch.comp_sub">Competitive Map</span>
+      </div>
+      <div class="topbar-controls">
+        <div class="lang-switcher" role="group" aria-label="Language">
+          <button type="button" data-lang-option="en" aria-pressed="true" title="English">EN</button>
+          <button type="button" data-lang-option="zh" aria-pressed="false" title="简体中文">中文</button>
         </div>
-        <div class="competitive-plot-frame">
-          <span id="axis-y-label" class="competitive-y-label">Customer rating</span>
-          <div class="competitive-plot-wrap">
-            <div id="market-map" class="competitive-plot" role="group" aria-label="Interactive market positioning map"></div>
-            <div class="competitive-x-label" id="axis-x-label">Price</div>
-          </div>
+        <div class="theme-switcher" role="group" aria-label="Color theme">
+          <button type="button" data-theme-option="auto" aria-pressed="true" data-i18n="theme.auto" title="Follow system appearance">Auto</button>
+          <button type="button" data-theme-option="light" aria-pressed="false" data-i18n="theme.light" title="White-Pink Light">Light</button>
+          <button type="button" data-theme-option="dark" aria-pressed="false" data-i18n="theme.dark" title="Nocturne Dark">Dark</button>
         </div>
-        <p id="map-status" class="competitive-status" role="status"></p>
-      </section>
+        <a class="nav-pill-link" href="{{ url_for('index', section='products', category=nav_cat) }}" data-i18n="nav.retail_board">Retail Board</a>
+        <a class="nav-pill-link is-primary" href="{{ url_for('opportunity.page', category=nav_cat) }}" data-i18n="nav.opp_lab">Opportunity Lab &rarr;</a>
+      </div>
+    </header>
+    <main class="competitive-shell">
+      <div class="competitive-heading">
+        <div>
+          <p class="eyebrow" data-i18n="comp.eyebrow">Competitive intelligence</p>
+          <h1 data-i18n="comp.title">Market positioning map</h1>
+        </div>
+        <p id="market-updated" class="competitive-muted" aria-live="polite" data-i18n="comp.loading">Loading market snapshots…</p>
+      </div>
 
-      <aside class="competitive-picker" aria-labelledby="picker-title">
-        <div class="picker-head">
-          <div><h2 id="picker-title">Competitors</h2><p id="selected-count" class="competitive-muted"></p></div>
-          <div class="picker-actions">
-            <button type="button" id="select-visible">Select visible</button>
-            <button type="button" id="clear-visible">Clear visible</button>
-          </div>
-        </div>
-        <label class="picker-search">Search products
-          <input id="competitor-search" type="search" maxlength="100" placeholder="Brand or product">
+      <section class="competitive-controls" aria-label="Map controls">
+        <label><span data-i18n="comp.axis_x">Horizontal axis</span>
+          <select id="axis-x">
+            <option value="price" data-i18n="comp.metric_price">Price</option>
+            <option value="rating" data-i18n="comp.metric_rating">Customer rating</option>
+            <option value="reviews" data-i18n="comp.metric_reviews">Review volume</option>
+            <option value="index" data-i18n="comp.metric_index">Sales index</option>
+            <option value="momentum" data-i18n="comp.metric_momentum">Momentum</option>
+          </select>
         </label>
-        <div id="competitor-list" class="competitor-list" aria-label="Choose competitors to plot"></div>
-      </aside>
-
-      <section class="competitive-detail" aria-labelledby="detail-title">
-        <div id="detail-empty" class="detail-empty">
-          <p class="eyebrow">Product detail</p>
-          <h2 id="detail-title">Select a bubble</h2>
-          <p class="competitive-muted">Choose a plotted product to inspect its market snapshot and retail evidence.</p>
-        </div>
-        <article id="product-detail" hidden></article>
+        <label><span data-i18n="comp.axis_y">Vertical axis</span>
+          <select id="axis-y">
+            <option value="rating" data-i18n="comp.metric_rating">Customer rating</option>
+            <option value="price" data-i18n="comp.metric_price">Price</option>
+            <option value="reviews" data-i18n="comp.metric_reviews">Review volume</option>
+            <option value="index" data-i18n="comp.metric_index">Sales index</option>
+            <option value="momentum" data-i18n="comp.metric_momentum">Momentum</option>
+          </select>
+        </label>
+        <label><span data-i18n="comp.category">Category</span>
+          <select id="category-filter">
+            <option value="ALL" data-i18n="comp.all_cats">All categories</option>
+            {% for key, (label, _, _affinity) in groups.items() %}
+            <option value="{{ key }}"{% if key == category %} selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label><span data-i18n="comp.currency">Currency</span>
+          <select id="currency-filter">
+            <option value="USD">USD</option>
+            <option value="CNY">CNY</option>
+          </select>
+        </label>
       </section>
-    </div>
-  </main>
+
+      <div class="competitive-layout">
+        <section class="competitive-map-section" aria-labelledby="map-title">
+          <div class="competitive-map-head">
+            <div>
+              <h2 id="map-title" data-i18n="comp.selected_products">Selected products</h2>
+              <p id="map-summary" class="competitive-muted" aria-live="polite"></p>
+            </div>
+            <div class="map-legend-group">
+              <p class="bubble-key"><span aria-hidden="true"></span> <em style="font-style:normal" data-i18n="comp.bubble_key">Bubble size · sales index</em></p>
+              <span class="quadrant-pill" id="sweet-spot-label" data-i18n="comp.sweet_spot">Top-Right · High-Value Zone</span>
+            </div>
+          </div>
+          <div class="competitive-plot-frame">
+            <span id="axis-y-label" class="competitive-y-label">Customer rating</span>
+            <div class="competitive-y-ticks" id="axis-y-ticks" aria-hidden="true"></div>
+            <div class="competitive-plot-wrap">
+              <div id="market-map" class="competitive-plot" role="group" aria-label="Interactive market positioning map"></div>
+              <div class="competitive-x-ticks" id="axis-x-ticks" aria-hidden="true"></div>
+              <div class="competitive-x-label" id="axis-x-label">Price</div>
+            </div>
+          </div>
+          <p id="map-status" class="competitive-status" role="status"></p>
+        </section>
+
+        <aside class="competitive-picker" aria-labelledby="picker-title">
+          <div class="picker-head">
+            <div><h2 id="picker-title" data-i18n="comp.competitors">Competitors</h2><p id="selected-count" class="competitive-muted"></p></div>
+            <div class="picker-actions">
+              <button type="button" id="select-visible" data-i18n="comp.select_visible">Select visible</button>
+              <button type="button" id="clear-visible" data-i18n="comp.clear_visible">Clear visible</button>
+            </div>
+          </div>
+          <label class="picker-search"><span data-i18n="comp.search_label">Search products</span>
+            <input id="competitor-search" type="search" maxlength="100" data-i18n-ph="comp.search_ph" placeholder="Brand or product">
+          </label>
+          <div id="competitor-list" class="competitor-list" aria-label="Choose competitors to plot"></div>
+        </aside>
+
+        <section class="competitive-detail" aria-labelledby="detail-title">
+          <div id="detail-empty" class="detail-empty">
+            <p class="eyebrow" data-i18n="comp.detail_eyebrow">Product detail</p>
+            <h2 id="detail-title" data-i18n="comp.detail_title">Select a bubble</h2>
+            <p class="competitive-muted" data-i18n="comp.detail_hint">Hover any bubble to preview its positioning, or click to inspect full retail metrics and consumer review evidence.</p>
+          </div>
+          <article id="product-detail" hidden></article>
+        </section>
+      </div>
+    </main>
+  </div>
 </body>
 </html>

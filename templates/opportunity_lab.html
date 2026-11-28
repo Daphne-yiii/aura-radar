@@ -4,58 +4,101 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Product Opportunity Lab · Aura Radar</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/opportunity.css') }}">
-  <script defer src="{{ url_for('static', filename='js/opportunity.js') }}"></script>
+  <link rel="icon" href="{{ url_for('static', filename='img/favicon.ico') }}?v=13" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="{{ url_for('static', filename='js/theme.js') }}?v=1"></script>
+  <script src="{{ url_for('static', filename='js/i18n.js') }}?v=2"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=28">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/opportunity.css') }}?v=6">
+  <script defer src="{{ url_for('static', filename='js/opportunity.js') }}?v=2"></script>
 </head>
-<body>
-  <header class="lab-top"><a href="{{ url_for('index', category=workspace_category) }}">← Workspace overview</a><span>Product research</span></header>
-  <main class="lab-shell">
-    <h1>Product Opportunity Lab</h1>
-    <p class="lab-muted">Save your product brief, compare your target positioning, and explore an opportunity.</p>
-    <div class="lab-grid">
-      <section class="lab-panel" aria-labelledby="profile-heading">
-        <h2 id="profile-heading">Brand profile</h2>
-        <form id="brand-form">
-          <label>Brand name<input name="name" maxlength="80" required placeholder="e.g. Studio Bloom"></label>
-          <label>Target audience<input name="audience" maxlength="180" required placeholder="e.g. Sensitive-skin shoppers"></label>
-          <label>Product development brief<textarea name="brief" maxlength="1600" rows="4" required placeholder="Describe the product, benefit, and constraints."></textarea></label>
-          <label>Category<select name="category">
-            {% for value, label in categories.items() %}<option value="{{ value }}"{% if value == default_category %} selected{% endif %}>{{ label }}</option>{% endfor %}
-          </select></label>
-          <div class="lab-fields">
-            <label>Currency<select name="currency"><option>USD</option><option>CNY</option></select></label>
-            <label>Target price<input name="price" type="number" min=".01" max="100000" step=".01" required></label>
-            <label>Target rating / 5<input name="rating" type="number" min="1" max="5" step=".01" required></label>
-          </div>
-          <div class="lab-actions">
-            <button class="lab-button" id="save-profile">Save brand profile</button>
-          </div>
-          <p class="lab-status" id="profile-status" role="status"></p>
-          <p class="lab-muted lab-small">Saved to the database. Access is linked to this browser.</p>
-        </form>
-      </section>
-      <section class="lab-panel" aria-labelledby="map-heading">
-        <h2 id="map-heading">Brand positioning map</h2>
-        <p class="lab-muted" id="map-caption">Save a profile to plot your target against comparable products.</p>
-        <div id="lab-map"></div>
-      </section>
-      <section class="lab-panel lab-analysis" aria-labelledby="analysis-heading">
-        <h2 id="analysis-heading">Explore an opportunity</h2>
-        <div class="lab-actions">
-          <label>Analysis direction<select id="lab-direction">
-            <option value="needs">Consumer needs</option>
-            <option value="gaps">Market gaps</option>
-            <option value="concept">Product concept</option>
-          </select></label>
-          <button type="button" class="lab-button" id="generate-ai" disabled>Generate with AI</button>
-          <button type="button" class="lab-button lab-secondary" id="generate-preview" disabled>Run rules-based preview</button>
+<body class="sanctuary-body">
+  <div class="sanctuary-window">
+    <header class="lab-top">
+      <div class="brand">
+        <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+        <a class="brand-home" href="{{ url_for('index', category=workspace_category) }}">
+          <span class="crescent-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M13.5 5.2A7 7 0 0 0 13.5 18.8"/></svg>
+          </span>
+          <span data-i18n="nav.overview_back">&larr; Workspace overview</span>
+        </a>
+      </div>
+      <div class="top-notch sub-notch">
+        <span class="notch-pill-static" data-sub="Concept · Synthesis" data-i18n="notch.lab_title" data-i18n-sub="notch.lab_sub">Opportunity Lab</span>
+      </div>
+      <div class="topbar-controls">
+        <div class="lang-switcher" role="group" aria-label="Language">
+          <button type="button" data-lang-option="en" aria-pressed="true" title="English">EN</button>
+          <button type="button" data-lang-option="zh" aria-pressed="false" title="简体中文">中文</button>
         </div>
-        <p class="lab-muted lab-small" id="ai-availability">Checking AI configuration…</p>
-        <p class="lab-status" id="analysis-status" role="status"></p>
-        <div id="lab-result"></div>
-      </section>
-    </div>
-  </main>
+        <div class="theme-switcher" role="group" aria-label="Color theme">
+          <button type="button" data-theme-option="auto" aria-pressed="true" data-i18n="theme.auto" title="Follow system appearance">Auto</button>
+          <button type="button" data-theme-option="light" aria-pressed="false" data-i18n="theme.light" title="White-Pink Light">Light</button>
+          <button type="button" data-theme-option="dark" aria-pressed="false" data-i18n="theme.dark" title="Nocturne Dark">Dark</button>
+        </div>
+        <a class="nav-pill-link" href="{{ url_for('competitive_tool', category=workspace_category) }}" data-i18n="nav.comp_map">Competitive Map</a>
+        <span class="nav-pill-tag" data-i18n="nav.product_research">Product research</span>
+      </div>
+    </header>
+    <main class="lab-shell">
+      <p class="eyebrow" data-i18n="lab.eyebrow">Product synthesis</p>
+      <h1 data-i18n="lab.title">Product Opportunity Lab</h1>
+      <p class="lab-muted" data-i18n="lab.sub">Save your product brief, compare your target positioning, and explore an opportunity.</p>
+      <div class="lab-grid">
+        <section class="lab-panel" aria-labelledby="profile-heading">
+          <h2 id="profile-heading" data-i18n="lab.profile_heading">Brand profile</h2>
+          <form id="brand-form">
+            <label><span data-i18n="lab.brand_name">Brand name</span><input name="name" maxlength="80" required data-i18n-ph="lab.brand_ph" placeholder="e.g. Studio Bloom"></label>
+            <label><span data-i18n="lab.audience">Target audience</span><input name="audience" maxlength="180" required data-i18n-ph="lab.audience_ph" placeholder="e.g. Sensitive-skin shoppers"></label>
+            <label><span data-i18n="lab.brief">Product development brief</span><textarea name="brief" maxlength="1600" rows="4" required data-i18n-ph="lab.brief_ph" placeholder="Describe the product, benefit, and constraints."></textarea></label>
+            <label><span data-i18n="lab.category">Category</span><select name="category">
+              {% for value, label in categories.items() %}<option value="{{ value }}"{% if value == default_category %} selected{% endif %}>{{ label }}</option>{% endfor %}
+            </select></label>
+            <div class="lab-fields">
+              <label><span data-i18n="lab.currency">Currency</span><select name="currency"><option>USD</option><option>CNY</option></select></label>
+              <label><span data-i18n="lab.price">Target price</span><input name="price" type="number" min=".01" max="100000" step=".01" required></label>
+              <label><span data-i18n="lab.rating">Target rating / 5</span><input name="rating" type="number" min="1" max="5" step=".01" required></label>
+            </div>
+            <div class="lab-actions">
+              <button class="lab-button" id="save-profile" data-i18n="lab.save_btn">Save brand profile</button>
+            </div>
+            <p class="lab-status" id="profile-status" role="status"></p>
+            <p class="lab-muted lab-small" data-i18n="lab.db_note">Saved to the database. Access is linked to this browser.</p>
+          </form>
+        </section>
+        <section class="lab-panel lab-map-panel" aria-labelledby="map-heading">
+          <h2 id="map-heading" data-i18n="lab.map_heading">Brand positioning map</h2>
+          <p class="lab-muted" id="map-caption" data-i18n="lab.map_caption">Save a profile to plot your target against comparable products.</p>
+          <div id="lab-map">
+            <div class="lab-empty-guide">
+              <p class="eyebrow" data-i18n="lab.how_it_works">How it works</p>
+              <ul>
+                <li data-i18n="lab.step1"><strong>1 · Define Brief</strong> — Set your target price, rating goal, and product concept on the left.</li>
+                <li data-i18n="lab.step2"><strong>2 · Plot Peers</strong> — Compare your target positioning directly against category retail benchmarks.</li>
+                <li data-i18n="lab.step3"><strong>3 · Synthesize</strong> — Run rules-based or AI opportunity analysis grounded in station signals.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+        <section class="lab-panel lab-analysis" aria-labelledby="analysis-heading">
+          <h2 id="analysis-heading" data-i18n="lab.explore_heading">Explore an opportunity</h2>
+          <div class="lab-actions">
+            <label><span data-i18n="lab.direction">Analysis direction</span><select id="lab-direction">
+              <option value="needs" data-i18n="lab.dir_needs">Consumer needs</option>
+              <option value="gaps" data-i18n="lab.dir_gaps">Market gaps</option>
+              <option value="concept" data-i18n="lab.dir_concept">Product concept</option>
+            </select></label>
+            <button type="button" class="lab-button" id="generate-ai" disabled data-i18n="lab.btn_ai">Generate with AI</button>
+            <button type="button" class="lab-button lab-secondary" id="generate-preview" disabled data-i18n="lab.btn_preview">Run rules-based preview</button>
+          </div>
+          <p class="lab-muted lab-small" id="ai-availability" data-i18n="lab.checking_ai">Checking AI configuration…</p>
+          <p class="lab-status" id="analysis-status" role="status"></p>
+          <div id="lab-result"></div>
+        </section>
+      </div>
+    </main>
+  </div>
 </body>
 </html>

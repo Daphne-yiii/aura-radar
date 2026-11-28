@@ -31,7 +31,6 @@ def _ensure_quarter_board(state):
     stamps = state.setdefault("board_updated_at", {})
     prev = sorted(boards, reverse=True)
     if prev and prev[0] != quarter:
-        # New quarter started — freeze the closing board, then start a new one.
         boards[prev[0]] = products.build_board(prev[0], state["trends"], state)
     boards[quarter] = products.build_board(quarter, state["trends"], state)
     stamps[quarter] = datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -39,26 +38,23 @@ def _ensure_quarter_board(state):
 
 
 def _loop():
-    from .sources import refresh
+    from .sources import refresh, refresh_lock
     while True:
-        try:
-            refresh()
-        except Exception:
-            pass
-        try:
-            state = store.load_state()
-            month = datetime.now(timezone.utc).strftime("%Y-%m")
-            d = build_digest(month, state["trends"])
-            if d:
-                state["digests"][month] = d
-                store.save_state(state)
-            _ensure_last_month_digest(state)
-        except Exception:
-            pass
-        try:
-            _ensure_quarter_board(store.load_state())
-        except Exception:
-            pass
+        if refresh_lock.acquire(blocking=False):
+            try:
+                refresh(_lock_held=True)
+                state = store.load_state()
+                month = datetime.now(timezone.utc).strftime("%Y-%m")
+                d = build_digest(month, state["trends"])
+                if d:
+                    state["digests"][month] = d
+                    store.save_state(state)
+                _ensure_last_month_digest(state)
+                _ensure_quarter_board(store.load_state())
+            except Exception:
+                pass
+            finally:
+                refresh_lock.release()
         time.sleep(max(REFRESH_INTERVAL_HOURS, 1) * 3600)
 
 

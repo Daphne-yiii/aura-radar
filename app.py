@@ -17,13 +17,15 @@ from backend.config import (CATEGORIES, REGION_LABELS, SOURCES, TIER_COLORS,
                             USER_AGENT)
 from backend.digest import build_digest
 from backend.opportunity import create_lab
-from backend.sources import refresh
+from backend.sources import collect_jobs, refresh, refresh_lock
+from backend.sources.http_client import (ascii_ca_bundle, get_session,
+                                         is_safe_public_url, read_cached_image,
+                                         write_cached_image)
 
 app = Flask(__name__)
 app.config["TEMPLATES_AUTO_RELOAD"] = True
 app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 60  # avoid stale static assets in dev
 app.jinja_env.auto_reload = True
-_refresh_lock = threading.Lock()
 _refresh_status = {"state": "idle", "phase": "idle", "completed": 0, "total": 0,
                    "errors": [], "error": None}
 
@@ -143,6 +145,9 @@ def api_status():
         "last_refresh": state["last_refresh"],
         "updated_at": state["updated_at"],
         "total_trends": len(state["trends"]),
+        "active_quarter": products.current_quarter(),
+        "stats": state.get("stats") or {},
+        "refresh_runs": state.get("refresh_runs") or [],
         "months": months,
         "source_status": state["source_status"],
         "sources": SOURCES,
@@ -161,6 +166,9 @@ def api_trends():
     category = request.args.get("category", "ALL")
     month = request.args.get("month")
     q = (request.args.get("q") or "").strip()
+    signal_type = (request.args.get("signal_type") or "all").strip().lower()
+    if signal_type not in ("all", "editorial", "catalog"):
+        return jsonify(error="Select a valid signal type."), 422
     if len(q) > 120:
         return jsonify(error="Search text must be 120 characters or fewer."), 422
     if region not in ("ALL", *REGION_LABELS):
@@ -172,23 +180,19 @@ def api_trends():
     if month and not re.fullmatch(r"\d{4}-(?:0[1-9]|1[0-2])", month):
         return jsonify(error="Select a valid month."), 422
     try:
-        limit = min(max(int(request.args.get("limit", 200)), 1), 500)
+        limit = min(max(int(request.args.get("limit", 250)), 1), 2000)
     except (TypeError, ValueError):
-        return jsonify(error="Limit must be a whole number from 1 to 500."), 422
+        return jsonify(error="Limit must be a whole number from 1 to 2000."), 422
     q = q.casefold()
-    # Catalog quality gate (Sep 2026):
-    # • Every catalog card must show a real product photo — emoji placeholders
-    #   are no longer acceptable. /api/img will then proxy the URL.
-    # • Social scraper output (TikTok / Rednote DDG) is only kept when it
-    #   actually carries a product_image. Curated + paid feeds always pass.
+    _CATALOG_SOURCES = {"Open Beauty Facts", "Makeup Catalog"}
     out = []
+    editorial_count = 0
+    catalog_count = 0
     for t in trends:
         ev = t.get("evidence") or {}
         if not ev.get("product_image"):
             continue
         if t.get("source") in ("TikTok", "Rednote") and t.get("tier") == "live":
-            # Scraped social: only allow if a curated entry carried research data
-            # (tier "paid" or "curated") or the entry was explicitly enriched.
             if not ev.get("quote"):
                 continue
         if region and region != "ALL" and region not in t["regions"]:
@@ -199,9 +203,23 @@ def api_trends():
             continue
         if q and q not in (t["title"] + " " + t["summary"]).lower():
             continue
+        is_cat = t.get("source") in _CATALOG_SOURCES
+        if is_cat:
+            catalog_count += 1
+        else:
+            editorial_count += 1
+        if signal_type == "editorial" and is_cat:
+            continue
+        if signal_type == "catalog" and not is_cat:
+            continue
         out.append(t)
-    out.sort(key=lambda t: -t.get("heat", 0))
-    return jsonify({"count": len(out), "trends": out[:limit]})
+    out.sort(key=lambda t: (-t.get("heat", 0), t.get("source") in _CATALOG_SOURCES))
+    return jsonify({
+        "count": len(out),
+        "editorial_count": editorial_count,
+        "catalog_count": catalog_count,
+        "trends": out[:limit],
+    })
 
 
 @app.route("/api/digest/<month>")
@@ -238,19 +256,10 @@ def api_products_top():
     if quarter and not re.fullmatch(r"[0-9]{4}-Q[1-4]", quarter):
         return jsonify(error="Select a valid quarter."), 422
     quarter = quarter or products.current_quarter()
-    data = products.board_summary(quarter, state["trends"], state)
+    data = products.board_summary(quarter, state["trends"], state, members=members)
     if members is not None:
-        snapshot = products.BOARDS.get(quarter) or state.get("product_boards", {}).get(quarter)
-        rows = [p for p in data["products"] if workspace.matches([p["category"]], members)] if snapshot else []
-        data["products"] = [dict(p, rank=rank) for rank, p in enumerate(rows, 1)]
-        data["total_reviews"] = sum(p["reviews"] for p in rows)
-        data["avg_rating"] = round(sum(p["rating"] for p in rows) / len(rows), 2) if rows else None
-        retail_keys = {r["key"] for p in rows for r in p["retailer_links"]}
+        retail_keys = {r["key"] for p in data["products"] for r in p["retailer_links"]}
         data["retailer_count"] = len(retail_keys)
-        data["categories"] = {key: sum(p["category"] == key for p in rows) for key in members
-                              if any(p["category"] == key for p in rows)}
-        data["markets"] = {key: sum(p["market"] == key for p in rows) for key in {p["market"] for p in rows}}
-        data["retailers"] = sorted(products.RETAILERS[key]["label"] for key in retail_keys)
     else:
         retail_keys = products.RETAILERS.keys()
     data["quarters"] = products.quarters_available(state)
@@ -310,8 +319,18 @@ def api_competitive_products():
                 "review_source": product.get("review_source", ""),
                 "retailer_links": product.get("retailer_links", []),
             }
+    per_cat_cap = 25
+    cat_seen = {}
+    items = sorted(selected.values(), key=lambda item: (-item["index"], item["brand"]))
+    capped = []
+    for item in items:
+        c = item["category"]
+        if cat_seen.get(c, 0) >= per_cat_cap:
+            continue
+        cat_seen[c] = cat_seen.get(c, 0) + 1
+        capped.append(item)
     return jsonify(
-        products=sorted(selected.values(), key=lambda item: (-item["index"], item["brand"])),
+        products=capped,
         categories=CATEGORIES,
         groups={key: members for key, (_, members, _) in workspace.GROUPS.items()},
         updated_at=state.get("board_updated_at", {}).get(max(boards, default=""))
@@ -321,10 +340,10 @@ def api_competitive_products():
 
 @app.route("/api/refresh", methods=["POST"])
 def api_refresh():
-    if not _refresh_lock.acquire(blocking=False):
+    if not refresh_lock.acquire(blocking=False):
         return jsonify(error="A refresh is already running.", refresh=dict(_refresh_status)), 409
-    _refresh_status.update(state="running", phase="starting", completed=0, total=11,
-                           errors=[], error=None)
+    _refresh_status.update(state="running", phase="starting", completed=0, total=len(collect_jobs()),
+                           errors=[], error=None, stats=None, run_id=None)
 
     def progress(source, completed, total):
         if source in ("collecting", "saving", "complete"):
@@ -334,16 +353,20 @@ def api_refresh():
 
     def _bg():
         try:
-            result = refresh(progress)
+            result = refresh(progress, _lock_held=True)
             failures = [name for name, status in result["status"].items() if not status.get("ok")]
-            _refresh_status.update(state="partial" if failures else "complete",
+            ok_live = sum(1 for name, status in result["status"].items() if status.get("ok") and status.get("count", 0) > 0)
+            state_name = "complete" if ok_live >= 3 else ("partial" if failures else "complete")
+            _refresh_status.update(state=state_name,
                                    phase="complete", completed=_refresh_status["total"],
-                                   errors=failures, error=None)
+                                   errors=failures if state_name == "partial" else [],
+                                   warnings=failures, error=None,
+                                   stats=result.get("stats"), run_id=result.get("run_id"))
         except Exception as exc:
             _refresh_status.update(state="failed", phase="failed",
                                    error=f"{type(exc).__name__}: {str(exc)[:240]}")
         finally:
-            _refresh_lock.release()
+            refresh_lock.release()
     threading.Thread(target=_bg, daemon=True).start()
     return jsonify({"ok": True, "message": "refresh started"})
 
@@ -355,27 +378,25 @@ def api_refresh_status():
 
 @app.route("/api/img")
 def api_img():
-    """Image proxy: strips Referer so hotlink-protected product photos render.
-
-    Tries `curl_cffi` with a Chrome TLS impersonation first (handles image
-    CDNs that 403 plain urllib3 fingerprints, e.g. cdn.trendhunterstatic.com)
-    and falls back to plain `requests` if curl_cffi can't reach the URL or
-    returns non-200 — that path works for CDNs that actively reject Chrome
-    bot fingerprints but accept urllib3 (rare but observed).
-    """
+    """Image proxy: strips Referer, guards against SSRF, and caches locally."""
     url = request.args.get("url", "")
-    if not url.startswith(("http://", "https://")):
+    if not is_safe_public_url(url):
         return Response(status=400)
+    cached = read_cached_image(url)
+    if cached is not None:
+        data, ctype = cached
+        return Response(data, content_type=ctype,
+                        headers={"Cache-Control": "public, max-age=86400"})
     r = None
     try:
         from curl_cffi import requests as creq
         try:
-            r = creq.get(url, impersonate="chrome124", timeout=15)
+            r = creq.get(url, impersonate="chrome124", verify=ascii_ca_bundle(), timeout=15)
         except Exception:
             r = None
         if r is None or r.status_code != 200 or "image" not in r.headers.get("content-type", ""):
             try:
-                fallback = requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=10)
+                fallback = get_session().get(url, headers={"User-Agent": USER_AGENT}, timeout=10)
                 if fallback.status_code == 200 and "image" in fallback.headers.get("content-type", ""):
                     r = fallback
             except requests.RequestException:
@@ -384,7 +405,9 @@ def api_img():
             return Response(status=502)
         if len(r.content) > 5 * 1024 * 1024:
             return Response(status=502)
-        return Response(r.content, content_type=r.headers["content-type"],
+        ctype = r.headers["content-type"]
+        write_cached_image(url, r.content, ctype)
+        return Response(r.content, content_type=ctype,
                         headers={"Cache-Control": "public, max-age=86400"})
     except Exception:
         return Response(status=502)

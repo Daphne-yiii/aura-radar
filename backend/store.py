@@ -1,75 +1,93 @@
-"""Thread-safe JSON persistence for trend items and monthly digests."""
+"""SQLite-backed persistence facade with thread-safe access and legacy migration."""
+import copy
 import json
 import os
 import threading
-import time
 from datetime import datetime, timezone
 
+from . import database, products
 from .config import DATA_DIR, STATE_FILE
 
 _lock = threading.RLock()
+_migrated_for_path = None
 
 
 def _now_iso():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
-def _empty_state():
-    return {"trends": [], "digests": {}, "last_refresh": None,
-            "source_status": {}, "product_boards": {},
-            "board_updated_at": {}, "updated_at": _now_iso()}
+def _ensure_ready():
+    global _migrated_for_path
+    cur_path = str(database.db_path())
+    if _migrated_for_path == cur_path:
+        return
+    with _lock:
+        if _migrated_for_path == cur_path:
+            return
+        database.migrate_if_empty(STATE_FILE, products.BOARDS)
+        _migrated_for_path = cur_path
 
 
 def load_state():
-    with _lock:
-        if not os.path.exists(STATE_FILE):
-            return _empty_state()
-        try:
-            with open(STATE_FILE, "r", encoding="utf-8") as f:
-                state = json.load(f)
-            state.setdefault("trends", [])
-            state.setdefault("digests", {})
-            state.setdefault("source_status", {})
-            state.setdefault("product_boards", {})
-            state.setdefault("board_updated_at", {})
-            return state
-        except (json.JSONDecodeError, OSError):
-            return _empty_state()
+    _ensure_ready()
+    return database.load_full_state(static_boards=products.BOARDS)
 
 
 def save_state(state):
+    """Persist metadata, digests, and active-quarter boards to `radar.sqlite3`."""
+    _ensure_ready()
+    active_q = database.current_quarter()
     with _lock:
-        os.makedirs(DATA_DIR, exist_ok=True)
-        state["updated_at"] = _now_iso()
-        tmp = STATE_FILE + ".tmp"
-        with open(tmp, "w", encoding="utf-8") as f:
-            json.dump(state, f, ensure_ascii=False, indent=1)
-        os.replace(tmp, STATE_FILE)
+        with database.connect() as conn:
+            for month, payload in (state.get("digests") or {}).items():
+                conn.execute(
+                    """
+                    INSERT INTO digests (month, payload_json, updated_at)
+                    VALUES (?, ?, ?)
+                    ON CONFLICT(month) DO UPDATE SET
+                        payload_json = excluded.payload_json,
+                        updated_at = excluded.updated_at
+                    """,
+                    (month, json.dumps(payload, ensure_ascii=False), _now_iso()),
+                )
+            if state.get("product_boards", {}).get(active_q):
+                database.upsert_quarter_products(conn, state["product_boards"][active_q], active_q)
+            if state.get("last_refresh"):
+                database._set_meta(conn, "last_refresh", str(state["last_refresh"]))
+            if state.get("source_status") is not None:
+                database._set_meta(conn, "source_status", state["source_status"])
+            if state.get("board_updated_at") is not None:
+                database._set_meta(conn, "board_updated_at", state["board_updated_at"])
+            database._set_meta(conn, "updated_at", _now_iso())
 
 
-def upsert_trends(state, items):
-    """Merge new items into state, deduplicating by url / title-hash. Returns count added."""
+def upsert_trends(state, items, run_id=0, allow_historical_seed=False):
+    """Merge current-quarter items into SQLite without altering past quarters."""
+    _ensure_ready()
+    active_q = database.current_quarter()
     with _lock:
-        seen_urls = {t.get("url") for t in state["trends"] if t.get("url")}
-        seen_titles = {(t.get("title") or "").strip().lower() for t in state["trends"]}
-        added = 0
-        for it in items:
-            key = (it.get("title") or "").strip().lower()
-            if it.get("url") in seen_urls or key in seen_titles:
-                continue
-            state["trends"].append(it)
-            seen_urls.add(it.get("url"))
-            seen_titles.add(key)
-            added += 1
-        # keep the newest 1500 items
-        state["trends"].sort(key=lambda t: t.get("published") or "", reverse=True)
-        state["trends"] = state["trends"][:1500]
-        return added
+        with database.connect() as conn:
+            added, _updated = database.upsert_quarter_trends(
+                conn,
+                items,
+                active_quarter=active_q,
+                run_id=run_id,
+                allow_historical_seed=allow_historical_seed,
+            )
+    refreshed = load_state()
+    state["trends"] = refreshed["trends"]
+    return added
 
 
 def record_refresh(state, source_status):
-    state["last_refresh"] = _now_iso()
+    _ensure_ready()
+    ts = _now_iso()
+    state["last_refresh"] = ts
     state["source_status"] = source_status
+    with _lock:
+        with database.connect() as conn:
+            database._set_meta(conn, "last_refresh", ts)
+            database._set_meta(conn, "source_status", source_status)
 
 
 def get_digest(state, month):

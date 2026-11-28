@@ -8,243 +8,454 @@
 <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='img/favicon.png') }}?v=13">
 <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='img/logo-180.png') }}?v=13">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=19">
-<link rel="stylesheet" href="{{ url_for('static', filename='css/workspace.css') }}?v=2">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="{{ url_for('static', filename='js/theme.js') }}?v=1"></script>
+<script src="{{ url_for('static', filename='js/i18n.js') }}?v=4"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=30">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/workspace.css') }}?v=8">
 </head>
-<body data-workspace-category="{{ category }}" data-workspace-label="{{ category_label }}">
+<body class="sanctuary-body" data-workspace-category="{{ category }}" data-workspace-label="{{ category_label }}">
 
-<header class="topbar">
-  <div class="brand">
-    <div class="brand-mark"><img src="{{ url_for('static', filename='img/logo.png') }}?v=13" alt="Beauty"></div>
-    <div>
-      <h1>Aura <span>Radar</span></h1>
-      <p>Real-time beauty &amp; personal care trend intelligence</p>
+{% set cat_subs = {
+  'skincare': 'Barrier · Actives',
+  'hair': 'Scalp · Repair',
+  'color-cosmetics': 'Pigment · Glaze',
+  'fragrance': 'Scent · Niche',
+  'body': 'Ritual · Glow'
+} %}
+
+<div class="sanctuary-window">
+  <!-- Top Window Chrome + Signature Curved Notch -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+      <a class="brand-home" href="{{ url_for('index', category=category) }}">
+        <span class="crescent-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M13.5 5.2A7 7 0 0 0 13.5 18.8"/></svg>
+        </span>
+        <span class="brand-title">AURA <span>RADAR</span></span>
+      </a>
     </div>
-  </div>
-  <div class="topbar-controls">
-    <button class="saved-toggle" id="savedToggle" type="button">Saved <span id="savedCount">0</span></button>
-    <div class="refresh-meta" id="refreshMeta">loading…</div>
-    <button class="btn-refresh" id="btnRefresh" title="Refresh all sources">
-      <span class="spin" id="refreshIcon">⟳</span> Refresh
-    </button>
-  </div>
-</header>
 
-<section class="refresh-status" id="refreshStatus" hidden aria-live="polite">
-  <div class="refresh-status-line"><span id="refreshMessage">Preparing refresh…</span><span id="refreshPercent"></span></div>
-  <progress id="refreshProgress" max="100" value="0">0%</progress>
-  <ul id="refreshErrors"></ul>
-  <button type="button" class="evidence-button" id="retryRefresh" hidden>Retry refresh</button>
-</section>
+    <nav class="workspace-categories top-notch" aria-label="Research category">
+      {% for key, (label, _, _affinity) in groups.items() %}
+      <a href="{{ url_for('index', section=section, category=key) }}" data-sub="{{ cat_subs.get(key, 'Research') }}" data-i18n-cat="{{ key }}"{% if key == category %} aria-current="page"{% endif %}>{{ label }}</a>
+      {% endfor %}
+    </nav>
 
-<main>
-<div class="workspace-intro">
-  {% if section %}
-  <a class="workspace-back" href="{{ url_for('index', category=category) }}">&larr; Workspace overview</a>
-  <h2>{{ sections[section] }}</h2>
-  {% else %}
-  <h2>Beauty Research Workspace</h2>
-  {% endif %}
+    <div class="topbar-controls">
+      <div class="lang-switcher" role="group" aria-label="Language">
+        <button type="button" data-lang-option="en" aria-pressed="true" title="English">EN</button>
+        <button type="button" data-lang-option="zh" aria-pressed="false" title="简体中文">中文</button>
+      </div>
+      <div class="theme-switcher" role="group" aria-label="Color theme">
+        <button type="button" data-theme-option="auto" aria-pressed="true" data-i18n="theme.auto" title="Follow system appearance">Auto</button>
+        <button type="button" data-theme-option="light" aria-pressed="false" data-i18n="theme.light" title="White-Pink Light">Light</button>
+        <button type="button" data-theme-option="dark" aria-pressed="false" data-i18n="theme.dark" title="Nocturne Dark">Dark</button>
+      </div>
+      <button class="saved-toggle" id="savedToggle" type="button" title="Saved favorites and history"><span class="lbl-text" data-i18n="nav.saved">Saved</span> <span id="savedCount">0</span></button>
+      <div class="refresh-meta" id="refreshMeta">loading…</div>
+      <button class="btn-refresh" id="btnRefresh" title="Refresh all sources">
+        <span class="spin" id="refreshIcon">⟳</span> <span data-i18n="nav.refresh">Refresh</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="refresh-status" id="refreshStatus" hidden aria-live="polite">
+    <div class="refresh-status-line"><span id="refreshMessage">Preparing refresh…</span><span id="refreshPercent"></span></div>
+    <progress id="refreshProgress" max="100" value="0">0%</progress>
+    <ul id="refreshErrors"></ul>
+    <button type="button" class="evidence-button" id="retryRefresh" hidden>Retry refresh</button>
+  </section>
+
+  <div class="sanctuary-shell">
+    <!-- Left Floating Vertical Icon Rail -->
+    <aside class="sanctuary-rail" aria-label="Workspace sections">
+      <a class="rail-btn{% if not section %} is-active{% endif %}" href="{{ url_for('index', category=category) }}" title="Sanctuary Overview">
+        <span class="rail-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+        </span>
+        <span class="rail-label" data-i18n="rail.sanctuary">Sanctuary</span>
+      </a>
+      <a class="rail-btn{% if section == 'trends' %} is-active{% endif %}" href="{{ url_for('index', section='trends', category=category) }}" title="Trends">
+        <span class="rail-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+        </span>
+        <span class="rail-label" data-i18n="rail.trends">Trends</span>
+      </a>
+      <a class="rail-btn{% if section == 'pain-points' %} is-active{% endif %}" href="{{ url_for('index', section='pain-points', category=category) }}" title="Pain Points">
+        <span class="rail-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l2.5-6 4 12 3-7 2 1H22"/></svg>
+        </span>
+        <span class="rail-label" data-i18n="rail.pain_points">Pain Points</span>
+      </a>
+      <a class="rail-btn{% if section == 'personas' %} is-active{% endif %}" href="{{ url_for('index', section='personas', category=category) }}" title="Consumer Personas">
+        <span class="rail-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+        </span>
+        <span class="rail-label" data-i18n="rail.personas">Personas</span>
+      </a>
+      <a class="rail-btn{% if section == 'products' %} is-active{% endif %}" href="{{ url_for('index', section='products', category=category) }}" title="Retail Products">
+        <span class="rail-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        </span>
+        <span class="rail-label" data-i18n="rail.retail">Retail</span>
+      </a>
+      <span class="rail-sep" aria-hidden="true"></span>
+      <a class="rail-btn" href="{{ url_for('competitive_tool', category=category) }}" title="Competitive Map">
+        <span class="rail-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="14" r="3.5"/><circle cx="16.5" cy="8.5" r="2.5"/><path d="M3 20h18"/></svg>
+        </span>
+        <span class="rail-label" data-i18n="rail.comp_map">Comp Map</span>
+      </a>
+      <a class="rail-btn" href="{{ url_for('opportunity.page', category=category) }}" title="Opportunity Lab">
+        <span class="rail-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v5l-4.5 9a2 2 0 0 0 1.8 3h9.4a2 2 0 0 0 1.8-3L14 8V3"/></svg>
+        </span>
+        <span class="rail-label" data-i18n="rail.opp_lab">Opp Lab</span>
+      </a>
+    </aside>
+
+    <main class="sanctuary-main">
+      {% if section %}
+      <div class="section-crumb-bar">
+        <a class="workspace-back" href="{{ url_for('index', category=category) }}" data-i18n="nav.overview_back">&larr; Workspace overview</a>
+        <span class="crumb-meta"><span data-i18n-cat="{{ category }}">{{ category_label }}</span> · <span data-i18n="crumb.{{ section }}">{{ sections[section] }}</span></span>
+      </div>
+      {% endif %}
+
+      {% if not section %}
+      <!-- Functional Product & Live Intelligence Showcase Hero -->
+      <section class="sanctuary-hero sanctuary-studio" id="heroSpotlight" aria-label="Beauty Research Workspace">
+        <div class="studio-aura" aria-hidden="true"></div>
+
+        <div class="hero-studio-left">
+          <div class="hero-studio-head">
+            <div>
+              <p class="hero-kicker"><span data-i18n="hero.kicker_prefix">Beauty Research Workspace</span> · <span data-i18n-sub-cat="{{ category }}">{{ cat_subs.get(category, 'Research') }}</span></p>
+              <h2 class="hero-display" data-i18n-cat="{{ category }}">{{ category_label }}</h2>
+              <p class="hero-italic" data-i18n="hero.subtitle">Live Product Shelf &amp; Market Signal Studio</p>
+            </div>
+            <div class="hero-kpi-strip" id="heroKpis">
+              <div class="hero-kpi"><strong id="heroSignalCount">—</strong><span data-i18n="hero.kpi_signals">Signals</span></div>
+              <div class="hero-kpi"><strong id="heroProductCount">—</strong><span data-i18n="hero.kpi_skus">Top SKUs</span></div>
+              <div class="hero-kpi"><strong>{{ pain_points|length }}</strong><span data-i18n="hero.kpi_pains">Pain Needs</span></div>
+            </div>
+          </div>
+
+          <!-- Quick Search Jump Bar -->
+          <form class="hero-search-bar" id="heroSearchForm" action="{{ url_for('index', section='trends', category=category) }}" method="get">
+            <input type="hidden" name="category" value="{{ category }}">
+            <span class="hero-search-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            </span>
+            <input id="heroSearchInput" type="search" maxlength="120" data-i18n-ph="hero.search_ph" data-i18n-ph-cat="{{ category }}" placeholder="Search {{ category_label }} trends, ingredients, or retail SKUs…" aria-label="Quick search trends">
+            <button type="submit" class="hero-search-btn" data-i18n="hero.search_btn">Explore Trends &rarr;</button>
+          </form>
+
+          <!-- Live Trending Keyword Chips + Top Product Mini Shelf -->
+          <div class="hero-shelf-block">
+            <div class="hero-shelf-label">
+              <span><span data-i18n="hero.shelf_title">Top Retail Leaders</span> · <em id="heroQuarterLabel">Latest Quarter</em></span>
+              <a href="{{ url_for('index', section='products', category=category) }}" data-i18n="hero.full_board">Full retail board &rarr;</a>
+            </div>
+            <div class="hero-products-strip" id="heroProducts" aria-live="polite">
+              <div class="hero-product-skeleton" data-i18n="hero.loading_shelf">Loading {{ category_label }} product shelf…</div>
+            </div>
+          </div>
+
+          <div class="hero-keywords-row" id="heroKeywords"></div>
+        </div>
+
+        <!-- Right Interactive Frosted Glass Spotlight Card -->
+        <aside class="hero-glass-card">
+          <div class="hero-glass-head">
+            <div>
+              <div class="spotlight-tabs" role="tablist" aria-label="Spotlight focus">
+                <button type="button" role="tab" aria-selected="true" data-spotlight-tab="product" data-i18n="hero.tab_sku">Top SKU</button>
+                <button type="button" role="tab" aria-selected="false" data-spotlight-tab="signal" data-i18n="hero.tab_signal">Top Signal</button>
+              </div>
+              <h3 id="spotlightTitle">{{ category_label }}</h3>
+              <p class="hero-glass-date" id="spotlightSub">Live Field · {{ cat_subs.get(category, 'Research') }}</p>
+            </div>
+            <a class="hero-arrow-btn" id="spotlightLink" href="{{ url_for('index', section='products', category=category) }}" aria-label="Open {{ category_label }} details">&#8599;</a>
+          </div>
+
+          <div class="spotlight-stage" id="spotlightStage">
+            <p class="hero-glass-copy" data-i18n="hero.loading_spot">Loading spotlight product &amp; market signal…</p>
+          </div>
+
+          <div class="hero-glass-formula">
+            <span id="spotlightMeta">{{ pain_points|length }} active needs · 6 research modules</span>
+            <em>Aura / {{ category }}</em>
+          </div>
+          <div class="hero-glass-footer">
+            <a class="hero-seal-btn" href="{{ url_for('index', section='trends', category=category) }}" title="Open Trends">A</a>
+            <div class="hero-mini-actions">
+              <a class="mini-pill-btn" href="{{ url_for('index', section='products', category=category) }}" title="Retail Board" data-i18n-title="nav.retail_board">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+              </a>
+              <a class="mini-pill-btn" href="{{ url_for('competitive_tool', category=category) }}" title="Competitive Map" data-i18n-title="nav.comp_map">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="14" r="3.5"/><circle cx="16.5" cy="8.5" r="2.5"/></svg>
+              </a>
+              <a class="mini-pill-btn" href="{{ url_for('opportunity.page', category=category) }}" title="Opportunity Lab" data-i18n-title="tile.lab.title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 3h6"/><path d="M10 3v5l-4.5 9a2 2 0 0 0 1.8 3h9.4a2 2 0 0 0 1.8-3L14 8V3"/></svg>
+              </a>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Workspace Overview Grid + Pulse Telemetry Card -->
+      <div class="sanctuary-overview-grid">
+        <div class="overview-tiles-wrap">
+          <div class="section-strip-head">
+            <p class="eyebrow"><span data-i18n="modules.label">Modules</span> · <span data-i18n-cat="{{ category }}">{{ category_label }}</span></p>
+            <h3 data-i18n="modules.heading">Research Spaces</h3>
+          </div>
+          {% set tiles = [
+            ('tile.trends', 'Market signals', 'Trends', 'Open trends', url_for('index', section='trends', category=category)),
+            ('tile.pains', 'Consumer needs', 'Pain Points', 'View pain points', url_for('index', section='pain-points', category=category)),
+            ('tile.personas', 'Audience segments', 'Consumer Personas', 'Explore personas', url_for('index', section='personas', category=category)),
+            ('tile.products', 'Quarterly snapshots', 'Retail Products', 'Open retail board', url_for('index', section='products', category=category)),
+            ('tile.comp', 'Competitor positioning', 'Competitive Map', 'Open map', url_for('competitive_tool', category=category)),
+            ('tile.lab', 'Product development', 'Opportunity Lab', 'Open lab', url_for('opportunity.page', category=category))
+          ] %}
+          <nav class="workspace-tiles" aria-label="Research sections">
+            {% for prefix, label, title, action, href in tiles %}
+            <article class="workspace-tile">
+              <p class="eyebrow" data-i18n="{{ prefix }}.eyebrow">{{ label }}</p>
+              <h3 data-i18n="{{ prefix }}.title">{{ title }}</h3>
+              <a href="{{ href }}" data-i18n="{{ prefix }}.action">{{ action }} <span aria-hidden="true">&rarr;</span></a>
+            </article>
+            {% endfor %}
+          </nav>
+        </div>
+
+        <aside class="pulse-widget" aria-label="Category pulse telemetry">
+          <div class="pulse-widget-head">
+            <div>
+              <h3 data-i18n="pulse.title">Pulse</h3>
+              <span data-i18n="pulse.sub">Signal state</span>
+            </div>
+            <span class="pulse-chip" data-i18n-cat="{{ category }}">{{ category_label }}</span>
+          </div>
+          <div class="pulse-meters">
+            {% if pain_points %}
+              {% for p in pain_points %}
+              {% set pct = (p.share|default(78 - loop.index0 * 14))|int %}
+              <div class="pulse-row">
+                <span class="pulse-lbl" title="{{ p.label }}" data-i18n="pain_item.{{ p.rank }}.label">{{ p.label }}</span>
+                <span class="pulse-track"><i style="width:{{ [pct, 24]|max }}%"></i></span>
+                <span class="pulse-val">#{{ p.rank }}</span>
+              </div>
+              {% endfor %}
+            {% endif %}
+            {% if affinity %}
+              {% for pid, plabel in [('gen_z_alpha', 'Gen Z + Alpha'), ('mature_50_plus', 'Mature 50+'), ('mens_grooming', "Men's Grooming")] %}
+              {% set score = affinity.get(pid, 3)|int %}
+              <div class="pulse-row">
+                <span class="pulse-lbl" data-i18n="persona.{{ pid }}">{{ plabel }}</span>
+                <span class="pulse-track"><i style="width:{{ score * 20 }}%"></i></span>
+                <span class="pulse-val">{{ score }}/5</span>
+              </div>
+              {% endfor %}
+            {% endif %}
+          </div>
+          <div class="pulse-foot">
+            <span data-i18n="pulse.foot">Category Telemetry</span>
+            <a href="{{ url_for('opportunity.page', category=category) }}" data-i18n="pulse.launch">Launch Lab &rarr;</a>
+          </div>
+        </aside>
+      </div>
+      {% endif %}
+
+      {% if section == 'trends' %}
+      <nav class="controls" aria-label="Trend filters">
+        <div class="selects">
+          <label><span data-i18n="trends.month">Month</span>
+            <select id="monthSelect"><option value="ALL" data-i18n="trends.all_months">All months</option></select>
+          </label>
+          <label><span data-i18n="trends.search">Search</span>
+            <input id="searchInput" type="search" maxlength="120" data-i18n-ph="trends.search_ph" placeholder="e.g. lip stain, longevity…">
+            <span class="input-hint" id="searchValidation" aria-live="polite"></span>
+          </label>
+        </div>
+        <div class="tabs" id="regionTabs">
+          <button data-region="ALL" class="active" data-i18n-region="ALL">All Regions</button>
+          <button data-region="USA" data-i18n-region="USA">USA</button>
+          <button data-region="EU" data-i18n-region="EU">Europe</button>
+          <button data-region="APAC" data-i18n-region="APAC">Asia-Pacific</button>
+          <button data-region="GLOBAL" data-i18n-region="GLOBAL">Global</button>
+        </div>
+      </nav>
+      {% endif %}
+
+      {% if section == 'pain-points' %}
+      {% set ins = insights or {} %}
+      <section class="insights workspace-section" id="consumerPulse" aria-labelledby="pain-heading">
+        <div class="insights-head">
+          <div>
+            <p class="eyebrow"><span data-i18n-cat="{{ category }}">{{ category_label }}</span> · <span data-i18n="tile.pains.eyebrow">Consumer Needs</span></p>
+            <h2 id="pain-heading" class="insights-title" data-i18n="pains.title">Consumer Pain Points</h2>
+            <p class="insights-sub" data-i18n-pains-sub="{{ pain_points|length }}/{{ pain_limit }}">{{ pain_points|length }} of {{ pain_limit }} research slots filled. Signals come from different studies and are not a comparable ranking.</p>
+          </div>
+        </div>
+        {% if pain_points %}
+        <ol class="workspace-pains">
+          {% for p in pain_points %}
+          <li>
+            <button type="button" data-pain-dialog="pain-{{ p.rank }}" aria-haspopup="dialog">
+              <span data-i18n="pain_item.{{ p.rank }}.label">{{ p.label }}</span><span aria-hidden="true">&rsaquo;</span>
+            </button>
+          </li>
+          {% endfor %}
+        </ol>
+        {% include 'pain_details.html' %}
+        {% endif %}
+        {% if pain_points|length < pain_limit %}
+        <p class="workspace-note" data-i18n="pains.need_more" data-i18n-cat="{{ category }}" data-i18n-rem="{{ pain_limit - pain_points|length }}">More source material is needed before adding {{ pain_limit - pain_points|length }} further pain points for {{ category_label }}.</p>
+        {% endif %}
+      </section>
+      {% endif %}
+
+      {% if section == 'personas' %}
+      {% set ps = personas or {} %}
+      <section class="personas workspace-section" id="consumerPersonas" aria-labelledby="personas-heading">
+        <div class="personas-head">
+          <div>
+            <p class="eyebrow"><span data-i18n-cat="{{ category }}">{{ category_label }}</span> · <span data-i18n="tile.personas.eyebrow">Audience Segments</span></p>
+            <h2 id="personas-heading" class="personas-title" data-i18n="personas.title">Consumer Personas</h2>
+            <p class="personas-sub" data-i18n="personas.sub">Relative category affinity from the existing research synthesis (1–5; not a survey percentage).</p>
+          </div>
+          {% if ps.sources %}
+          <button class="evidence-button" type="button" data-evidence-scope="personas" data-i18n="personas.view_evidence">View Evidence</button>
+          {% endif %}
+        </div>
+        {% if affinity %}
+        <div class="persona-cards workspace-personas">
+          {% for p in ps.personas %}
+          <article class="workspace-persona">
+            <p class="eyebrow" data-i18n="persona_card.{{ p.id }}.tag">{{ p.tag_en if p.tag_en|lower != p.label|lower else p.tag_zh or 'Segment' }}</p>
+            <h3 data-i18n="persona_card.{{ p.id }}.label">{{ p.label }}</h3>
+            <p class="persona-age-tag" data-i18n="persona_card.{{ p.id }}.age">{{ p.age_range }}</p>
+            <p class="persona-affinity-score"><strong>{{ affinity.get(p.id, '—') }} / 5</strong> · <span data-i18n-cat="{{ category }}">{{ category_label }}</span> <span data-i18n="personas.affinity">affinity</span></p>
+            <details>
+              <summary data-i18n="personas.background">Segment background</summary>
+              <p data-i18n="persona_card.{{ p.id }}.def">{{ p.definition }}</p>
+              <p class="workspace-note"><span data-i18n="personas.source">Source:</span> {{ p.source }}</p>
+            </details>
+          </article>
+          {% endfor %}
+        </div>
+        {% else %}
+        <p class="workspace-note" data-i18n="personas.empty">No persona evidence has been mapped to {{ category_label }} yet.</p>
+        {% endif %}
+      </section>
+      {% endif %}
+
+      <dialog class="evidence-dialog" id="evidenceDialog" aria-labelledby="evidenceTitle">
+        <header class="evidence-dialog-head">
+          <div><p class="eyebrow" data-i18n="dialog.evidence_eyebrow">Evidence record</p><h2 id="evidenceTitle" data-i18n="dialog.evidence_title">View Evidence</h2></div>
+          <form method="dialog"><button class="pain-close" aria-label="Close evidence details">&times;</button></form>
+        </header>
+        <div class="evidence-dialog-body" id="evidenceBody" aria-live="polite"></div>
+      </dialog>
+
+      <dialog class="saved-dialog" id="savedDialog" aria-labelledby="savedTitle">
+        <header class="evidence-dialog-head">
+          <div><p class="eyebrow" data-i18n="dialog.saved_eyebrow">Your browser</p><h2 id="savedTitle" data-i18n="dialog.saved_title">Saved items</h2></div>
+          <form method="dialog"><button class="pain-close" aria-label="Close saved items">&times;</button></form>
+        </header>
+        <div class="saved-dialog-tabs" role="tablist" aria-label="Saved item views">
+          <button type="button" role="tab" aria-selected="true" data-saved-tab="favorites" data-i18n="dialog.tab_fav">Favorites</button>
+          <button type="button" role="tab" aria-selected="false" data-saved-tab="history" data-i18n="dialog.tab_hist">History</button>
+        </div>
+        <div class="saved-dialog-body" id="savedItems"></div>
+      </dialog>
+
+      {% if section == 'trends' %}
+      <!-- ============================ MONTHLY BRIEF ============================ -->
+      <section class="brief" id="briefSection">
+        <div class="brief-head">
+          <div>
+            <p class="eyebrow" id="briefEyebrow">Monthly Brief</p>
+            <h2 id="briefTitle">This Month in Beauty</h2>
+          </div>
+          <div class="brief-stats" id="briefStats"></div>
+        </div>
+        <ol class="headline-list" id="headlineList"></ol>
+        <p class="workspace-note" id="briefEmpty" hidden>No {{ category_label }} trend signals in this month.</p>
+      </section>
+
+      <!-- ============================ REGION RADAR ============================= -->
+      <section class="regions">
+        <p class="eyebrow" data-i18n="trends.regional_eyebrow">Regional Radar</p>
+        <h2 data-i18n="trends.regional_title">Trends by Market</h2>
+        <div class="region-grid" id="regionGrid"></div>
+      </section>
+
+      <!-- ============================ CATEGORY GRID ============================ -->
+      <section class="catalog">
+        <div class="catalog-head">
+          <div>
+            <p class="eyebrow" data-i18n="trends.catalog_eyebrow">Trend Catalog</p>
+            <h2><span data-i18n-cat="{{ category }}">{{ category_label }}</span> · <span data-i18n="trends.catalog_eyebrow">Trend Catalog</span></h2>
+          </div>
+          <div class="tabs signal-type-tabs" id="trendTypeTabs" role="tablist" aria-label="Filter by signal origin">
+            <button type="button" class="active" data-signal-type="all" data-i18n="trends.type_all">All Signals</button>
+            <button type="button" data-signal-type="editorial" data-i18n="trends.type_editorial">Editorial &amp; Press</button>
+            <button type="button" data-signal-type="catalog" data-i18n="trends.type_catalog">Retail &amp; Shelf SKUs</button>
+          </div>
+        </div>
+        <div class="trend-grid" id="trendGrid"></div>
+        <div class="catalog-more-wrap" id="trendsMoreWrap" hidden>
+          <button type="button" class="load-more-btn" id="trendsMoreBtn"></button>
+        </div>
+        <div class="empty" id="emptyState" hidden data-i18n="trends.empty">No trends match these filters yet.</div>
+      </section>
+      {% endif %}
+
+      <!-- ======================= QUARTERLY TOP 10 PRODUCTS ===================== -->
+      {% if section == 'products' %}
+      <section class="quarterly" id="products">
+        <div class="q-head">
+          <div>
+            <p class="eyebrow" data-i18n="retail.eyebrow">Quarterly Retail Board</p>
+            <h2><span data-i18n-cat="{{ category }}">{{ category_label }}</span> · <span data-i18n="tile.products.title">Retail Products</span></h2>
+            <p class="q-sub" id="qSub"></p>
+          </div>
+          <div class="q-ctrl">
+            <label><span data-i18n="retail.quarter">Quarter</span>
+              <select id="qSelect"></select>
+            </label>
+            <div class="q-meta" id="qMeta"></div>
+          </div>
+        </div>
+
+        <div class="q-retailers" id="qRetailers" aria-label="Filter by retailer"></div>
+
+        <section class="product-detail-panel" id="productDetailView" hidden aria-live="polite"></section>
+
+        <div class="q-grid" id="qGrid"></div>
+        <div class="catalog-more-wrap" id="productsMoreWrap" hidden>
+          <button type="button" class="load-more-btn" id="productsMoreBtn"></button>
+        </div>
+        <p class="workspace-note" id="qEmpty" hidden>No {{ category_label }} products match this selection.</p>
+      </section>
+      {% endif %}
+
+      {% if section == 'trends' %}
+      <footer class="foot">
+        <div class="legend" id="tierLegend"></div>
+        <div class="sources-note" id="sourcesNote"></div>
+        <p class="copy" data-i18n="trends.footer_copy">Aura Radar · curated + live intelligence from Mintel · NielsenIQ · TikTok · Rednote · Allure · WWD · Trend Hunter · Google Trends · industry press</p>
+      </footer>
+      {% endif %}
+    </main>
+  </div>
 </div>
 
-<nav class="workspace-categories" aria-label="Research category">
-  {% for key, (label, _, _affinity) in groups.items() %}
-  <a href="{{ url_for('index', section=section, category=key) }}"{% if key == category %} aria-current="page"{% endif %}>{{ label }}</a>
-  {% endfor %}
-</nav>
-
-{% if not section %}
-{% set tiles = [
-  ('Market signals', 'Trends', 'Open trends', url_for('index', section='trends', category=category)),
-  ('Consumer needs', 'Pain Points', 'View pain points', url_for('index', section='pain-points', category=category)),
-  ('Audience segments', 'Consumer Personas', 'Explore personas', url_for('index', section='personas', category=category)),
-  ('Quarterly snapshots', 'Retail Products', 'Open retail board', url_for('index', section='products', category=category)),
-  ('Competitor positioning', 'Competitive Map', 'Open map', url_for('competitive_tool', category=category)),
-  ('Product development', 'Opportunity Lab', 'Open lab', url_for('opportunity.page', category=category))
-] %}
-<nav class="workspace-tiles" aria-label="Research sections">
-  {% for label, title, action, href in tiles %}
-  <article class="workspace-tile">
-    <p class="eyebrow">{{ label }}</p>
-    <h3>{{ title }}</h3>
-    <a href="{{ href }}">{{ action }} <span aria-hidden="true">&rarr;</span></a>
-  </article>
-  {% endfor %}
-</nav>
-{% endif %}
-
-{% if section == 'trends' %}
-<nav class="controls" aria-label="Trend filters">
-  <div class="selects">
-    <label>Month
-      <select id="monthSelect"><option value="ALL">All months</option></select>
-    </label>
-    <label>Search
-      <input id="searchInput" type="search" maxlength="120" placeholder="e.g. lip stain, longevity…">
-      <span class="input-hint" id="searchValidation" aria-live="polite"></span>
-    </label>
-  </div>
-  <div class="tabs" id="regionTabs">
-    <button data-region="ALL" class="active">All Regions</button>
-    <button data-region="USA">USA</button>
-    <button data-region="EU">Europe</button>
-    <button data-region="APAC">Asia-Pacific</button>
-    <button data-region="GLOBAL">Global</button>
-  </div>
-</nav>
-{% endif %}
-
-{% if section == 'pain-points' %}
-{% set ins = insights or {} %}
-<section class="insights workspace-section" id="consumerPulse" aria-labelledby="pain-heading">
-  <div class="insights-head">
-    <div>
-      <p class="eyebrow">{{ category_label }}</p>
-      <h2 id="pain-heading" class="insights-title">Consumer Pain Points</h2>
-      <p class="insights-sub">{{ pain_points|length }} of {{ pain_limit }} research slots filled. Signals come from different studies and are not a comparable ranking.</p>
-    </div>
-  </div>
-  {% if pain_points %}
-  <ol class="workspace-pains">
-    {% for p in pain_points %}
-    <li>
-      <button type="button" data-pain-dialog="pain-{{ p.rank }}" aria-haspopup="dialog">
-        <span>{{ p.label }}</span><span aria-hidden="true">&rsaquo;</span>
-      </button>
-    </li>
-    {% endfor %}
-  </ol>
-  {% include 'pain_details.html' %}
-  {% endif %}
-  {% if pain_points|length < pain_limit %}
-  <p class="workspace-note">More source material is needed before adding {{ pain_limit - pain_points|length }} further pain points for {{ category_label }}.</p>
-  {% endif %}
-</section>
-{% endif %}
-
-{% if section == 'personas' %}
-{% set ps = personas or {} %}
-<section class="personas workspace-section" id="consumerPersonas" aria-labelledby="personas-heading">
-  <div class="personas-head">
-    <div>
-      <p class="eyebrow">{{ category_label }}</p>
-      <h2 id="personas-heading" class="personas-title">Consumer Personas</h2>
-      <p class="personas-sub">Relative category affinity from the existing research synthesis (1–5; not a survey percentage).</p>
-    </div>
-    {% if ps.sources %}
-    <button class="evidence-button" type="button" data-evidence-scope="personas">View Evidence</button>
-    {% endif %}
-  </div>
-  {% if affinity %}
-  <div class="persona-cards workspace-personas">
-    {% for p in ps.personas %}
-    <article class="workspace-persona">
-      <p class="eyebrow">{{ p.tag_en }}</p>
-      <h3>{{ p.label }}</h3>
-      <p>{{ p.age_range }}</p>
-      <p><strong>{{ affinity.get(p.id, '—') }} / 5</strong> · {{ category_label }} affinity</p>
-      <details>
-        <summary>Segment background</summary>
-        <p>{{ p.definition }}</p>
-        <p class="workspace-note">Source: {{ p.source }}</p>
-      </details>
-    </article>
-    {% endfor %}
-  </div>
-  {% else %}
-  <p class="workspace-note">No persona evidence has been mapped to {{ category_label }} yet.</p>
-  {% endif %}
-</section>
-{% endif %}
-
-<dialog class="evidence-dialog" id="evidenceDialog" aria-labelledby="evidenceTitle">
-  <header class="evidence-dialog-head">
-    <div><p class="eyebrow">Evidence record</p><h2 id="evidenceTitle">View Evidence</h2></div>
-    <form method="dialog"><button class="pain-close" aria-label="Close evidence details">&times;</button></form>
-  </header>
-  <div class="evidence-dialog-body" id="evidenceBody" aria-live="polite"></div>
-</dialog>
-
-<dialog class="saved-dialog" id="savedDialog" aria-labelledby="savedTitle">
-  <header class="evidence-dialog-head">
-    <div><p class="eyebrow">Your browser</p><h2 id="savedTitle">Saved items</h2></div>
-    <form method="dialog"><button class="pain-close" aria-label="Close saved items">&times;</button></form>
-  </header>
-  <div class="saved-dialog-tabs" role="tablist" aria-label="Saved item views">
-    <button type="button" role="tab" aria-selected="true" data-saved-tab="favorites">Favorites</button>
-    <button type="button" role="tab" aria-selected="false" data-saved-tab="history">History</button>
-  </div>
-  <div class="saved-dialog-body" id="savedItems"></div>
-</dialog>
-
-{% if section == 'trends' %}
-<!-- ============================ MONTHLY BRIEF ============================ -->
-<section class="brief" id="briefSection">
-  <div class="brief-head">
-    <div>
-      <p class="eyebrow" id="briefEyebrow">Monthly Brief</p>
-      <h2 id="briefTitle">This Month in Beauty</h2>
-    </div>
-    <div class="brief-stats" id="briefStats"></div>
-  </div>
-  <ol class="headline-list" id="headlineList"></ol>
-  <p class="workspace-note" id="briefEmpty" hidden>No {{ category_label }} trend signals in this month.</p>
-</section>
-
-<!-- ============================ REGION RADAR ============================= -->
-<section class="regions">
-  <p class="eyebrow">Regional Radar</p>
-  <h2>Trends by Market</h2>
-  <div class="region-grid" id="regionGrid"></div>
-</section>
-
-<!-- ============================ CATEGORY GRID ============================ -->
-<section class="catalog">
-  <div class="catalog-head">
-    <div>
-      <p class="eyebrow">Trend Catalog</p>
-      <h2>{{ category_label }} · Trend Catalog</h2>
-    </div>
-  </div>
-  <div class="trend-grid" id="trendGrid"></div>
-  <div class="empty" id="emptyState" hidden>No trends match these filters yet.</div>
-</section>
-{% endif %}
-
-<!-- ======================= QUARTERLY TOP 10 PRODUCTS ===================== -->
-{% if section == 'products' %}
-<section class="quarterly" id="products">
-  <div class="q-head">
-    <div>
-      <p class="eyebrow">Quarterly Retail Board</p>
-      <h2>{{ category_label }} · Retail Products</h2>
-      <p class="q-sub" id="qSub"></p>
-    </div>
-    <div class="q-ctrl">
-      <label>Quarter
-        <select id="qSelect"></select>
-      </label>
-      <div class="q-meta" id="qMeta"></div>
-    </div>
-  </div>
-
-  <div class="q-retailers" id="qRetailers"></div>
-
-  <div class="q-grid" id="qGrid"></div>
-  <p class="workspace-note" id="qEmpty" hidden>No {{ category_label }} products in this quarter's snapshot.</p>
-</section>
-{% endif %}
-</main>
-
-{% if section == 'trends' %}
-<footer class="foot">
-  <div class="legend" id="tierLegend"></div>
-  <div class="sources-note" id="sourcesNote"></div>
-  <p class="copy">Aura Radar · curated + live intelligence from Mintel · NielsenIQ · TikTok · Rednote · Allure · WWD · Trend Hunter · Google Trends · industry press</p>
-</footer>
-{% endif %}
-
-<script src="{{ url_for('static', filename='js/app.js') }}?v=20"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}?v=28"></script>
 </body>
 </html>

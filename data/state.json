@@ -1,6 +1,824 @@
 {
  "trends": [
   {
+   "id": "36b9e7f87419",
+   "title": "Imported Cosmetics Collections",
+   "summary": "",
+   "source": "TrendHunter",
+   "tier": "live",
+   "url": "https://www.trendhunter.com/trends/imported-cosmetics-collections",
+   "published": "2026-11-28T09:13:45",
+   "categories": [
+    "skincare"
+   ],
+   "regions": [
+    "GLOBAL"
+   ],
+   "keywords": [
+    "imported",
+    "cosmetics",
+    "collections"
+   ],
+   "evidence": {
+    "quote": "",
+    "product": "",
+    "product_image": "https://cdn.trendhunterstatic.com/phpthumbnails/657/657150/657150_1_468.jpeg"
+   },
+   "heat": 79
+  },
+  {
+   "id": "b147a8cf610a",
+   "title": "Functional Beauty Jelly Supplements",
+   "summary": "",
+   "source": "TrendHunter",
+   "tier": "live",
+   "url": "https://www.trendhunter.com/trends/functional-beauty-jelly-supplements",
+   "published": "2026-11-28T08:50:00",
+   "categories": [
+    "skincare"
+   ],
+   "regions": [
+    "GLOBAL"
+   ],
+   "keywords": [
+    "functional",
+    "jelly",
+    "supplements"
+   ],
+   "evidence": {
+    "quote": "",
+    "product": "",
+    "product_image": "https://cdn.trendhunterstatic.com/phpthumbnails/657/657301/657301_1_1200.jpeg"
+   },
+   "heat": 79
+  },
+  {
+   "id": "9b4a7625914f",
+   "title": "45 Best Mature Beauty Black Friday Deals of 2026 That Deliver Results",
+   "summary": "Stock up on skin-plumping, hair-thickening, and glow-boosting favorites.",
+   "source": "Allure",
+   "tier": "live",
+   "url": "https://www.allure.com/story/best-mature-beauty-black-friday-deals-11-27-2026",
+   "published": "2026-11-27T23:15:00",
+   "categories": [
+    "hair"
+   ],
+   "regions": [
+    "USA"
+   ],
+   "keywords": [
+    "mature",
+    "beauty",
+    "black",
+    "friday",
+    "deals",
+    "deliver"
+   ],
+   "evidence": {
+    "quote": "",
+    "product": "",
+    "product_image": "https://media.allure.com/photos/6b071b0ab0be396f83fb402d/master/pass/11.24_ALL_Best%20Mature%20Beauty%20Black%20Friday%20Deals_v1.jpg"
+   },
+   "heat": 79
+  },
+  {
+   "id": "50308782fbfd",
+   "title": "Best Amazon Black Friday Beauty Deals 2026: Medicube, Shark",
+   "summary": "'Tis the season to treat yourself (without wrecking your bank account).",
+   "source": "Allure",
+   "tier": "live",
+   "url": "https://www.allure.com/story/best-amazon-beauty-black-friday-deals-11-27-2026",
+   "published": "2026-11-27T23:05:00",
+   "categories": [
+    "skincare"
+   ],
+   "regions": [
+    "USA"
+   ],
+   "keywords": [
+    "amazon",
+    "black",
+    "friday",
+    "beauty",
+    "deals",
+    "medicube"
+   ],
+   "evidence": {
+    "quote": "",
+    "product": "",
+    "product_image": "https://media.allure.com/photos/6aff785cd0bd2630914fa190/master/pass/11.19_ALL_Amazon%20Early%20BFCM%20Deals_v1.jpg"
+   },
+   "heat": 79
+  },
+  {
+   "id": "2b32e078b305",
+   "title": "56 Best Black Friday Beauty Deals 2026, According to Editors",
+   "summary": "Time is ticking!",
+   "source": "Allure",
+   "tier": "live",
+   "url": "https://www.allure.com/story/best-black-friday-beauty-deals-11-27-2026",
+   "published": "2026-11-27T22:15:00",
+   "categories": [
+    "skincare"
+   ],
+   "regions": [
+    "USA"
+   ],
+   "keywords": [
+    "black",
+    "friday",
+    "beauty",
+    "deals",
+    "according",
+    "editors"
+   ],
+   "evidence": {
+    "quote": "",
+    "product": "",
+    "product_image": "https://media.allure.com/photos/6afc86f452ae2f7ee2c73744/master/pass/11.17_ALL_Early%20Black%20Friday%20Beauty%20Deals_v1.jpg"
+   },
+   "heat": 79
+  },
+  {
+   "id": "ed3b95c005cf",
+   "title": "46 Best K-Beauty Black Friday Deals of 2026: Shop Now",
+   "summary": "PDRN creams, collagen sheet masks, and cushion compacts walk into a Black Friday sale…",
+   "source": "Allure",
+   "tier": "live",
+   "url": "https://www.allure.com/story/best-black-friday-korean-beauty-deals-11-27-2026",
+   "published": "2026-11-27T22:05:00",
+   "categories": [
+    "skincare"
+   ],
+   "regions": [
+    "APAC",
+    "USA"
+   ],
+   "keywords": [
+    "black",
+    "friday",
+    "beauty",
+    "deals",
+    "shop",
+    "pdrn"
+   ],
+   "evidence": {
+    "quote": "",
+    "product": "",
+    "product_image": "https://media.allure.com/photos/6b0723793ee83b8dcd47e488/master/pass/11.24_ALL_K-Beauty%20Black%20Friday_v1.jpg"
+   },
+   "heat": 82
+  },
+  {
+   "id": "c063f94d6704",
+   "title": "17 Best La Roche-Posay Black Friday Deals 2026: Shop Now",
+   "summary": "Christmas came early for your skin barrier.",
+   "source": "Allure",
+   "tier": "live",
+   "url": "https://www.allure.com/story/best-la-roche-posay-black-friday-deals-11-27-2026",
+   "published": "2026-11-27T20:01:11",
+   "categories": [
+    "skincare"
+   ],
+   "regions": [
+    "USA"
+   ],
+   "keywords": [
+    "roche",
+    "posay",
+    "black",
+    "friday",
+    "deals",
+    "shop"
+   ],
+   "evidence": {
+    "quote": "",
+    "product": "",
+    "product_image": "https://media.allure.com/photos/6b04be24a37514f56d37aa42/master/pass/best%20la%20roche%20posay%20black%20friday%20deals%202026.jpg"
+   },
+   "heat": 79
+  },
+  {
+   "id": "3c1817129f7d",
+   "title": "Cosmetics Business picks: 7 November beauty launches to know",
+   "summary": "This week’s best new-in beauty includes Mielle’s entry into body care, fresh Lip Treatment shades from Ayesha Curry’s Sweet July, skin care from Rodial and Innisfree and a new scent from Memo Paris",
+   "source": "Cosmetics Business",
+   "tier": "live",
+   "url": "https://www.cosmeticsbusiness.com/cb-picks-7-beauty-launches-nov26",
+   "published": "2026-11-27T12:09:00",
+   "categories": [
+    "skincare",
+    "lips"
+   ],
+   "regions": [
+    "EU"
+   ],
+   "keywords": [
+    "beauty",
+    "care",
+    "cosmetics",
+    "business",
+    "picks",
+    "november"
+   ],
+   "evidence": {
+    "quote": "",
+    "product": "",
+    "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/cosmetics-business-picks-7-november-beauty.jpg?v=166867"
+   },
+   "heat": 77
+  },
+  {
+   "id": "5319adaca8b7",
+   "title": "État Libre D'Orange acquired by Weinberg Capital Partners opening ‘new chapter’ for niche fragrance brand",
+   "summary": "As part of the deal, former Chanel Parfums Beauté and Editions de Parfums Frédéric Malle executive Hélène Lévy will take on the role of CEO",
+   "source": "Cosmetics Business",
+   "tier": "live",
+   "url": "https://www.cosmeticsbusiness.com/%C3%A9tat-libre-d-orange-acquired-by-weinberg-capital-partners",
+   "published": "2026-11-27T11:27:00",
+   "categories": [
+    "fragrance"
+   ],
+   "regions": [
+    "EU"
+   ],
+   "keywords": [
+    "parfums",
+    "libre",
+    "orange",
+    "acquired",
+    "weinberg",
+    "capital"
+   ],
+   "evidence": {
+    "quote": "",
+    "product": "",
+    "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/état-libre-d-orange-acquired-by-weinberg.jpg?v=166863"
+   },
+   "heat": 74
+  },
+  {
+   "id": "4bf68cba8390",
+   "title": "Prada Beauty teases VIP performer for Prada Piano pop-up in London",
+   "summary": "The pop-up celebrates the launch of Prada Paradigme Le Parfum, which debuted in summer 2026, with a special guest set to be unveiled",
+   "source": "Cosmetics Business",
+   "tier": "live",
+   "url": "https://www.cosmeticsbusiness.com/prada-beauty-teases-vip-performer-for-prada-piano-pop-up",
+   "published": "2026-11-27T11:24:00",
+   "categories": [
+    "beauty-tech"
+   ],
+   "regions": [
+    "EU"
+   ],
+   "keywords": [
+    "prada",
+    "beauty",
+    "teases",
+    "performer",
+    "piano",
+    "london"
+   ],
+   "evidence": {
+    "quote": "",
+    "product": "",
+    "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/prada-beauty-teases-vip-performer-for.png?v=166861"
+   },
+   "heat": 74
+  },
+  {
+   "id": "6e0767a714dc",
+   "title": "L’Oréal Paris and Ariana Greenblatt spotlight street harassment in new campaign",
+   "summary": "As part of the United Nations’ (UN) 16 Days of Activism Against Gender-Based Violence, L’Oréal Paris and actress Ariana Greenblatt will spotlight the beauty brand’s Stand Up Against Street Harassment programme",
+   "source": "Cosmetics Business",
+   "tier": "live",
+   "url": "https://www.cosmeticsbusiness.com/l-or%C3%A9al-paris-and-ariana-greenblatt-spotlight-street-harassment",
+   "published": "2026-11-27T11:10:00",
+   "categories": [
+    "skincare"
+   ],
+   "regions": [
+    "EU"
+   ],
+   "keywords": [
+    "paris",
+    "ariana",
+    "greenblatt",
+    "spotlight",
+    "street",
+    "harassment"
+   ],
+   "evidence": {
+    "quote": "",
+    "product": "",
+    "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/l-oréal-paris-and-ariana-greenblatt-spotlight.jpg?v=166855"
+   },
+   "heat": 74
+  },
+  {
+   "id": "da90790e5a88",
+   "title": "7 Best Curling Irons for Every Curl Pattern and Hair Length",
+   "summary": "Loose waves, tight coils, or everything in between, these wands can handle it all.",
+   "source": "Allure",
+   "tier": "live",
+   "url": "https://www.allure.com/gallery/best-curling-irons-for-every-budget-black-friday",
+   "published": "2026-11-27T10:55:00",
+   "categories": [
+    "hair"
+   ],
+   "regions": [
+    "USA"
+   ],
+   "keywords": [
+    "curling",
+    "irons",
+    "every",
+    "curl",
+    "pattern",
+    "hair"
+   ],
+   "evidence": {
+    "quote": "",
+    "product": "",
+    "product_image": "https://media.allure.com/photos/6a7b5e924c6997377461085d/master/pass/ALL_7%20What's%20Your%20Damage%20Treatment%20Ledes_curling%20irons..jpg"
+   },
+   "heat": 78
+  },
+  {
+   "id": "2232602ff188",
+   "title": "Black Friday 2026: The Best Beauty Deals, Curated by Allure Editors",
+   "summary": "Retail therapy? We believe in it. Start with these beauty steals.",
+   "source": "Allure",
+   "tier": "live",
+   "url": "https://www.allure.com/black-friday-cyber-monday",
+   "published": "2026-11-27T10:00:00",
+   "categories": [
+    "skincare"
+   ],
+   "regions": [
+    "USA"
+   ],
+   "keywords": [
+    "beauty",
+    "black",
+    "friday",
+    "deals",
+    "curated",
+    "allure"
+   ],
+   "evidence": {
+    "quote": "",
+    "product": "",
+    "product_image": "https://media.allure.com/photos/66fec08808d1384d5c6908f5/master/pass/BF%20Lede.jpg"
+   },
+   "heat": 78
+  },
+  {
+   "id": "eae5590aae95",
+   "title": "39 Best Korean Skin-Care Products on Amazon to Shop Black Friday 2026",
+   "summary": "Everything from sheet masks to acne-fighting serums, now up to 46% off.",
+   "source": "Allure",
+   "tier": "live",
+   "url": "https://www.allure.com/story/best-korean-skin-care-on-amazon",
+   "published": "2026-11-27T09:45:00",
+   "categories": [
+    "skincare"
+   ],
+   "regions": [
+    "APAC",
+    "USA"
+   ],
+   "keywords": [
+    "korean",
+    "skin",
+    "care",
+    "products",
+    "amazon",
+    "shop"
+   ],
+   "evidence": {
+    "quote": "",
+    "product": "",
+    "product_image": "https://media.allure.com/photos/6b073ed5ea693ae6e2266671/master/pass/11.25_Best%20K-Beauty%20on%20Amazon_v1%20(1).jpg"
+   },
+   "heat": 81
+  },
+  {
+   "id": "c9a2b8dac980",
+   "title": "Dubai-based Fragrance Brand Armaf Inks Partnership With Brazilian Soccer Player, Neymar Jr.",
+   "summary": "The brand has made a name as one of the top-selling Middle Eastern fragrance brands on Amazon and TikTok Shop.",
+   "source": "WWD",
+   "tier": "live",
+   "url": "https://wwd.com/beauty-industry-news/fragrance/armaf-fragrance-brand-neymar-jr-partnership-new-launch-2027-1239466914/",
+   "published": "2026-11-26T15:15:55",
+   "categories": [
+    "fragrance"
+   ],
+   "regions": [
+    "USA"
+   ],
+   "keywords": [
+    "fragrance",
+    "brand",
+    "dubai",
+    "based",
+    "armaf",
+    "inks"
+   ],
+   "evidence": {
+    "quote": "",
+    "product": "",
+    "product_image": "https://wwd.com/wp-content/uploads/2026/11/Neymar-Jr-ARMAF.png?crop=0px%2C0px%2C2551px%2C1427px&resize=1000%2C563"
+   },
+   "heat": 78
+  },
+  {
+   "id": "81a25ed86ba3",
+   "title": "E.l.f. Brands to open Hote.l.f. pop-up with Palm Tree Club & Hotel for Art Basel Miami",
+   "summary": "E.l.f. Cosmetics, e.l.f. SKIN and e.l.f. Hair products will be showcased at the five-day event, which aims to position the brand within a ‘major cultural moment’",
+   "source": "Cosmetics Business",
+   "tier": "live",
+   "url": "https://www.cosmeticsbusiness.com/e-l-f-brands-to-open-hote-l-f-pop-up-with",
+   "published": "2026-11-26T12:42:00",
+   "categories": [
+    "hair"
+   ],
+   "regions": [
+    "EU"
+   ],
+   "keywords": [
+    "brands",
+    "open",
+    "hote",
+    "palm",
+    "tree",
+    "club"
+   ],
+   "evidence": {
+    "quote": "",
+    "product": "",
+    "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/e-l-f-brands-to-open-hote-l-f-pop-up.jpg?v=166809"
+   },
+   "heat": 73
+  },
+  {
+   "id": "5d3796cc463f",
+   "title": "Givaudan, Firmenich and IFF fined more than €500 million over fragrance cartel",
+   "summary": "Investigations by the European Commission (EC) and UK Competition and Markets Authority (CMA) found that the world’s three largest fragrance producers shared commercially sensitive information, breaking competition rules",
+   "source": "Cosmetics Business",
+   "tier": "live",
+   "url": "https://www.cosmeticsbusiness.com/givaudan-firmenich-iff-fined-more-500million-fragrance-cartel",
+   "published": "2026-11-26T12:34:00",
+   "categories": [
+    "fragrance"
+   ],
+   "regions": [
+    "EU"
+   ],
+   "keywords": [
+    "fragrance",
+    "competition",
+    "givaudan",
+    "firmenich",
+    "fined",
+    "million"
+   ],
+   "evidence": {
+    "quote": "",
+    "product": "",
+    "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/givaudan-firmenich-and-iff-fined-more.jpg?v=166807"
+   },
+   "heat": 73
+  },
+  {
+   "id": "85514d5d45ba",
+   "title": "Sephora issues last application call for second edition of the Sephora Prize",
+   "summary": "Applications will remain open until 30 November, with winners able to benefit from mentoring and retail acceleration opportunities with the LVMH-owned beauty retailer",
+   "source": "Cosmetics Business",
+   "tier": "live",
+   "url": "https://www.cosmeticsbusiness.com/sephora-issues-last-application-call-for-second-edition-prize",
+   "published": "2026-11-26T12:13:00",
+   "categories": [
+    "skincare"
+   ],
+   "regions": [
+    "EU",
+    "USA"
+   ],
+   "keywords": [
+    "sephora",
+    "issues",
+    "last",
+    "application",
+    "call",
+    "second"
+   ],
+   "evidence": {
+    "quote": "",
+    "product": "",
+    "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/sephora-issues-last-application-call-for.jpg?v=166071"
+   },
+   "heat": 76
+  },
+  {
+   "id": "9f6f408b7e11",
+   "title": "Biodance founder Mihwa Kim on the viral brand’s social media success and global expansion plans",
+   "summary": "Mihwa Kim created Biodance following a car crash – now the Korean skin care brand is the latest to look at global domination thanks to its satisfying hydrogel formulas and cult social media following",
+   "source": "Cosmetics Business",
+   "tier": "live",
+   "url": "https://www.cosmeticsbusiness.com/biodance-founder-mihwa-kim-on-the-viral-brand",
+   "published": "2026-11-26T11:57:00",
+   "categories": [
+    "skincare",
+    "nails"
+   ],
+   "regions": [
+    "APAC",
+    "EU"
+   ],
+   "keywords": [
+    "biodance",
+    "mihwa",
+    "brand",
+    "social",
+    "media",
+    "global"
+   ],
+   "evidence": {
+    "quote": "",
+    "product": "",
+    "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/biodance-founder-mihwa-kim-on-the-4.jpg?v=166793"
+   },
+   "heat": 79
+  },
+  {
+   "id": "b7581f6cf194",
+   "title": "Joonbyrd conquered advanced body care, but can it crack the hair care market?",
+   "summary": "After reporting a ‘stellar’ 100% year-on-year ecommerce growth, Joonbyrd – the body care brand founded by dermatologist Dr Alexis Granite, powered by clinically proven actives and mood-supportive scents – will enter the hair care category in 2027 with scalp health-focused products, as well as expand its US reach",
+   "source": "Cosmetics Business",
+   "tier": "live",
+   "url": "https://www.cosmeticsbusiness.com/joonbyrd-conquered-advanced-body-care-can-it-crack-hair-care",
+   "published": "2026-11-26T11:57:00",
+   "categories": [
+    "hair",
+    "skincare"
+   ],
+   "regions": [
+    "EU",
+    "USA"
+   ],
+   "keywords": [
+    "care",
+    "joonbyrd",
+    "body",
+    "hair",
+    "year",
+    "conquered"
+   ],
+   "evidence": {
+    "quote": "",
+    "product": "",
+    "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/joonbyrd-conquered-advanced-body-care-but-5.png?v=166801"
+   },
+   "heat": 79
+  },
+  {
+   "id": "3709496c12b2",
+   "title": "Exclusive: How Undead Beauty is bringing discarded cosmetics back from the brink",
+   "summary": "As beauty’s overconsumption problem grows, one new brand is giving forgotten products a second life. Here is how Undead Beauty is bringing unloved and unused make-up products back from the afterlife",
+   "source": "Cosmetics Business",
+   "tier": "live",
+   "url": "https://www.cosmeticsbusiness.com/exclusive-how-undead-beauty-is-bringing-back-discarded-cosmetics",
+   "published": "2026-11-26T11:45:00",
+   "categories": [
+    "skincare"
+   ],
+   "regions": [
+    "EU"
+   ],
+   "keywords": [
+    "beauty",
+    "undead",
+    "bringing",
+    "back",
+    "products",
+    "exclusive"
+   ],
+   "evidence": {
+    "quote": "",
+    "product": "",
+    "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/exclusive-how-undead-beauty-is-bringing-3.png?v=166779"
+   },
+   "heat": 73
+  },
+  {
+   "id": "9ac4e2f28510",
+   "title": "Missha opens first UK pop-up in Bristol via Boots",
+   "summary": "The Korean skin care and make-up brand is taking over Boots’ Bristol Cabot Circus Store for a three-day event, inviting consumers to discover the brand’s range of K-beauty products, including skin care and its hero BB Cream, M Perfect Cover Serum BB Cream Pro",
+   "source": "Cosmetics Business",
+   "tier": "live",
+   "url": "https://www.cosmeticsbusiness.com/missha-opens-first-uk-pop-up-in-bristol",
+   "published": "2026-11-26T11:38:00",
+   "categories": [
+    "skincare"
+   ],
+   "regions": [
+    "APAC",
+    "EU",
+    "USA"
+   ],
+   "keywords": [
+    "bristol",
+    "boots",
+    "skin",
+    "care",
+    "brand",
+    "cream"
+   ],
+   "evidence": {
+    "quote": "",
+    "product": "",
+    "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/missha-opens-first-uk-pop-up-in.jpg?v=166771"
+   },
+   "heat": 79
+  },
+  {
+   "id": "4602909f0972",
+   "title": "Fragrance Giants Fined Over $600M in EU and U.K. for Antitrust Violations",
+   "summary": "Firmenich, Givaudan and IFF face major penalties for exchanging sensitive information and breaching competition laws.",
+   "source": "WWD",
+   "tier": "live",
+   "url": "https://wwd.com/beauty-industry-news/fragrance/fragrance-giants-fined-over-600m-eu-uk-for-antitrust-1239465988/",
+   "published": "2026-11-25T16:31:23",
+   "categories": [
+    "fragrance"
+   ],
+   "regions": [
+    "USA"
+   ],
+   "keywords": [
+    "fragrance",
+    "giants",
+    "fined",
+    "over",
+    "antitrust",
+    "violations"
+   ],
+   "evidence": {
+    "quote": "",
+    "product": "",
+    "product_image": "https://wwd.com/wp-content/uploads/2025/12/europeancommission.jpg?w=1000&h=563&crop=1"
+   },
+   "heat": 77
+  },
+  {
+   "id": "cffdc8b71751",
+   "title": "MAC Cosmetics to Launch ‘Made for China’ Setting Powder",
+   "summary": "The product will first hit counters in mainland China on Dec. 1, with Taiwan and Hong Kong to follow.",
+   "source": "WWD",
+   "tier": "live",
+   "url": "https://wwd.com/beauty-industry-news/color-cosmetics/mac-cosmetics-asia-exclusive-setting-powder-1239463596/",
+   "published": "2026-11-24T15:08:00",
+   "categories": [
+    "skincare"
+   ],
+   "regions": [
+    "APAC",
+    "USA"
+   ],
+   "keywords": [
+    "china",
+    "cosmetics",
+    "launch",
+    "made",
+    "setting",
+    "powder"
+   ],
+   "evidence": {
+    "quote": "",
+    "product": "",
+    "product_image": "https://wwd.com/wp-content/uploads/2026/11/7-3.jpg?w=1000&h=563&crop=1"
+   },
+   "heat": 79
+  },
+  {
+   "id": "1996d8af65a7",
+   "title": "Using Green Sciences and Regenerative Practices in Beauty Innovation",
+   "summary": "Agatha Relota Luczo of Furtuna Skin and Erin Zoller of L’Oréal discussed sustainability, regenerative farming and how green sciences lead to innovation with Pam Alabaster, adjunct professor at Columbia.",
+   "source": "WWD",
+   "tier": "live",
+   "url": "https://wwd.com/beauty-industry-news/beauty-features/green-sciences-regenerative-practices-beauty-innovation-1239428757/",
+   "published": "2026-11-24T05:01:00",
+   "categories": [
+    "skincare"
+   ],
+   "regions": [
+    "USA"
+   ],
+   "keywords": [
+    "green",
+    "sciences",
+    "regenerative",
+    "innovation",
+    "using",
+    "practices"
+   ],
+   "evidence": {
+    "quote": "",
+    "product": "",
+    "product_image": "https://wwd.com/wp-content/uploads/2026/11/BeautyInc_20261117_@shotsbyalliej__8826A.jpg?w=1000&h=563&crop=1"
+   },
+   "heat": 75
+  },
+  {
+   "id": "4e8a377da15d",
+   "title": "Aerin Glazer on Tilt Beauty and the Need for Accessible Makeup Products",
+   "summary": "The founder and CCO reflected on her own disability journey and the importance of accommodation.",
+   "source": "WWD",
+   "tier": "live",
+   "url": "https://wwd.com/beauty-industry-news/products/aerin-glazer-tilt-beauty-accessible-makeup-2026-catalysts-1239428651/",
+   "published": "2026-11-24T05:01:00",
+   "categories": [
+    "skincare"
+   ],
+   "regions": [
+    "USA"
+   ],
+   "keywords": [
+    "aerin",
+    "glazer",
+    "tilt",
+    "beauty",
+    "need",
+    "accessible"
+   ],
+   "evidence": {
+    "quote": "",
+    "product": "",
+    "product_image": "https://wwd.com/wp-content/uploads/2026/11/BeautyInc_20261117_@shotsbyalliej__8185.jpg?w=1000&h=563&crop=1"
+   },
+   "heat": 75
+  },
+  {
+   "id": "29cd705a9c41",
+   "title": "How Sephora Always Meets the Moment",
+   "summary": "The prestige retailer is expanding its presence online and IRL at the speed of culture.",
+   "source": "WWD",
+   "tier": "live",
+   "url": "https://wwd.com/beauty-industry-news/beauty-features/sephora-beauty-retail-innovation-ceo-digital-1239428694/",
+   "published": "2026-11-24T05:01:00",
+   "categories": [
+    "skincare"
+   ],
+   "regions": [
+    "USA"
+   ],
+   "keywords": [
+    "sephora",
+    "always",
+    "meets",
+    "moment",
+    "prestige",
+    "retailer"
+   ],
+   "evidence": {
+    "quote": "",
+    "product": "",
+    "product_image": "https://wwd.com/wp-content/uploads/2026/11/Artemis-Patrick-Allie-Joseph.jpg?w=1000&h=563&crop=1"
+   },
+   "heat": 75
+  },
+  {
+   "id": "69ae303f67e8",
+   "title": "Dragonfly AI | Trust at First Glance: Beauty and Healthcare Packs",
+   "summary": "When every pack claims to be clinically proven, the claim alone won’t earn the shopper’s trust. Here’s what decides which proof gets seen, felt, and remembered. Stand in front of a skincare or pharmacy fixture and the packs all speak the same language: dermatologist tested, clinically proven, percentages of actives, before-and-after promises. Shoppers have learned [&#8230;]",
+   "source": "Mintel",
+   "tier": "paid",
+   "url": "https://www.mintel.com/insights/packaging/dragonfly-ai-trust-at-first-glance/",
+   "published": "2026-11-16T10:58:31",
+   "categories": [
+    "skincare",
+    "beauty-tech"
+   ],
+   "regions": [
+    "GLOBAL"
+   ],
+   "keywords": [
+    "trust",
+    "packs",
+    "clinically",
+    "proven",
+    "dragonfly",
+    "first"
+   ],
+   "evidence": {
+    "quote": "",
+    "product": "",
+    "product_image": "https://www.mintel.com/app/uploads/2026/11/header-2-1024x230.png"
+   },
+   "heat": 85
+  },
+  {
    "id": "7a7424bc93d2",
    "title": "Architectural Perfume Bottles",
    "summary": "",
@@ -24,7 +842,7 @@
     "product": "",
     "product_image": "https://cdn.trendhunterstatic.com/phpthumbnails/648/648862/648862_1_468.jpeg"
    },
-   "heat": 79
+   "heat": 51
   },
   {
    "id": "809cf2b7e094",
@@ -50,7 +868,7 @@
     "product": "",
     "product_image": "https://cdn.trendhunterstatic.com/phpthumbnails/648/648784/648784_1_468.jpeg"
    },
-   "heat": 79
+   "heat": 51
   },
   {
    "id": "e5a2a62b112a",
@@ -79,7 +897,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/mercury-lead-and-methanol-discovered-in-2.png"
    },
-   "heat": 74
+   "heat": 46
   },
   {
    "id": "9b256ac9de0b",
@@ -109,7 +927,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/cosmetics-business-picks-7-new-beauty-64.jpg"
    },
-   "heat": 77
+   "heat": 49
   },
   {
    "id": "7b72aa6f1941",
@@ -138,7 +956,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/selena-gomez-and-demi-lovato-reunite.jpg"
    },
-   "heat": 74
+   "heat": 46
   },
   {
    "id": "511e5b5046c6",
@@ -168,7 +986,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/exclusive-glow-hub-s-tiffany-salmon-mills-is.jpg"
    },
-   "heat": 77
+   "heat": 49
   },
   {
    "id": "380b9f67ea99",
@@ -197,7 +1015,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/is-kylie-jenner-s-daughter-stormi-planning.jpg"
    },
-   "heat": 74
+   "heat": 46
   },
   {
    "id": "b01041e87857",
@@ -226,7 +1044,7 @@
     "product": "",
     "product_image": "https://www.manufacturingchemist.com/article-image-alias/specifying-synthetic-peptides-why-the-impurity-2.jpg"
    },
-   "heat": 74
+   "heat": 45
   },
   {
    "id": "c35f9b69add2",
@@ -256,7 +1074,7 @@
     "product": "",
     "product_image": "https://wwd.com/wp-content/uploads/2026/10/MixCollage-28-Oct-2026-05-04-PM-5451.jpg?w=1000&h=563&crop=1"
    },
-   "heat": 82
+   "heat": 53
   },
   {
    "id": "241a49282914",
@@ -286,7 +1104,7 @@
     "product": "",
     "product_image": "https://wwd.com/wp-content/uploads/2026/10/TRICIA-BUTLER-HEADSHOT69.jpg.jpeg?crop=0px%2C81px%2C702px%2C393px&resize=1000%2C563"
    },
-   "heat": 82
+   "heat": 53
   },
   {
    "id": "62e75b8d52b3",
@@ -315,7 +1133,7 @@
     "product": "",
     "product_image": "https://media.allure.com/photos/6ae234e4b08f019f1e0823e4/master/pass/Hannah%20Chody%20x%20Saie%20Collab.jpg"
    },
-   "heat": 79
+   "heat": 50
   },
   {
    "id": "f6896c779bd0",
@@ -344,7 +1162,7 @@
     "product": "",
     "product_image": "https://media.allure.com/photos/6ae21164cd191cce920898de/master/pass/10.27_ALL_%20Best%20Toners%20for%20Mature%20Skin_v1.jpg"
    },
-   "heat": 78
+   "heat": 50
   },
   {
    "id": "1e43fce3263f",
@@ -373,7 +1191,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/henkel-upgrades-2026-sales-outlook-after.jpg"
    },
-   "heat": 73
+   "heat": 45
   },
   {
    "id": "84e5e07fe71f",
@@ -402,7 +1220,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/celebrity-hair-care-is-oversaturated-but.jpg"
    },
-   "heat": 73
+   "heat": 45
   },
   {
    "id": "f6e2b808dcb6",
@@ -431,7 +1249,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/pumpkin-power-from-halloween-symbol-to.jpg"
    },
-   "heat": 73
+   "heat": 45
   },
   {
    "id": "29ce7afa405b",
@@ -462,7 +1280,7 @@
     "product": "",
     "product_image": "https://wwd.com/wp-content/uploads/2026/10/Ulta-Beauty-K-Wellness-Expansion-1.png?crop=0px%2C718px%2C2000px%2C1121px&resize=1000%2C563"
    },
-   "heat": 84
+   "heat": 55
   },
   {
    "id": "76164245efbd",
@@ -491,7 +1309,7 @@
     "product": "",
     "product_image": "https://media.allure.com/photos/6ae24e493e6c8c3869afc81c/master/pass/selena%20gomez%20demi%20lovato.jpg"
    },
-   "heat": 78
+   "heat": 49
   },
   {
    "id": "3a0e06c3e441",
@@ -520,7 +1338,7 @@
     "product": "",
     "product_image": "https://media.allure.com/photos/6ae0d4563b74d78014cd315a/master/pass/10.19_ALL_Best%20Body%20Washes%20for%20dry%20skin_v1.jpg"
    },
-   "heat": 78
+   "heat": 49
   },
   {
    "id": "4a46e4a4b7a9",
@@ -549,7 +1367,7 @@
     "product": "",
     "product_image": "https://wwd.com/wp-content/uploads/2026/07/Dove-Premium-Body-Care.jpg?w=1000&h=563&crop=1"
    },
-   "heat": 78
+   "heat": 49
   },
   {
    "id": "9f31e48864fe",
@@ -579,7 +1397,7 @@
     "product": "",
     "product_image": "https://cdn.trendhunterstatic.com/phpthumbnails/648/648393/648393_1_1200.jpeg"
    },
-   "heat": 80
+   "heat": 52
   },
   {
    "id": "e6f9078f2ffb",
@@ -608,7 +1426,7 @@
     "product": "",
     "product_image": "https://wwd.com/wp-content/uploads/2026/10/Jose-Maria-Albesa-Puig-CMD-2026-02-1.jpg?crop=0px%2C216px%2C2046px%2C1146px&resize=1000%2C563"
    },
-   "heat": 77
+   "heat": 49
   },
   {
    "id": "56ee5e2ffbdc",
@@ -638,7 +1456,7 @@
     "product": "",
     "product_image": "https://wwd.com/wp-content/uploads/2026/10/Patricia-de-Nicolai.jpg?crop=0px%2C943px%2C1800px%2C1007px&resize=1000%2C563"
    },
-   "heat": 80
+   "heat": 52
   },
   {
    "id": "5b6b42f54155",
@@ -668,7 +1486,7 @@
     "product": "",
     "product_image": "https://cdn.trendhunterstatic.com/phpthumbnails/648/648170/648170_1_1200.jpeg"
    },
-   "heat": 80
+   "heat": 52
   },
   {
    "id": "4c2d96e03253",
@@ -697,7 +1515,7 @@
     "product": "",
     "product_image": "https://media.allure.com/photos/6ae0fd1ff9939aa7d6da45df/master/pass/Winter%20fragrance%20report%202026.jpg"
    },
-   "heat": 77
+   "heat": 49
   },
   {
    "id": "e75402ed2474",
@@ -726,7 +1544,7 @@
     "product": "",
     "product_image": "https://media.allure.com/photos/6ae0b6a350803a763ee43734/master/pass/IMG_9625.png"
    },
-   "heat": 77
+   "heat": 49
   },
   {
    "id": "b50e6390f9ec",
@@ -755,7 +1573,7 @@
     "product": "",
     "product_image": "https://media.allure.com/photos/6ae0edd58ae075a93b0a6714/master/pass/The%20Glaring%20Omission%20from%20Kim%20Kardashian's%20Biography2.jpg"
    },
-   "heat": 77
+   "heat": 49
   },
   {
    "id": "818caf7d0228",
@@ -784,7 +1602,7 @@
     "product": "",
     "product_image": "https://media.allure.com/photos/6ae232832d0206bef01a493b/master/pass/10.19_ALL_Best%20Suncreens%20for%20Mature%20Skin_v1.jpg"
    },
-   "heat": 77
+   "heat": 49
   },
   {
    "id": "1252c16f6370",
@@ -813,7 +1631,7 @@
     "product": "",
     "product_image": "https://wwd.com/wp-content/uploads/2026/10/BYF_PRORSUM_SIGNATURES_26_KV_FAMILY_COLLAGE_CLEAN_4x5.jpg?crop=0px%2C1383px%2C2601px%2C1456px&resize=1000%2C563"
    },
-   "heat": 77
+   "heat": 49
   },
   {
    "id": "6233d4a42008",
@@ -842,7 +1660,7 @@
     "product": "",
     "product_image": "https://media.allure.com/photos/6ae0a493f444938ef80a1e29/master/pass/sophie%20turner%20hero%20brunette.jpg"
    },
-   "heat": 77
+   "heat": 49
   },
   {
    "id": "62c05c253206",
@@ -868,7 +1686,7 @@
     "product": "",
     "product_image": "https://cdn.trendhunterstatic.com/phpthumbnails/647/647452/647452_1_468.jpeg"
    },
-   "heat": 79
+   "heat": 49
   },
   {
    "id": "5eafb9141f76",
@@ -895,7 +1713,7 @@
     "product": "",
     "product_image": "https://cdn.trendhunterstatic.com/phpthumbnails/646/646963/646963_1_468.jpeg"
    },
-   "heat": 79
+   "heat": 49
   },
   {
    "id": "15707c7c0eb7",
@@ -925,7 +1743,7 @@
     "product": "",
     "product_image": "https://cdn.trendhunterstatic.com/phpthumbnails/647/647094/647094_1_1200.jpeg"
    },
-   "heat": 80
+   "heat": 52
   },
   {
    "id": "a8159794689f",
@@ -951,7 +1769,7 @@
     "product": "",
     "product_image": "https://cdn.trendhunterstatic.com/phpthumbnails/642/642912/642912_1_468.jpeg"
    },
-   "heat": 79
+   "heat": 49
   },
   {
    "id": "22f384362caa",
@@ -980,7 +1798,7 @@
     "product": "",
     "product_image": "https://media.allure.com/photos/6ad0d8c0653660f5c6ba4830/master/pass/selena%20gomez%20cranberry%20polish.jpg"
    },
-   "heat": 79
+   "heat": 49
   },
   {
    "id": "f66c61563fb2",
@@ -1009,7 +1827,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/beauty-s-stackable-packaging-is-making-a.jpg"
    },
-   "heat": 74
+   "heat": 44
   },
   {
    "id": "947595efaa03",
@@ -1039,7 +1857,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/down-to-business-with-cb-gives.png"
    },
-   "heat": 77
+   "heat": 47
   },
   {
    "id": "a4f6ab6bd234",
@@ -1069,7 +1887,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/updated-20-of-the-best-beauty.jpg"
    },
-   "heat": 77
+   "heat": 47
   },
   {
    "id": "1dc76cbdfbe8",
@@ -1099,7 +1917,7 @@
     "product": "",
     "product_image": "https://www.globalcosmeticsnews.com/wp-content/uploads/2024/04/galderma-600-x-300.jpeg"
    },
-   "heat": 77
+   "heat": 47
   },
   {
    "id": "c9b4b52150f9",
@@ -1129,7 +1947,7 @@
     "product": "",
     "product_image": ""
    },
-   "heat": 69
+   "heat": 39
   },
   {
    "id": "1af258ba51ad",
@@ -1160,7 +1978,7 @@
     "product": "",
     "product_image": ""
    },
-   "heat": 72
+   "heat": 42
   },
   {
    "id": "5bb4b7139a32",
@@ -1189,7 +2007,7 @@
     "product": "",
     "product_image": "https://wwd.com/wp-content/uploads/2026/10/rosaceameno1c.png?crop=0px%2C42px%2C1350px%2C755px&resize=1000%2C563"
    },
-   "heat": 79
+   "heat": 49
   },
   {
    "id": "d267a44fb1bd",
@@ -1220,7 +2038,7 @@
     "product": "",
     "product_image": "https://wwd.com/wp-content/uploads/2026/10/Glow-Recipe-Bludak-Lead-Image-1.jpg?crop=0px%2C255px%2C2001px%2C1121px&resize=1000%2C563"
    },
-   "heat": 85
+   "heat": 55
   },
   {
    "id": "21478cfcd87a",
@@ -1249,7 +2067,7 @@
     "product": "",
     "product_image": "https://wwd.com/wp-content/uploads/2026/10/Zaiie-Sven-Anton.jpg?crop=0px%2C1116px%2C2001px%2C1119px&resize=1000%2C563"
    },
-   "heat": 79
+   "heat": 49
   },
   {
    "id": "61281b5d7e6c",
@@ -1278,7 +2096,7 @@
     "product": "",
     "product_image": "https://media.allure.com/photos/6ac93d0f02f46cc1c3468db1/master/pass/10.08_ALL_Best%20Exfoliating%20Pads_v1.jpg"
    },
-   "heat": 79
+   "heat": 49
   },
   {
    "id": "680e803d7ad4",
@@ -1307,7 +2125,7 @@
     "product": "",
     "product_image": "https://media.allure.com/photos/6acfaddc1764f5b154ba516d/master/pass/winter%20hair%20trends%20lead.jpg"
    },
-   "heat": 79
+   "heat": 49
   },
   {
    "id": "76f4a5b5bd42",
@@ -1337,7 +2155,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/k-beauty-scalp-scalers-are-moving-the.jpg"
    },
-   "heat": 77
+   "heat": 47
   },
   {
    "id": "b64701be8ee3",
@@ -1366,7 +2184,7 @@
     "product": "",
     "product_image": "https://media.allure.com/photos/6acfc7e6dfc9b20f599d4c26/master/pass/jenna%20ortega%20auburn.jpg"
    },
-   "heat": 79
+   "heat": 49
   },
   {
    "id": "076977bca072",
@@ -1395,7 +2213,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/elemis-sean-harrington-joins-investment-bank.png"
    },
-   "heat": 74
+   "heat": 44
   },
   {
    "id": "59d34563aa90",
@@ -1424,7 +2242,7 @@
     "product": "",
     "product_image": "https://media.allure.com/photos/6acf7e0e966af029186bfef7/master/pass/chappell%20roan%20feather%20nails.jpg"
    },
-   "heat": 78
+   "heat": 49
   },
   {
    "id": "ccc6c4f74369",
@@ -1453,7 +2271,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/sol-de-janeiro-to-launch-vertical.jpg"
    },
-   "heat": 73
+   "heat": 44
   },
   {
    "id": "e7104b2b174e",
@@ -1482,7 +2300,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/ppwr-what-uk-beauty-manufacturers-need.jpg"
    },
-   "heat": 73
+   "heat": 44
   },
   {
    "id": "ed4600e839fe",
@@ -1511,7 +2329,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/unilever-is-elevating-its-r-d-hair.jpg"
    },
-   "heat": 73
+   "heat": 44
   },
   {
    "id": "a08a422423f5",
@@ -1540,7 +2358,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/l-oréal-travel-retail-targets-10-in.jpg"
    },
-   "heat": 73
+   "heat": 44
   },
   {
    "id": "d1727701f51d",
@@ -1569,7 +2387,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/l-occitane-enters-longevity-with-new-approach.jpg"
    },
-   "heat": 73
+   "heat": 44
   },
   {
    "id": "66b4420a3e23",
@@ -1599,7 +2417,7 @@
     "product": "",
     "product_image": "https://media.allure.com/photos/6ace54e74c5258a265bb5b67/master/pass/Trumpeter.jpg"
    },
-   "heat": 81
+   "heat": 52
   },
   {
    "id": "d772bb89bd9f",
@@ -1628,7 +2446,7 @@
     "product": "",
     "product_image": "https://wwd.com/wp-content/uploads/2026/10/SM-interior_MW.jpg?w=1000&h=563&crop=1"
    },
-   "heat": 78
+   "heat": 49
   },
   {
    "id": "ad4be6d66ca5",
@@ -1657,7 +2475,7 @@
     "product": "",
     "product_image": "https://wwd.com/wp-content/uploads/2020/10/gbl-exfoliating-polish.jpg?w=1000&h=563&crop=1"
    },
-   "heat": 78
+   "heat": 49
   },
   {
    "id": "a1566a5efeec",
@@ -1686,7 +2504,7 @@
     "product": "",
     "product_image": ""
    },
-   "heat": 65
+   "heat": 36
   },
   {
    "id": "e8dcdad3cf84",
@@ -1715,7 +2533,7 @@
     "product": "",
     "product_image": ""
    },
-   "heat": 65
+   "heat": 36
   },
   {
    "id": "ff297c6b88f0",
@@ -1744,7 +2562,7 @@
     "product": "",
     "product_image": ""
    },
-   "heat": 65
+   "heat": 36
   },
   {
    "id": "2f918d630413",
@@ -1774,7 +2592,7 @@
     "product": "",
     "product_image": ""
    },
-   "heat": 68
+   "heat": 39
   },
   {
    "id": "47bc1f2697b2",
@@ -1804,7 +2622,7 @@
     "product": "",
     "product_image": ""
    },
-   "heat": 68
+   "heat": 39
   },
   {
    "id": "409adfd8d27b",
@@ -1833,7 +2651,7 @@
     "product": "",
     "product_image": "https://wwd.com/wp-content/uploads/2026/10/Ipsy-wellness-1.jpg?crop=0px%2C930px%2C2001px%2C1120px&resize=1000%2C563"
    },
-   "heat": 78
+   "heat": 49
   },
   {
    "id": "480a5b4d66eb",
@@ -1862,7 +2680,7 @@
     "product": "",
     "product_image": "https://wwd.com/wp-content/uploads/2026/08/26FAL_M3809_S12391__SISShelfUpstockC_F_17_LD_RGB150.jpg?w=1000&h=563&crop=1"
    },
-   "heat": 78
+   "heat": 49
   },
   {
    "id": "2ec27fff343f",
@@ -1893,7 +2711,7 @@
     "product": "Gisou Honey Infused Lip & Hair Oil",
     "product_image": "https://www.sephora.com/productimages/sku/s2723829-main-zoom.jpg?imwidth=480&imperialRatio=1.0"
    },
-   "heat": 80
+   "heat": 50
   },
   {
    "id": "11bade31323f",
@@ -1923,7 +2741,7 @@
     "product": "",
     "product_image": "https://cdn.trendhunterstatic.com/phpthumbnails/637/637328/637328_1_1200.jpeg"
    },
-   "heat": 74
+   "heat": 52
   },
   {
    "id": "816d274843af",
@@ -1952,7 +2770,7 @@
     "product": "",
     "product_image": "https://cdn.trendhunterstatic.com/phpthumbnails/637/637344/637344_1_1200.jpeg"
    },
-   "heat": 69
+   "heat": 49
   },
   {
    "id": "7ff9fac4b6c6",
@@ -1978,7 +2796,7 @@
     "product": "",
     "product_image": "https://cdn.trendhunterstatic.com/phpthumbnails/632/632328/632328_1_468.jpeg"
    },
-   "heat": 79
+   "heat": 49
   },
   {
    "id": "75d4b4c720d1",
@@ -2005,7 +2823,7 @@
     "product": "",
     "product_image": "https://cdn.trendhunterstatic.com/phpthumbnails/636/636993/636993_1_468.jpeg"
    },
-   "heat": 79
+   "heat": 49
   },
   {
    "id": "f2dd924923ca",
@@ -2032,7 +2850,7 @@
     "product": "",
     "product_image": "https://cdn.trendhunterstatic.com/phpthumbnails/636/636495/636495_1_468.jpeg"
    },
-   "heat": 79
+   "heat": 49
   },
   {
    "id": "4594dca155e2",
@@ -2059,7 +2877,7 @@
     "product": "",
     "product_image": "https://cdn.trendhunterstatic.com/phpthumbnails/590/590275/590275_1_468.jpeg"
    },
-   "heat": 79
+   "heat": 49
   },
   {
    "id": "1ba13c66e76c",
@@ -2084,7 +2902,7 @@
     "product": "",
     "product_image": "https://cdn.trendhunterstatic.com/phpthumbnails/621/621283/621283_1_468.jpeg"
    },
-   "heat": 79
+   "heat": 49
   },
   {
    "id": "6fad5b209b10",
@@ -2110,7 +2928,7 @@
     "product": "",
     "product_image": "https://cdn.trendhunterstatic.com/phpthumbnails/637/637631/637631_1_468.jpeg"
    },
-   "heat": 79
+   "heat": 49
   },
   {
    "id": "35caafbf2048",
@@ -2139,7 +2957,7 @@
     "product": "",
     "product_image": "https://media.allure.com/photos/6abc236dec714e82be421b50/master/pass/How%20to%20Apply%20Mascara%202.jpg"
    },
-   "heat": 79
+   "heat": 49
   },
   {
    "id": "20e9b44b4a0e",
@@ -2168,7 +2986,7 @@
     "product": "",
     "product_image": "https://media.allure.com/photos/6abc15e9194116d73bbb9148/master/pass/09.24_ALL_Best%20Olay%20Body-Care%20Products_v1.jpg"
    },
-   "heat": 79
+   "heat": 49
   },
   {
    "id": "29df9482fdc4",
@@ -2197,7 +3015,7 @@
     "product": "",
     "product_image": "https://wwd.com/wp-content/uploads/2026/06/MixCollage-01-Jun-2026-11-55-AM-6821.jpg?w=1000&h=563&crop=1"
    },
-   "heat": 79
+   "heat": 49
   },
   {
    "id": "e66330964bc1",
@@ -2226,7 +3044,7 @@
     "product": "",
     "product_image": "https://media.allure.com/photos/6abc08ca338735668f96ebc7/master/pass/Dyson2.jpg"
    },
-   "heat": 79
+   "heat": 49
   },
   {
    "id": "18b7b4e54fd5",
@@ -2256,7 +3074,7 @@
     "product": "",
     "product_image": "https://media.allure.com/photos/6abbd25eb4bb36e123358b02/master/pass/bronde%20lead.jpg"
    },
-   "heat": 82
+   "heat": 52
   },
   {
    "id": "0cc60c0ba5ab",
@@ -2287,7 +3105,7 @@
     "product": "",
     "product_image": "https://media.allure.com/photos/6a75408826a9d596851cdb53/master/pass/08.06_ALL_1%20New%20Lede%20Image%20for%20%E2%80%9CBest%20Korean%20Skin-Care%20Devices%E2%80%9D..jpg"
    },
-   "heat": 85
+   "heat": 55
   },
   {
    "id": "2d71975e799b",
@@ -2316,7 +3134,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/amcor-brings-beautiful-design-and-superior.png"
    },
-   "heat": 74
+   "heat": 44
   },
   {
    "id": "f6f420848f31",
@@ -2345,7 +3163,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/estée-lauder-companies-uk-boss-eyes.jpg"
    },
-   "heat": 74
+   "heat": 44
   },
   {
    "id": "67ec7c638bc1",
@@ -2374,7 +3192,7 @@
     "product": "",
     "product_image": "https://wwd.com/wp-content/uploads/2026/09/Carnaby-Official-Store-Imagery-01.jpg?w=1000&h=563&crop=1"
    },
-   "heat": 79
+   "heat": 49
   },
   {
    "id": "69efb2cc1bfd",
@@ -2403,7 +3221,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/scarlett-johansson-s-skin-care-brand-the.png"
    },
-   "heat": 74
+   "heat": 44
   },
   {
    "id": "a7b47b680596",
@@ -2433,7 +3251,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/sephora-partners-with-m-s-to-launch.jpg"
    },
-   "heat": 77
+   "heat": 47
   },
   {
    "id": "45e080f9a61e",
@@ -2463,7 +3281,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/molton-brown-launches-scent-pavilion-retail.jpg"
    },
-   "heat": 77
+   "heat": 47
   },
   {
    "id": "f2caeb50aa5f",
@@ -2493,7 +3311,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/procter-gamble-drops-claims-on.jpg"
    },
-   "heat": 77
+   "heat": 47
   },
   {
    "id": "bf1946bf7255",
@@ -2520,7 +3338,7 @@
     "product": "",
     "product_image": "https://cdn.trendhunterstatic.com/phpthumbnails/636/636558/636558_1_468.jpeg"
    },
-   "heat": 79
+   "heat": 49
   },
   {
    "id": "48d1683dbd48",
@@ -2546,7 +3364,7 @@
     "product": "",
     "product_image": "https://cdn.trendhunterstatic.com/phpthumbnails/634/634738/634738_1_468.jpeg"
    },
-   "heat": 79
+   "heat": 49
   },
   {
    "id": "d5fba76f404b",
@@ -2572,7 +3390,7 @@
     "product": "",
     "product_image": "https://cdn.trendhunterstatic.com/phpthumbnails/629/629374/629374_1_468.jpeg"
    },
-   "heat": 79
+   "heat": 49
   },
   {
    "id": "ef45f806e430",
@@ -2598,7 +3416,7 @@
     "product": "",
     "product_image": "https://cdn.trendhunterstatic.com/phpthumbnails/629/629319/629319_1_468.jpeg"
    },
-   "heat": 79
+   "heat": 49
   },
   {
    "id": "bb08c52be54a",
@@ -2625,7 +3443,7 @@
     "product": "",
     "product_image": "https://cdn.trendhunterstatic.com/phpthumbnails/636/636989/636989_1_468.jpeg"
    },
-   "heat": 79
+   "heat": 49
   },
   {
    "id": "b5becd58690f",
@@ -2652,7 +3470,7 @@
     "product": "",
     "product_image": "https://cdn.trendhunterstatic.com/phpthumbnails/636/636122/636122_1_468.jpeg"
    },
-   "heat": 79
+   "heat": 49
   },
   {
    "id": "1d22d8f37e97",
@@ -2678,7 +3496,7 @@
     "product": "",
     "product_image": "https://cdn.trendhunterstatic.com/phpthumbnails/637/637565/637565_1_468.jpeg"
    },
-   "heat": 79
+   "heat": 49
   },
   {
    "id": "5b643aedbba2",
@@ -2705,7 +3523,7 @@
     "product": "",
     "product_image": "https://cdn.trendhunterstatic.com/phpthumbnails/637/637648/637648_1_1200.jpeg"
    },
-   "heat": 79
+   "heat": 49
   },
   {
    "id": "6a876a02925a",
@@ -2734,7 +3552,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/exclusive-jo-malone-london-launches-at-2.png"
    },
-   "heat": 74
+   "heat": 44
   },
   {
    "id": "0e057658c218",
@@ -2765,7 +3583,7 @@
     "product": "",
     "product_image": "https://www.globalcosmeticsnews.com/wp-content/uploads/2026/09/TARIFFS-_2585812077.jpg"
    },
-   "heat": 80
+   "heat": 50
   },
   {
    "id": "ff6dc5696c0a",
@@ -2794,7 +3612,7 @@
     "product": "",
     "product_image": ""
    },
-   "heat": 66
+   "heat": 36
   },
   {
    "id": "2bf08259fb33",
@@ -2824,7 +3642,7 @@
     "product": "",
     "product_image": "https://www.globalcosmeticsnews.com/wp-content/uploads/2025/11/unilever-600-x-300-1080x675-1-2-1.jpeg"
    },
-   "heat": 77
+   "heat": 47
   },
   {
    "id": "0a50d400e9d2",
@@ -2855,7 +3673,7 @@
     "product": "",
     "product_image": "https://www.globalcosmeticsnews.com/wp-content/uploads/2024/08/pg-600-x-300.jpeg"
    },
-   "heat": 80
+   "heat": 50
   },
   {
    "id": "b0415223f2ed",
@@ -2884,7 +3702,7 @@
     "product": "",
     "product_image": "https://www.globalcosmeticsnews.com/wp-content/uploads/2026/02/FINANCE-BONDS-SHARE-PRICE-shutterstock_188334569.jpg"
    },
-   "heat": 74
+   "heat": 44
   },
   {
    "id": "00047dc18ec3",
@@ -2914,7 +3732,7 @@
     "product": "",
     "product_image": "https://wwd.com/wp-content/uploads/2026/09/Beautyexecmoves_e33798.jpg?w=1000&h=563&crop=1"
    },
-   "heat": 82
+   "heat": 52
   },
   {
    "id": "d0f0b5e2b1aa",
@@ -2943,7 +3761,7 @@
     "product": "",
     "product_image": "https://wwd.com/wp-content/uploads/2024/03/wwd-cerave-amazon-deal.jpg?w=1000&h=560&crop=1"
    },
-   "heat": 79
+   "heat": 49
   },
   {
    "id": "e1bf0a348506",
@@ -2972,7 +3790,7 @@
     "product": "",
     "product_image": "https://wwd.com/wp-content/uploads/2026/09/IMG_5128-2-rotated.jpeg?w=1000&h=563&crop=1"
    },
-   "heat": 79
+   "heat": 49
   },
   {
    "id": "94460a5246b8",
@@ -3001,7 +3819,7 @@
     "product": "",
     "product_image": "https://wwd.com/wp-content/uploads/2026/04/LANCOME_DEMI-MOORE_AMY-TROOST_05_167.jpeg?crop=0px%2C1020px%2C7593px%2C4266px&resize=1000%2C563"
    },
-   "heat": 79
+   "heat": 49
   },
   {
    "id": "276783a3317d",
@@ -3031,7 +3849,7 @@
     "product": "",
     "product_image": "https://wwd.com/wp-content/uploads/2026/09/MixCollage-24-Sep-2026-10-19-AM-1027.jpg?w=1000&h=563&crop=1"
    },
-   "heat": 82
+   "heat": 52
   },
   {
    "id": "fc3c25b0671e",
@@ -3060,7 +3878,7 @@
     "product": "",
     "product_image": "https://media.allure.com/photos/6ab54b178d7d7b15b0645db8/master/pass/09.22_ALL_Best%20Wrinkle%20Fillers_v1%20(1).jpg"
    },
-   "heat": 79
+   "heat": 49
   },
   {
    "id": "633417ca6310",
@@ -3090,7 +3908,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/lip-liners-rise-as-lip-fillers.jpg"
    },
-   "heat": 77
+   "heat": 47
   },
   {
    "id": "0e2b1fb6f93d",
@@ -3119,7 +3937,7 @@
     "product": "",
     "product_image": "https://media.allure.com/photos/6aaaf730b2ca50f900697282/master/pass/09.16_ALL_Niche%20Perfumes_v1.jpg"
    },
-   "heat": 79
+   "heat": 49
   },
   {
    "id": "3169812bac67",
@@ -3148,7 +3966,7 @@
     "product": "",
     "product_image": "https://www.globalcosmeticsnews.com/wp-content/uploads/2026/09/Street-Talk-September-2027-Episode-1-v2-1-2-8-screenshot.jpg"
    },
-   "heat": 74
+   "heat": 44
   },
   {
    "id": "6a446e9642cf",
@@ -3177,7 +3995,7 @@
     "product": "",
     "product_image": "https://media.allure.com/photos/6ab6cf41f007d2f5208a23a3/master/pass/GettyImages-593323117.jpg"
    },
-   "heat": 79
+   "heat": 49
   },
   {
    "id": "56e77dd076ac",
@@ -3206,7 +4024,7 @@
     "product": "",
     "product_image": "https://media.allure.com/photos/6aba6da5a02e07ba3fd1d70a/master/pass/off%20campus%20ella%20bright%20dark%20hair.jpg"
    },
-   "heat": 79
+   "heat": 49
   },
   {
    "id": "b83f2343b9e8",
@@ -3235,7 +4053,7 @@
     "product": "",
     "product_image": "https://www.manufacturingchemist.com/article-image-alias/nanexa-signs-1-165bn-novo-deal-for.png"
    },
-   "heat": 74
+   "heat": 44
   },
   {
    "id": "11a48891f29e",
@@ -3264,7 +4082,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/exclusive-charlotte-tilbury-to-open-magical-2.jpg"
    },
-   "heat": 74
+   "heat": 44
   },
   {
    "id": "951dd08fe84c",
@@ -3294,7 +4112,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/sephora-europe-taps-music-star-john.jpg"
    },
-   "heat": 77
+   "heat": 47
   },
   {
    "id": "7e7b76075c85",
@@ -3323,7 +4141,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/microneedling-regulation-when-does-a-cosmetic.jpg"
    },
-   "heat": 74
+   "heat": 44
   },
   {
    "id": "d1e402a3d63f",
@@ -3353,7 +4171,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/sephora-launches-project-hearts-not-hate-2.png"
    },
-   "heat": 77
+   "heat": 47
   },
   {
    "id": "24a94970624e",
@@ -3382,7 +4200,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/chanel-taps-mua-lucia-pieroni-as.png"
    },
-   "heat": 74
+   "heat": 44
   },
   {
    "id": "f0ca989604fd",
@@ -3412,7 +4230,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/dermaself-completes-more-than-2-600-ai.jpg"
    },
-   "heat": 77
+   "heat": 47
   },
   {
    "id": "cbdac0b40b22",
@@ -3442,7 +4260,7 @@
     "product": "",
     "product_image": "https://www.globalcosmeticsnews.com/wp-content/uploads/2025/12/ARMANI-INSHANGHIAjpg.jpg"
    },
-   "heat": 77
+   "heat": 47
   },
   {
    "id": "08c26a4306a0",
@@ -3472,7 +4290,7 @@
     "product": "",
     "product_image": "https://www.globalcosmeticsnews.com/wp-content/uploads/2026/06/Nykaa-Banner-Image-1-1-1-1.jpg"
    },
-   "heat": 77
+   "heat": 47
   },
   {
    "id": "0a7543cf4f59",
@@ -3503,7 +4321,7 @@
     "product": "",
     "product_image": "https://www.globalcosmeticsnews.com/wp-content/uploads/2024/08/amuse-shinsegae.jpg"
    },
-   "heat": 80
+   "heat": 50
   },
   {
    "id": "062685973a05",
@@ -3534,7 +4352,7 @@
     "product": "",
     "product_image": "https://www.globalcosmeticsnews.com/wp-content/uploads/2026/09/ducros_manucurist_q251112-07-midnight-porteingridgreen-3510_adb98.jpg"
    },
-   "heat": 80
+   "heat": 50
   },
   {
    "id": "632a34bbf5b6",
@@ -3564,7 +4382,7 @@
     "product": "",
     "product_image": "https://media.allure.com/photos/6ab99d07ca2b6cc5855b7e5f/master/pass/lisa%20vmas%202026%20nails.jpg"
    },
-   "heat": 81
+   "heat": 52
   },
   {
    "id": "59b02a9d6b6c",
@@ -3593,7 +4411,7 @@
     "product": "",
     "product_image": "https://media.allure.com/photos/6ab9b35bb383656c3dde7a13/master/pass/taylor%20swift%20eyeliner%20update%20vmas.jpg"
    },
-   "heat": 79
+   "heat": 49
   },
   {
    "id": "5445fd541877",
@@ -3623,7 +4441,7 @@
     "product": "",
     "product_image": "https://media.allure.com/photos/6ab99f449b8e19da7449acbf/master/pass/charli%20xcx%20mtv%20vmas%202026.jpg"
    },
-   "heat": 82
+   "heat": 52
   },
   {
    "id": "4f02ed8d6194",
@@ -3653,7 +4471,7 @@
     "product": "",
     "product_image": "https://media.allure.com/photos/6ab9bc55337f7ca62f89f8f6/master/pass/vmas%202026%20best%20looks.jpg"
    },
-   "heat": 82
+   "heat": 52
   },
   {
    "id": "33efc660d2b0",
@@ -3683,7 +4501,7 @@
     "product": "",
     "product_image": "https://www.globalcosmeticsnews.com/wp-content/uploads/2026/03/SUNDAY-BUSINESS-1396416149.jpg"
    },
-   "heat": 77
+   "heat": 47
   },
   {
    "id": "965476d4e1a1",
@@ -3712,7 +4530,7 @@
     "product": "",
     "product_image": "https://www.globalcosmeticsnews.com/wp-content/uploads/2026/01/weekly-review-shutterstock_2305949139.jpg"
    },
-   "heat": 74
+   "heat": 44
   },
   {
    "id": "cc82fa6957d1",
@@ -3742,7 +4560,7 @@
     "product": "",
     "product_image": "https://wwd.com/wp-content/uploads/2026/09/shinsegae-hyper-ground.jpg?w=1000&h=563&crop=1"
    },
-   "heat": 82
+   "heat": 52
   },
   {
    "id": "aa9f88fb18b8",
@@ -3771,7 +4589,7 @@
     "product": "",
     "product_image": "https://media.allure.com/photos/6ab6bced025754a43c24d2a7/master/pass/09.25_ALL_Best%20Mature%20Beauty%20Amazon%20Prime%20Day%20Deals_v1.jpg"
    },
-   "heat": 79
+   "heat": 49
   },
   {
    "id": "0fbf9786d84a",
@@ -3800,7 +4618,7 @@
     "product": "",
     "product_image": "https://media.allure.com/photos/6ab6b3d51f9f649ec4cd9edd/master/pass/dakota%20johnson%20black%20manicure.jpg"
    },
-   "heat": 79
+   "heat": 49
   },
   {
    "id": "053c1905473d",
@@ -3829,7 +4647,7 @@
     "product": "",
     "product_image": "https://media.allure.com/photos/6aac4b05f500cbf136b6064b/master/pass/ABB%20GQB%20Ledes%20(3).jpg"
    },
-   "heat": 79
+   "heat": 49
   },
   {
    "id": "41f79b01365a",
@@ -3858,7 +4676,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/uniproma-s-recombinant-pdrn-cream-shortlisted-for.jpg"
    },
-   "heat": 74
+   "heat": 44
   },
   {
    "id": "99347c5d6133",
@@ -3887,7 +4705,7 @@
     "product": "",
     "product_image": "https://cdn.trendhunterstatic.com/phpthumbnails/637/637036/637036_1_1200.jpeg"
    },
-   "heat": 76
+   "heat": 49
   },
   {
    "id": "636db44d1e3e",
@@ -3916,7 +4734,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/ysl-beauty-expands-abuse-is-not.png"
    },
-   "heat": 74
+   "heat": 44
   },
   {
    "id": "a3c989dc2f93",
@@ -3946,7 +4764,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/cosmetics-business-picks-7-autumn-beauty-9.png"
    },
-   "heat": 77
+   "heat": 47
   },
   {
    "id": "25a3def2e328",
@@ -3976,7 +4794,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/l-oréal-bold-and-nykaa-partner-to.jpg"
    },
-   "heat": 77
+   "heat": 47
   },
   {
    "id": "d42d2101f5c8",
@@ -4006,7 +4824,7 @@
     "product": "",
     "product_image": "https://wwd.com/wp-content/uploads/2026/09/KV-16x9-sephora-1.jpg?w=1000&h=563&crop=1"
    },
-   "heat": 79
+   "heat": 52
   },
   {
    "id": "77d0de1f31d6",
@@ -4036,7 +4854,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/gpi-beauty-unveils-beauty-moments-at.jpg"
    },
-   "heat": 77
+   "heat": 47
   },
   {
    "id": "d01916b97b96",
@@ -4065,7 +4883,7 @@
     "product": "",
     "product_image": "https://www.globalcosmeticsnews.com/wp-content/uploads/2023/04/HM.jpg"
    },
-   "heat": 74
+   "heat": 44
   },
   {
    "id": "411c5a2d4a19",
@@ -4094,7 +4912,7 @@
     "product": "",
     "product_image": "https://www.globalcosmeticsnews.com/wp-content/uploads/2025/06/Sasa-2023-.jpeg"
    },
-   "heat": 74
+   "heat": 44
   },
   {
    "id": "617a7847113b",
@@ -4124,7 +4942,7 @@
     "product": "",
     "product_image": "https://www.globalcosmeticsnews.com/wp-content/uploads/2026/09/Anushka-Sen-joins-Nykaa-K-Beauty-universe.jpeg"
    },
-   "heat": 77
+   "heat": 47
   },
   {
    "id": "7347b9475767",
@@ -4153,7 +4971,7 @@
     "product": "",
     "product_image": "https://www.globalcosmeticsnews.com/wp-content/uploads/2026/09/FRESH-FROM-THE-NOUGHTIES.jpg"
    },
-   "heat": 74
+   "heat": 44
   },
   {
    "id": "0a30179341eb",
@@ -4183,7 +5001,7 @@
     "product": "",
     "product_image": "https://www.globalcosmeticsnews.com/wp-content/uploads/2026/09/Store-window.jpg"
    },
-   "heat": 77
+   "heat": 47
   },
   {
    "id": "ec5e23119389",
@@ -4212,7 +5030,7 @@
     "product": "",
     "product_image": "https://wwd.com/wp-content/uploads/2026/09/MA2026_0020_RGB.jpg?crop=0px%2C348px%2C3000px%2C1683px&resize=1000%2C563"
    },
-   "heat": 79
+   "heat": 49
   },
   {
    "id": "f4445b4c7ac6",
@@ -4242,7 +5060,7 @@
     "product": "",
     "product_image": "https://media.allure.com/photos/6ab2e24769c9c7223f27c1ef/master/pass/09.16_ALL_Allure%20best%20of%20beauty%20k-beauty%20winners_v1%20(1).jpg"
    },
-   "heat": 82
+   "heat": 52
   },
   {
    "id": "9b979e82c182",
@@ -4272,7 +5090,7 @@
     "product": "",
     "product_image": "https://wwd.com/wp-content/uploads/2019/04/loreal_0088037_ori.jpg?crop=0px%2C358px%2C6660px%2C3726px&resize=1000%2C563"
    },
-   "heat": 82
+   "heat": 52
   },
   {
    "id": "485a190dd670",
@@ -4301,7 +5119,7 @@
     "product": "",
     "product_image": "https://media.allure.com/photos/6ab199199766e274072f97f4/master/pass/ZaraLarsson_Cover_2026__06.jpg"
    },
-   "heat": 79
+   "heat": 49
   },
   {
    "id": "03beb8a6474b",
@@ -4330,7 +5148,7 @@
     "product": "",
     "product_image": "https://media.allure.com/photos/6ab53d3c4d25b27662b9e884/master/pass/Derma%20E%20ABB%20Lede.jpg"
    },
-   "heat": 79
+   "heat": 49
   },
   {
    "id": "331c5d8ce43b",
@@ -4360,7 +5178,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/discover-the-science-behind-smart-skin-2.jpg"
    },
-   "heat": 77
+   "heat": 47
   },
   {
    "id": "f75392f55ad9",
@@ -4389,7 +5207,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/what-happened-to-cbd-beauty-3.jpg"
    },
-   "heat": 74
+   "heat": 44
   },
   {
    "id": "ed21f6dbda31",
@@ -4419,7 +5237,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/fenty-skin-glow-recipe-and-huda.png"
    },
-   "heat": 77
+   "heat": 47
   },
   {
    "id": "99fb73b0c954",
@@ -4449,7 +5267,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/dr-sam-bunting-launches-debut-book.jpg"
    },
-   "heat": 77
+   "heat": 47
   },
   {
    "id": "e76b1e708bda",
@@ -4479,7 +5297,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/boots-joins-tiktok-shop-following-sephora.jpg"
    },
-   "heat": 77
+   "heat": 47
   },
   {
    "id": "aed0a70d7dd5",
@@ -4508,7 +5326,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/estée-lauder-to-clarins-has-the.jpg"
    },
-   "heat": 74
+   "heat": 44
   },
   {
    "id": "4b45189c5bf7",
@@ -4538,7 +5356,7 @@
     "product": "",
     "product_image": "https://wwd.com/wp-content/uploads/2025/04/Formafantasma-cassina-salone-portrait-2025-DM-001.jpg?crop=0px%2C139px%2C1334px%2C746px&resize=1000%2C563"
    },
-   "heat": 82
+   "heat": 52
   },
   {
    "id": "9ce369a9aba0",
@@ -4567,7 +5385,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/sid-medicos-concludes-lemonbottle-academy-season.jpg"
    },
-   "heat": 74
+   "heat": 44
   },
   {
    "id": "61e389d69923",
@@ -4596,7 +5414,7 @@
     "product": "",
     "product_image": "https://www.globalcosmeticsnews.com/wp-content/uploads/2020/05/Bernard.jpg"
    },
-   "heat": 74
+   "heat": 44
   },
   {
    "id": "b06d124d9430",
@@ -4626,7 +5444,7 @@
     "product": "",
     "product_image": "https://www.globalcosmeticsnews.com/wp-content/uploads/2026/05/OURA-IPOjpg.jpg"
    },
-   "heat": 77
+   "heat": 47
   },
   {
    "id": "671f9c621899",
@@ -4656,7 +5474,7 @@
     "product": "",
     "product_image": ""
    },
-   "heat": 69
+   "heat": 39
   },
   {
    "id": "4949c07575c9",
@@ -4685,7 +5503,7 @@
     "product": "",
     "product_image": ""
    },
-   "heat": 66
+   "heat": 36
   },
   {
    "id": "021444dd13a6",
@@ -4714,7 +5532,7 @@
     "product": "",
     "product_image": "https://www.globalcosmeticsnews.com/wp-content/uploads/2026/09/Symbiosis-Collection_2_SoMe.jpg"
    },
-   "heat": 74
+   "heat": 44
   },
   {
    "id": "daa2b97f6075",
@@ -4745,7 +5563,7 @@
     "product": "",
     "product_image": "https://media.allure.com/photos/6ab4288051f3758c18a444e6/master/pass/09.23_GL_Early%20Amazon%20Prime%20Day%20K-Beauty%20Deals_v1.jpg"
    },
-   "heat": 85
+   "heat": 55
   },
   {
    "id": "5708f12eeb89",
@@ -4775,7 +5593,7 @@
     "product": "",
     "product_image": "https://media.allure.com/photos/6ab3f6fd4d25b27662b9d9ca/master/pass/francis%20bean%20cobain%20makeup.jpg"
    },
-   "heat": 82
+   "heat": 52
   },
   {
    "id": "297444c45c8a",
@@ -4804,7 +5622,7 @@
     "product": "",
     "product_image": "https://media.allure.com/photos/6ab3d239792809a4eb34e85a/master/pass/cardi%20b%20eye%20makeup%20vogue%20world.jpg"
    },
-   "heat": 79
+   "heat": 49
   },
   {
    "id": "4a9d0c5e2849",
@@ -4833,7 +5651,7 @@
     "product": "",
     "product_image": "https://media.allure.com/photos/6aad65bc15cddeca10218165/master/pass/Women%20Hair%20Transplants%20In%20Turkey_V5.jpg"
    },
-   "heat": 79
+   "heat": 49
   },
   {
    "id": "98c602b77707",
@@ -4862,7 +5680,7 @@
     "product": "",
     "product_image": "https://media.allure.com/photos/6ab2f0749d5a08b0b2415ad5/master/pass/BTS%20beauty%20story%20for%20Love%20Hypothesis%202.jpg"
    },
-   "heat": 79
+   "heat": 49
   },
   {
    "id": "5bdab141ad02",
@@ -4892,7 +5710,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/inside-romilly-wilde-s-biotechnology-focused-relaunch.jpg"
    },
-   "heat": 77
+   "heat": 47
   },
   {
    "id": "90177a7e6a27",
@@ -4921,7 +5739,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/interparfums-scores-puma-global-fragrance-license.jpg"
    },
-   "heat": 74
+   "heat": 44
   },
   {
    "id": "c3e3760c7c72",
@@ -4950,7 +5768,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/kim-kardashian-confirms-skims-beauty-launch-2.png"
    },
-   "heat": 74
+   "heat": 44
   },
   {
    "id": "5983579fe72f",
@@ -4980,7 +5798,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/unilever-ventures-invests-in-hair-care-2.png"
    },
-   "heat": 77
+   "heat": 47
   },
   {
    "id": "b387760df03f",
@@ -5010,7 +5828,7 @@
     "product": "Olive & June Glossy Top Coat (milky glaze finish)",
     "product_image": "https://www.sephora.com/productimages/sku/s2790411-main-zoom.jpg?imwidth=480&imperialRatio=1.0"
    },
-   "heat": 77
+   "heat": 47
   },
   {
    "id": "4bce4551c0ef",
@@ -5041,7 +5859,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/thea-care-brings-dermatologist-developed-ai-skin.jpg"
    },
-   "heat": 80
+   "heat": 50
   },
   {
    "id": "428910049912",
@@ -5072,7 +5890,7 @@
     "product": "",
     "product_image": "https://www.globalcosmeticsnews.com/wp-content/uploads/2026/09/ineos.jpg"
    },
-   "heat": 80
+   "heat": 50
   },
   {
    "id": "9f71950aa2b0",
@@ -5102,7 +5920,7 @@
     "product": "",
     "product_image": "https://www.globalcosmeticsnews.com/wp-content/uploads/2025/11/LOreal.jpg"
    },
-   "heat": 77
+   "heat": 47
   },
   {
    "id": "3e77acff86a5",
@@ -5133,7 +5951,7 @@
     "product": "",
     "product_image": "https://www.globalcosmeticsnews.com/wp-content/uploads/2025/08/Flag_of_India.jpg"
    },
-   "heat": 80
+   "heat": 50
   },
   {
    "id": "29a12deb68c9",
@@ -5163,7 +5981,7 @@
     "product": "",
     "product_image": ""
    },
-   "heat": 69
+   "heat": 39
   },
   {
    "id": "80a45e486920",
@@ -5193,7 +6011,7 @@
     "product": "",
     "product_image": ""
    },
-   "heat": 69
+   "heat": 39
   },
   {
    "id": "53415859828b",
@@ -5222,7 +6040,7 @@
     "product": "",
     "product_image": "https://wwd.com/wp-content/uploads/2026/09/Ernesto-headshot.png?w=1000&h=563&crop=1"
    },
-   "heat": 79
+   "heat": 49
   },
   {
    "id": "c545d3668d38",
@@ -5252,7 +6070,7 @@
     "product": "",
     "product_image": "https://media.allure.com/photos/6ab2acca4d8ceb0953639f3b/master/pass/Dyson%20Airsmooth%20lead%20option%202.jpg"
    },
-   "heat": 82
+   "heat": 52
   },
   {
    "id": "cae0c2b3782b",
@@ -5281,7 +6099,7 @@
     "product": "",
     "product_image": "https://wwd.com/wp-content/uploads/2026/04/puma-hq_0.jpg?w=1000&h=563&crop=1"
    },
-   "heat": 79
+   "heat": 49
   },
   {
    "id": "6a7cbdd646cf",
@@ -5311,7 +6129,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/shell-chemicals-high-purity-ingredients-for-cosmetic-4.jpg"
    },
-   "heat": 77
+   "heat": 47
   },
   {
    "id": "adfa13adb684",
@@ -5341,7 +6159,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/kenneth-cole-partners-with-joe-jonas.jpg"
    },
-   "heat": 77
+   "heat": 47
   },
   {
    "id": "fa761ac0cf51",
@@ -5371,7 +6189,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/why-heritage-fragrance-houses-continue-to.jpg"
    },
-   "heat": 77
+   "heat": 47
   },
   {
    "id": "507b67710ce8",
@@ -5400,7 +6218,7 @@
     "product": "",
     "product_image": "https://media.allure.com/photos/6ab174849d5a08b0b2414810/master/pass/Mature%20Skin%20BoB%20Products%20Derms%20Love%20lead.jpg"
    },
-   "heat": 79
+   "heat": 49
   },
   {
    "id": "46c09387429e",
@@ -5431,7 +6249,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/fenty-skin-issues-playful-response-to.jpg"
    },
-   "heat": 80
+   "heat": 50
   },
   {
    "id": "1df20412450f",
@@ -5460,7 +6278,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/exclusive-nip-fab-aims-to.jpg"
    },
-   "heat": 74
+   "heat": 44
   },
   {
    "id": "839e552fbcb1",
@@ -5489,7 +6307,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/is-drunk-elephants-adult-focused-rebrand-working.jpg"
    },
-   "heat": 74
+   "heat": 44
   },
   {
    "id": "6885dbd0da9c",
@@ -5518,7 +6336,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/beyoncé-s-cécred-lands-in-uk-through.jpg"
    },
-   "heat": 74
+   "heat": 44
   },
   {
    "id": "0ee48a46280a",
@@ -5547,7 +6365,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/hourglass-cosmetics-names-mua-jenny-atwood.jpg"
    },
-   "heat": 74
+   "heat": 44
   },
   {
    "id": "f76b0c7c8c2a",
@@ -5577,7 +6395,7 @@
     "product": "PHLUR Missing Person Skin Perfume (with niacinamide)",
     "product_image": "https://www.sephora.com/productimages/sku/s2872360-main-zoom.jpg?imwidth=480&imperialRatio=1.0"
    },
-   "heat": 81
+   "heat": 52
   },
   {
    "id": "152dc90972f3",
@@ -5608,7 +6426,7 @@
     "product": "Sol de Janeiro Brazilian Bum Bum Hair & Body Fragrance Mist",
     "product_image": "https://www.sephora.com/productimages/sku/s2818120-main-zoom.jpg?imwidth=480&imperialRatio=1.0"
    },
-   "heat": 79
+   "heat": 50
   },
   {
    "id": "12b0f19cbcea",
@@ -5637,7 +6455,7 @@
     "product": "",
     "product_image": "https://www.globalcosmeticsnews.com/wp-content/uploads/2026/03/galderma-600-x-300.jpeg"
    },
-   "heat": 74
+   "heat": 44
   },
   {
    "id": "76083ea240db",
@@ -5666,7 +6484,7 @@
     "product": "",
     "product_image": "https://www.globalcosmeticsnews.com/wp-content/uploads/2025/11/unilever-600-x-300-1080x675-1-2-1.jpeg"
    },
-   "heat": 74
+   "heat": 44
   },
   {
    "id": "d5a8dd1456a3",
@@ -5696,7 +6514,7 @@
     "product": "",
     "product_image": "https://wwd.com/wp-content/uploads/2026/09/Joe-Jonas-Inspire_no-text2-1.jpg?crop=0px%2C115px%2C1998px%2C1120px&resize=1000%2C563"
    },
-   "heat": 82
+   "heat": 52
   },
   {
    "id": "0ff0f26d29fc",
@@ -5726,7 +6544,7 @@
     "product": "",
     "product_image": "https://wwd.com/wp-content/uploads/2026/09/GRP_BTL-TXT_MANDARIN-SANDALWOOD-VANILLA-TROPICAL-MONEY_1_SDG1197_2026.jpg?w=1000&h=563&crop=1"
    },
-   "heat": 82
+   "heat": 52
   },
   {
    "id": "36c77343d964",
@@ -5755,7 +6573,7 @@
     "product": "",
     "product_image": "https://wwd.com/wp-content/uploads/2026/09/GettyImages-1566643451.jpg?w=1000&h=563&crop=1"
    },
-   "heat": 79
+   "heat": 49
   },
   {
    "id": "98c0f4ed37fe",
@@ -5785,7 +6603,7 @@
     "product": "",
     "product_image": "https://wwd.com/wp-content/uploads/2025/07/nutrafol.jpg?w=1000&h=563&crop=1"
    },
-   "heat": 82
+   "heat": 52
   },
   {
    "id": "e2a49249dd67",
@@ -5814,7 +6632,7 @@
     "product": "",
     "product_image": "https://wwd.com/wp-content/uploads/2026/09/MixCollage-18-Sep-2026-02-03-PM-9494.jpg?w=1000&h=563&crop=1"
    },
-   "heat": 79
+   "heat": 49
   },
   {
    "id": "460b04517415",
@@ -5844,7 +6662,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/aptar-beauty-adds-full-plastic-cosmetic-pump.jpg"
    },
-   "heat": 76
+   "heat": 47
   },
   {
    "id": "d8afca588d58",
@@ -5873,7 +6691,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/virospack-powers-the-latest-innovations-from.jpg"
    },
-   "heat": 73
+   "heat": 44
   },
   {
    "id": "6cffb547c25a",
@@ -5902,7 +6720,7 @@
     "product": "",
     "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/l-oréal-canada-names-amélie-fortier-cyr-chief.png"
    },
-   "heat": 73
+   "heat": 44
   },
   {
    "id": "2aa571211b54",
@@ -5931,7 +6749,7 @@
     "product": "Drunk Elephant Protini Polypeptide Firming Cream",
     "product_image": "https://www.sephora.com/productimages/sku/s2348100-main-zoom.jpg?imwidth=480&imperialRatio=1.0"
    },
-   "heat": 77
+   "heat": 49
   },
   {
    "id": "6e892d2e3649",
@@ -5960,7 +6778,7 @@
     "product": "Maybelline Snapsies Washable Tubing Mascara",
     "product_image": "https://www.maybelline.com/-/media/project/maybelline/us/products/eye/mascara/snapsies/Snapsies_Washable_Mascara_01.png?h=800&w=800&hash=ABCD"
    },
-   "heat": 77
+   "heat": 49
   },
   {
    "id": "b7620cbba03d",
@@ -5989,7 +6807,7 @@
     "product": "",
     "product_image": "https://www.globalcosmeticsnews.com/wp-content/uploads/2026/09/SB_G26_Tubes-white-background_Lifestyle-1.jpg"
    },
-   "heat": 73
+   "heat": 44
   },
   {
    "id": "80a6b85456be",
@@ -6018,7 +6836,7 @@
     "product": "",
     "product_image": "https://www.globalcosmeticsnews.com/wp-content/uploads/2026/05/Indonesia-Flag-jpg-scaled.jpg"
    },
-   "heat": 73
+   "heat": 44
   },
   {
    "id": "9b7d8a014700",
@@ -6047,7 +6865,7 @@
     "product": "Clinique Take The Day Off Cleansing Balm",
     "product_image": "https://www.sephora.com/productimages/sku/s12651-main-zoom.jpg?imwidth=480&imperialRatio=1.0"
    },
-   "heat": 91
+   "heat": 64
   },
   {
    "id": "3baae3fbae22",
@@ -6076,7 +6894,7 @@
     "product": "",
     "product_image": "https://wwd.com/wp-content/uploads/2026/09/Kissylips-Mask.png?w=1000&h=563&crop=1"
    },
-   "heat": 75
+   "heat": 49
   },
   {
    "id": "ac49847da098",
@@ -6106,7 +6924,7 @@
     "product": "SkinCeuticals C E Ferulic clinical antioxidant serum",
     "product_image": "https://static.thcdn.com/productimg/original/11289609-1245359051983246.jpg"
    },
-   "heat": 76
+   "heat": 57
   },
   {
    "id": "bc75a618c8a7",
@@ -6136,7 +6954,7 @@
     "product": "Skin-like tinted base & diffused liner (creator look)",
     "product_image": "https://www.jessicawang.com/wp-content/uploads/2026/09/jessicawang-homepage-social-share-2026-09.png"
    },
-   "heat": 75
+   "heat": 57
   },
   {
    "id": "259f29d2d61f",
@@ -6167,7 +6985,7 @@
     "product": "Charlotte Tilbury Pillow Talk Lipstick & Lip Cheat Kit",
     "product_image": "https://images.ctfassets.net/wlke2cbybljx/5qNfvWt59qdvM1D2eNZjwp/81b539901268e11c9c50f4d90c20aa86/PILLOW_TALK_LIP_KIT-BUNDLE.png?bg=rgb%3Affffff&fm=png"
    },
-   "heat": 59
+   "heat": 55
   },
   {
    "id": "d3c1a9733d85",
@@ -6197,7 +7015,7 @@
     "product": "Glamnetic Press-On Nails (glaze finish)",
     "product_image": "https://www.glamnetic.com/cdn/shop/files/Glamnetic_Press-On-Nails.jpg?v=1775071240&width=2048"
    },
-   "heat": 58
+   "heat": 57
   },
   {
    "id": "8832ad09f603",
@@ -10200,55 +11018,745 @@
      ]
     }
    }
+  },
+  "2026-11": {
+   "month": "2026-11",
+   "generated_at": "2026-11-28T11:08:47+00:00",
+   "total_signals": 28,
+   "total_sources": [
+    "Allure",
+    "Cosmetics Business",
+    "Mintel",
+    "TrendHunter",
+    "WWD"
+   ],
+   "top_category": "skincare",
+   "headline_trends": [
+    {
+     "id": "69ae303f67e8",
+     "title": "Dragonfly AI | Trust at First Glance: Beauty and Healthcare Packs",
+     "source": "Mintel",
+     "url": "https://www.mintel.com/insights/packaging/dragonfly-ai-trust-at-first-glance/",
+     "heat": 85,
+     "summary": "When every pack claims to be clinically proven, the claim alone won’t earn the shopper’s trust. Here’s what decides which proof gets seen, felt, and remembered. Stand in front of a",
+     "product": "",
+     "product_image": "https://www.mintel.com/app/uploads/2026/11/header-2-1024x230.png",
+     "quote": "",
+     "categories": [
+      "skincare",
+      "beauty-tech"
+     ],
+     "regions": [
+      "GLOBAL"
+     ]
+    },
+    {
+     "id": "ed3b95c005cf",
+     "title": "46 Best K-Beauty Black Friday Deals of 2026: Shop Now",
+     "source": "Allure",
+     "url": "https://www.allure.com/story/best-black-friday-korean-beauty-deals-11-27-2026",
+     "heat": 82,
+     "summary": "PDRN creams, collagen sheet masks, and cushion compacts walk into a Black Friday sale…",
+     "product": "",
+     "product_image": "https://media.allure.com/photos/6b0723793ee83b8dcd47e488/master/pass/11.24_ALL_K-Beauty%20Black%20Friday_v1.jpg",
+     "quote": "",
+     "categories": [
+      "skincare"
+     ],
+     "regions": [
+      "APAC",
+      "USA"
+     ]
+    },
+    {
+     "id": "eae5590aae95",
+     "title": "39 Best Korean Skin-Care Products on Amazon to Shop Black Friday 2026",
+     "source": "Allure",
+     "url": "https://www.allure.com/story/best-korean-skin-care-on-amazon",
+     "heat": 81,
+     "summary": "Everything from sheet masks to acne-fighting serums, now up to 46% off.",
+     "product": "",
+     "product_image": "https://media.allure.com/photos/6b073ed5ea693ae6e2266671/master/pass/11.25_Best%20K-Beauty%20on%20Amazon_v1%20(1).jpg",
+     "quote": "",
+     "categories": [
+      "skincare"
+     ],
+     "regions": [
+      "APAC",
+      "USA"
+     ]
+    },
+    {
+     "id": "36b9e7f87419",
+     "title": "Imported Cosmetics Collections",
+     "source": "TrendHunter",
+     "url": "https://www.trendhunter.com/trends/imported-cosmetics-collections",
+     "heat": 79,
+     "summary": "",
+     "product": "",
+     "product_image": "https://cdn.trendhunterstatic.com/phpthumbnails/657/657150/657150_1_468.jpeg",
+     "quote": "",
+     "categories": [
+      "skincare"
+     ],
+     "regions": [
+      "GLOBAL"
+     ]
+    },
+    {
+     "id": "b147a8cf610a",
+     "title": "Functional Beauty Jelly Supplements",
+     "source": "TrendHunter",
+     "url": "https://www.trendhunter.com/trends/functional-beauty-jelly-supplements",
+     "heat": 79,
+     "summary": "",
+     "product": "",
+     "product_image": "https://cdn.trendhunterstatic.com/phpthumbnails/657/657301/657301_1_1200.jpeg",
+     "quote": "",
+     "categories": [
+      "skincare"
+     ],
+     "regions": [
+      "GLOBAL"
+     ]
+    }
+   ],
+   "categories": {
+    "skincare": {
+     "count": 20,
+     "top_trends": [
+      {
+       "id": "69ae303f67e8",
+       "title": "Dragonfly AI | Trust at First Glance: Beauty and Healthcare Packs",
+       "source": "Mintel",
+       "url": "https://www.mintel.com/insights/packaging/dragonfly-ai-trust-at-first-glance/",
+       "heat": 85,
+       "summary": "When every pack claims to be clinically proven, the claim alone won’t earn the shopper’s trust. Here’s what decides which proof gets seen, felt, and remembered. Stand in front of a",
+       "product": "",
+       "product_image": "https://www.mintel.com/app/uploads/2026/11/header-2-1024x230.png",
+       "quote": "",
+       "categories": [
+        "skincare",
+        "beauty-tech"
+       ],
+       "regions": [
+        "GLOBAL"
+       ]
+      },
+      {
+       "id": "ed3b95c005cf",
+       "title": "46 Best K-Beauty Black Friday Deals of 2026: Shop Now",
+       "source": "Allure",
+       "url": "https://www.allure.com/story/best-black-friday-korean-beauty-deals-11-27-2026",
+       "heat": 82,
+       "summary": "PDRN creams, collagen sheet masks, and cushion compacts walk into a Black Friday sale…",
+       "product": "",
+       "product_image": "https://media.allure.com/photos/6b0723793ee83b8dcd47e488/master/pass/11.24_ALL_K-Beauty%20Black%20Friday_v1.jpg",
+       "quote": "",
+       "categories": [
+        "skincare"
+       ],
+       "regions": [
+        "APAC",
+        "USA"
+       ]
+      },
+      {
+       "id": "eae5590aae95",
+       "title": "39 Best Korean Skin-Care Products on Amazon to Shop Black Friday 2026",
+       "source": "Allure",
+       "url": "https://www.allure.com/story/best-korean-skin-care-on-amazon",
+       "heat": 81,
+       "summary": "Everything from sheet masks to acne-fighting serums, now up to 46% off.",
+       "product": "",
+       "product_image": "https://media.allure.com/photos/6b073ed5ea693ae6e2266671/master/pass/11.25_Best%20K-Beauty%20on%20Amazon_v1%20(1).jpg",
+       "quote": "",
+       "categories": [
+        "skincare"
+       ],
+       "regions": [
+        "APAC",
+        "USA"
+       ]
+      }
+     ],
+     "keywords": [
+      "beauty",
+      "black",
+      "friday",
+      "deals",
+      "care"
+     ]
+    },
+    "hair": {
+     "count": 4,
+     "top_trends": [
+      {
+       "id": "9b4a7625914f",
+       "title": "45 Best Mature Beauty Black Friday Deals of 2026 That Deliver Results",
+       "source": "Allure",
+       "url": "https://www.allure.com/story/best-mature-beauty-black-friday-deals-11-27-2026",
+       "heat": 79,
+       "summary": "Stock up on skin-plumping, hair-thickening, and glow-boosting favorites.",
+       "product": "",
+       "product_image": "https://media.allure.com/photos/6b071b0ab0be396f83fb402d/master/pass/11.24_ALL_Best%20Mature%20Beauty%20Black%20Friday%20Deals_v1.jpg",
+       "quote": "",
+       "categories": [
+        "hair"
+       ],
+       "regions": [
+        "USA"
+       ]
+      },
+      {
+       "id": "b7581f6cf194",
+       "title": "Joonbyrd conquered advanced body care, but can it crack the hair care market?",
+       "source": "Cosmetics Business",
+       "url": "https://www.cosmeticsbusiness.com/joonbyrd-conquered-advanced-body-care-can-it-crack-hair-care",
+       "heat": 79,
+       "summary": "After reporting a ‘stellar’ 100% year-on-year ecommerce growth, Joonbyrd – the body care brand founded by dermatologist Dr Alexis Granite, powered by clinically proven actives and ",
+       "product": "",
+       "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/joonbyrd-conquered-advanced-body-care-but-5.png?v=166801",
+       "quote": "",
+       "categories": [
+        "hair",
+        "skincare"
+       ],
+       "regions": [
+        "EU",
+        "USA"
+       ]
+      },
+      {
+       "id": "da90790e5a88",
+       "title": "7 Best Curling Irons for Every Curl Pattern and Hair Length",
+       "source": "Allure",
+       "url": "https://www.allure.com/gallery/best-curling-irons-for-every-budget-black-friday",
+       "heat": 78,
+       "summary": "Loose waves, tight coils, or everything in between, these wands can handle it all.",
+       "product": "",
+       "product_image": "https://media.allure.com/photos/6a7b5e924c6997377461085d/master/pass/ALL_7%20What's%20Your%20Damage%20Treatment%20Ledes_curling%20irons..jpg",
+       "quote": "",
+       "categories": [
+        "hair"
+       ],
+       "regions": [
+        "USA"
+       ]
+      }
+     ],
+     "keywords": [
+      "hair",
+      "mature",
+      "beauty",
+      "black",
+      "friday"
+     ]
+    },
+    "lips": {
+     "count": 1,
+     "top_trends": [
+      {
+       "id": "3c1817129f7d",
+       "title": "Cosmetics Business picks: 7 November beauty launches to know",
+       "source": "Cosmetics Business",
+       "url": "https://www.cosmeticsbusiness.com/cb-picks-7-beauty-launches-nov26",
+       "heat": 77,
+       "summary": "This week’s best new-in beauty includes Mielle’s entry into body care, fresh Lip Treatment shades from Ayesha Curry’s Sweet July, skin care from Rodial and Innisfree and a new scen",
+       "product": "",
+       "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/cosmetics-business-picks-7-november-beauty.jpg?v=166867",
+       "quote": "",
+       "categories": [
+        "skincare",
+        "lips"
+       ],
+       "regions": [
+        "EU"
+       ]
+      }
+     ],
+     "keywords": [
+      "beauty",
+      "care",
+      "cosmetics",
+      "business",
+      "picks"
+     ]
+    },
+    "fragrance": {
+     "count": 4,
+     "top_trends": [
+      {
+       "id": "c9a2b8dac980",
+       "title": "Dubai-based Fragrance Brand Armaf Inks Partnership With Brazilian Soccer Player, Neymar Jr.",
+       "source": "WWD",
+       "url": "https://wwd.com/beauty-industry-news/fragrance/armaf-fragrance-brand-neymar-jr-partnership-new-launch-2027-1239466914/",
+       "heat": 78,
+       "summary": "The brand has made a name as one of the top-selling Middle Eastern fragrance brands on Amazon and TikTok Shop.",
+       "product": "",
+       "product_image": "https://wwd.com/wp-content/uploads/2026/11/Neymar-Jr-ARMAF.png?crop=0px%2C0px%2C2551px%2C1427px&resize=1000%2C563",
+       "quote": "",
+       "categories": [
+        "fragrance"
+       ],
+       "regions": [
+        "USA"
+       ]
+      },
+      {
+       "id": "4602909f0972",
+       "title": "Fragrance Giants Fined Over $600M in EU and U.K. for Antitrust Violations",
+       "source": "WWD",
+       "url": "https://wwd.com/beauty-industry-news/fragrance/fragrance-giants-fined-over-600m-eu-uk-for-antitrust-1239465988/",
+       "heat": 77,
+       "summary": "Firmenich, Givaudan and IFF face major penalties for exchanging sensitive information and breaching competition laws.",
+       "product": "",
+       "product_image": "https://wwd.com/wp-content/uploads/2025/12/europeancommission.jpg?w=1000&h=563&crop=1",
+       "quote": "",
+       "categories": [
+        "fragrance"
+       ],
+       "regions": [
+        "USA"
+       ]
+      },
+      {
+       "id": "5319adaca8b7",
+       "title": "État Libre D'Orange acquired by Weinberg Capital Partners opening ‘new chapter’ for niche fragrance brand",
+       "source": "Cosmetics Business",
+       "url": "https://www.cosmeticsbusiness.com/%C3%A9tat-libre-d-orange-acquired-by-weinberg-capital-partners",
+       "heat": 74,
+       "summary": "As part of the deal, former Chanel Parfums Beauté and Editions de Parfums Frédéric Malle executive Hélène Lévy will take on the role of CEO",
+       "product": "",
+       "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/état-libre-d-orange-acquired-by-weinberg.jpg?v=166863",
+       "quote": "",
+       "categories": [
+        "fragrance"
+       ],
+       "regions": [
+        "EU"
+       ]
+      }
+     ],
+     "keywords": [
+      "fragrance",
+      "fined",
+      "parfums",
+      "libre",
+      "orange"
+     ]
+    },
+    "beauty-tech": {
+     "count": 2,
+     "top_trends": [
+      {
+       "id": "69ae303f67e8",
+       "title": "Dragonfly AI | Trust at First Glance: Beauty and Healthcare Packs",
+       "source": "Mintel",
+       "url": "https://www.mintel.com/insights/packaging/dragonfly-ai-trust-at-first-glance/",
+       "heat": 85,
+       "summary": "When every pack claims to be clinically proven, the claim alone won’t earn the shopper’s trust. Here’s what decides which proof gets seen, felt, and remembered. Stand in front of a",
+       "product": "",
+       "product_image": "https://www.mintel.com/app/uploads/2026/11/header-2-1024x230.png",
+       "quote": "",
+       "categories": [
+        "skincare",
+        "beauty-tech"
+       ],
+       "regions": [
+        "GLOBAL"
+       ]
+      },
+      {
+       "id": "4bf68cba8390",
+       "title": "Prada Beauty teases VIP performer for Prada Piano pop-up in London",
+       "source": "Cosmetics Business",
+       "url": "https://www.cosmeticsbusiness.com/prada-beauty-teases-vip-performer-for-prada-piano-pop-up",
+       "heat": 74,
+       "summary": "The pop-up celebrates the launch of Prada Paradigme Le Parfum, which debuted in summer 2026, with a special guest set to be unveiled",
+       "product": "",
+       "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/prada-beauty-teases-vip-performer-for.png?v=166861",
+       "quote": "",
+       "categories": [
+        "beauty-tech"
+       ],
+       "regions": [
+        "EU"
+       ]
+      }
+     ],
+     "keywords": [
+      "prada",
+      "beauty",
+      "teases",
+      "performer",
+      "piano"
+     ]
+    },
+    "nails": {
+     "count": 1,
+     "top_trends": [
+      {
+       "id": "9f6f408b7e11",
+       "title": "Biodance founder Mihwa Kim on the viral brand’s social media success and global expansion plans",
+       "source": "Cosmetics Business",
+       "url": "https://www.cosmeticsbusiness.com/biodance-founder-mihwa-kim-on-the-viral-brand",
+       "heat": 79,
+       "summary": "Mihwa Kim created Biodance following a car crash – now the Korean skin care brand is the latest to look at global domination thanks to its satisfying hydrogel formulas and cult soc",
+       "product": "",
+       "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/biodance-founder-mihwa-kim-on-the-4.jpg?v=166793",
+       "quote": "",
+       "categories": [
+        "skincare",
+        "nails"
+       ],
+       "regions": [
+        "APAC",
+        "EU"
+       ]
+      }
+     ],
+     "keywords": [
+      "biodance",
+      "mihwa",
+      "brand",
+      "social",
+      "media"
+     ]
+    }
+   },
+   "regions": {
+    "GLOBAL": {
+     "count": 3,
+     "sources": [
+      "Mintel",
+      "TrendHunter"
+     ],
+     "top_trends": [
+      {
+       "id": "69ae303f67e8",
+       "title": "Dragonfly AI | Trust at First Glance: Beauty and Healthcare Packs",
+       "source": "Mintel",
+       "url": "https://www.mintel.com/insights/packaging/dragonfly-ai-trust-at-first-glance/",
+       "heat": 85,
+       "summary": "When every pack claims to be clinically proven, the claim alone won’t earn the shopper’s trust. Here’s what decides which proof gets seen, felt, and remembered. Stand in front of a",
+       "product": "",
+       "product_image": "https://www.mintel.com/app/uploads/2026/11/header-2-1024x230.png",
+       "quote": "",
+       "categories": [
+        "skincare",
+        "beauty-tech"
+       ],
+       "regions": [
+        "GLOBAL"
+       ]
+      },
+      {
+       "id": "36b9e7f87419",
+       "title": "Imported Cosmetics Collections",
+       "source": "TrendHunter",
+       "url": "https://www.trendhunter.com/trends/imported-cosmetics-collections",
+       "heat": 79,
+       "summary": "",
+       "product": "",
+       "product_image": "https://cdn.trendhunterstatic.com/phpthumbnails/657/657150/657150_1_468.jpeg",
+       "quote": "",
+       "categories": [
+        "skincare"
+       ],
+       "regions": [
+        "GLOBAL"
+       ]
+      },
+      {
+       "id": "b147a8cf610a",
+       "title": "Functional Beauty Jelly Supplements",
+       "source": "TrendHunter",
+       "url": "https://www.trendhunter.com/trends/functional-beauty-jelly-supplements",
+       "heat": 79,
+       "summary": "",
+       "product": "",
+       "product_image": "https://cdn.trendhunterstatic.com/phpthumbnails/657/657301/657301_1_1200.jpeg",
+       "quote": "",
+       "categories": [
+        "skincare"
+       ],
+       "regions": [
+        "GLOBAL"
+       ]
+      }
+     ],
+     "keywords": [
+      "imported",
+      "cosmetics",
+      "collections",
+      "functional",
+      "jelly"
+     ]
+    },
+    "USA": {
+     "count": 17,
+     "sources": [
+      "Allure",
+      "Cosmetics Business",
+      "WWD"
+     ],
+     "top_trends": [
+      {
+       "id": "ed3b95c005cf",
+       "title": "46 Best K-Beauty Black Friday Deals of 2026: Shop Now",
+       "source": "Allure",
+       "url": "https://www.allure.com/story/best-black-friday-korean-beauty-deals-11-27-2026",
+       "heat": 82,
+       "summary": "PDRN creams, collagen sheet masks, and cushion compacts walk into a Black Friday sale…",
+       "product": "",
+       "product_image": "https://media.allure.com/photos/6b0723793ee83b8dcd47e488/master/pass/11.24_ALL_K-Beauty%20Black%20Friday_v1.jpg",
+       "quote": "",
+       "categories": [
+        "skincare"
+       ],
+       "regions": [
+        "APAC",
+        "USA"
+       ]
+      },
+      {
+       "id": "eae5590aae95",
+       "title": "39 Best Korean Skin-Care Products on Amazon to Shop Black Friday 2026",
+       "source": "Allure",
+       "url": "https://www.allure.com/story/best-korean-skin-care-on-amazon",
+       "heat": 81,
+       "summary": "Everything from sheet masks to acne-fighting serums, now up to 46% off.",
+       "product": "",
+       "product_image": "https://media.allure.com/photos/6b073ed5ea693ae6e2266671/master/pass/11.25_Best%20K-Beauty%20on%20Amazon_v1%20(1).jpg",
+       "quote": "",
+       "categories": [
+        "skincare"
+       ],
+       "regions": [
+        "APAC",
+        "USA"
+       ]
+      },
+      {
+       "id": "9b4a7625914f",
+       "title": "45 Best Mature Beauty Black Friday Deals of 2026 That Deliver Results",
+       "source": "Allure",
+       "url": "https://www.allure.com/story/best-mature-beauty-black-friday-deals-11-27-2026",
+       "heat": 79,
+       "summary": "Stock up on skin-plumping, hair-thickening, and glow-boosting favorites.",
+       "product": "",
+       "product_image": "https://media.allure.com/photos/6b071b0ab0be396f83fb402d/master/pass/11.24_ALL_Best%20Mature%20Beauty%20Black%20Friday%20Deals_v1.jpg",
+       "quote": "",
+       "categories": [
+        "hair"
+       ],
+       "regions": [
+        "USA"
+       ]
+      }
+     ],
+     "keywords": [
+      "beauty",
+      "black",
+      "friday",
+      "deals",
+      "shop"
+     ]
+    },
+    "APAC": {
+     "count": 5,
+     "sources": [
+      "Allure",
+      "Cosmetics Business",
+      "WWD"
+     ],
+     "top_trends": [
+      {
+       "id": "ed3b95c005cf",
+       "title": "46 Best K-Beauty Black Friday Deals of 2026: Shop Now",
+       "source": "Allure",
+       "url": "https://www.allure.com/story/best-black-friday-korean-beauty-deals-11-27-2026",
+       "heat": 82,
+       "summary": "PDRN creams, collagen sheet masks, and cushion compacts walk into a Black Friday sale…",
+       "product": "",
+       "product_image": "https://media.allure.com/photos/6b0723793ee83b8dcd47e488/master/pass/11.24_ALL_K-Beauty%20Black%20Friday_v1.jpg",
+       "quote": "",
+       "categories": [
+        "skincare"
+       ],
+       "regions": [
+        "APAC",
+        "USA"
+       ]
+      },
+      {
+       "id": "eae5590aae95",
+       "title": "39 Best Korean Skin-Care Products on Amazon to Shop Black Friday 2026",
+       "source": "Allure",
+       "url": "https://www.allure.com/story/best-korean-skin-care-on-amazon",
+       "heat": 81,
+       "summary": "Everything from sheet masks to acne-fighting serums, now up to 46% off.",
+       "product": "",
+       "product_image": "https://media.allure.com/photos/6b073ed5ea693ae6e2266671/master/pass/11.25_Best%20K-Beauty%20on%20Amazon_v1%20(1).jpg",
+       "quote": "",
+       "categories": [
+        "skincare"
+       ],
+       "regions": [
+        "APAC",
+        "USA"
+       ]
+      },
+      {
+       "id": "9f6f408b7e11",
+       "title": "Biodance founder Mihwa Kim on the viral brand’s social media success and global expansion plans",
+       "source": "Cosmetics Business",
+       "url": "https://www.cosmeticsbusiness.com/biodance-founder-mihwa-kim-on-the-viral-brand",
+       "heat": 79,
+       "summary": "Mihwa Kim created Biodance following a car crash – now the Korean skin care brand is the latest to look at global domination thanks to its satisfying hydrogel formulas and cult soc",
+       "product": "",
+       "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/biodance-founder-mihwa-kim-on-the-4.jpg?v=166793",
+       "quote": "",
+       "categories": [
+        "skincare",
+        "nails"
+       ],
+       "regions": [
+        "APAC",
+        "EU"
+       ]
+      }
+     ],
+     "keywords": [
+      "shop",
+      "skin",
+      "care",
+      "brand",
+      "black"
+     ]
+    },
+    "EU": {
+     "count": 11,
+     "sources": [
+      "Cosmetics Business"
+     ],
+     "top_trends": [
+      {
+       "id": "9f6f408b7e11",
+       "title": "Biodance founder Mihwa Kim on the viral brand’s social media success and global expansion plans",
+       "source": "Cosmetics Business",
+       "url": "https://www.cosmeticsbusiness.com/biodance-founder-mihwa-kim-on-the-viral-brand",
+       "heat": 79,
+       "summary": "Mihwa Kim created Biodance following a car crash – now the Korean skin care brand is the latest to look at global domination thanks to its satisfying hydrogel formulas and cult soc",
+       "product": "",
+       "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/biodance-founder-mihwa-kim-on-the-4.jpg?v=166793",
+       "quote": "",
+       "categories": [
+        "skincare",
+        "nails"
+       ],
+       "regions": [
+        "APAC",
+        "EU"
+       ]
+      },
+      {
+       "id": "b7581f6cf194",
+       "title": "Joonbyrd conquered advanced body care, but can it crack the hair care market?",
+       "source": "Cosmetics Business",
+       "url": "https://www.cosmeticsbusiness.com/joonbyrd-conquered-advanced-body-care-can-it-crack-hair-care",
+       "heat": 79,
+       "summary": "After reporting a ‘stellar’ 100% year-on-year ecommerce growth, Joonbyrd – the body care brand founded by dermatologist Dr Alexis Granite, powered by clinically proven actives and ",
+       "product": "",
+       "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/joonbyrd-conquered-advanced-body-care-but-5.png?v=166801",
+       "quote": "",
+       "categories": [
+        "hair",
+        "skincare"
+       ],
+       "regions": [
+        "EU",
+        "USA"
+       ]
+      },
+      {
+       "id": "9ac4e2f28510",
+       "title": "Missha opens first UK pop-up in Bristol via Boots",
+       "source": "Cosmetics Business",
+       "url": "https://www.cosmeticsbusiness.com/missha-opens-first-uk-pop-up-in-bristol",
+       "heat": 79,
+       "summary": "The Korean skin care and make-up brand is taking over Boots’ Bristol Cabot Circus Store for a three-day event, inviting consumers to discover the brand’s range of K-beauty products",
+       "product": "",
+       "product_image": "https://www.cosmeticsbusiness.com/article-image-alias/missha-opens-first-uk-pop-up-in.jpg?v=166771",
+       "quote": "",
+       "categories": [
+        "skincare"
+       ],
+       "regions": [
+        "APAC",
+        "EU",
+        "USA"
+       ]
+      }
+     ],
+     "keywords": [
+      "beauty",
+      "care",
+      "brand",
+      "cosmetics",
+      "business"
+     ]
+    }
+   }
   }
  },
- "last_refresh": "2026-10-30T13:54:13+00:00",
+ "last_refresh": "2026-11-28T11:08:36+00:00",
  "source_status": {
-  "TikTok": {
-   "ok": false,
-   "count": 0,
-   "error": "name '_TIKTOK_QUERIES' is not defined"
-  },
-  "Rednote": {
-   "ok": false,
-   "count": 0,
-   "error": "name '_REDNOTE_QUERIES' is not defined"
+  "TrendHunter": {
+   "ok": true,
+   "count": 1
   },
   "WWD": {
    "ok": true,
-   "count": 7
+   "count": 6
   },
   "Allure": {
    "ok": true,
-   "count": 8
+   "count": 7
+  },
+  "Cosmetics Business": {
+   "ok": true,
+   "count": 11
+  },
+  "Manufacturing Chemist": {
+   "ok": true,
+   "count": 0
   },
   "NielsenIQ": {
    "ok": true,
    "count": 0
   },
-  "Cosmetics Business": {
-   "ok": true,
-   "count": 7
-  },
-  "Manufacturing Chemist": {
-   "ok": true,
-   "count": 1
-  },
-  "TrendHunter": {
-   "ok": true,
-   "count": 4
-  },
-  "Global Cosmetics News": {
+  "TikTok": {
    "ok": true,
    "count": 0
   },
   "Mintel": {
    "ok": true,
-   "count": 2
+   "count": 0
+  },
+  "Rednote": {
+   "ok": true,
+   "count": 0
   },
   "Google Trends": {
    "ok": true,
    "count": 0
+  },
+  "Global Cosmetics News": {
+   "ok": false,
+   "count": 0,
+   "error": "Global Cosmetics News feed fetch failed: HTTPSConnectionPool(host='www.globalcosmeticsnews.com', port=443): Max retries "
   },
   "Curated Research": {
    "ok": true,
@@ -10259,7 +11767,7 @@
    "count": 0
   }
  },
- "updated_at": "2026-10-30T13:54:18+00:00",
+ "updated_at": "2026-11-28T11:08:47+00:00",
  "product_boards": {
   "2026-Q3": [
    {
@@ -12395,7 +13903,7 @@
     "review": "Already sold out at Sephora twice — the holiday 2026 mist to beat.",
     "review_source": "Sephora verified review",
     "rank": 1,
-    "live_score": 105.4,
+    "live_score": 102.7,
     "retailer_links": [
      {
       "key": "sephora",
@@ -12444,7 +13952,7 @@
     "review": "Hair fragrance game-changer — soft, glossy, and the honey scent is addictive.",
     "review_source": "Sephora verified review",
     "rank": 2,
-    "live_score": 97.8,
+    "live_score": 96.9,
     "retailer_links": [
      {
       "key": "sephora",
@@ -12487,7 +13995,7 @@
     "review": "Splurge — but the most-talked-about hair fragrance of Q4 2026.",
     "review_source": "Sephora verified review",
     "rank": 3,
-    "live_score": 97.4,
+    "live_score": 96.5,
     "retailer_links": [
      {
       "key": "sephora",
@@ -12531,7 +14039,7 @@
     "review": "Best tubing mascara at the drugstore — Holiday 2026 must-have.",
     "review_source": "Target guest review",
     "rank": 4,
-    "live_score": 89.8,
+    "live_score": 88.9,
     "retailer_links": [
      {
       "key": "amazon",
@@ -12580,7 +14088,7 @@
     "review": "Buy early — it sells out every year. Pillow Talk's holiday edition is the gift.",
     "review_source": "Sephora verified review",
     "rank": 5,
-    "live_score": 86.8,
+    "live_score": 85.9,
     "retailer_links": [
      {
       "key": "sephora",
@@ -12611,8 +14119,8 @@
      "ulta",
      "amazon"
     ],
-    "image": "real-08.png",
-    "image_source": "drunkelephant.com (official)",
+    "image": "skincare-protini.jpg",
+    "image_source": "Studio product visual",
     "query": "drunk elephant protini",
     "highlights": [
      "Signal peptide complex",
@@ -12624,7 +14132,7 @@
     "review": "Skin cycling nights are noticeably plumper. Protini is the rotation's main pillar.",
     "review_source": "Sephora verified review",
     "rank": 6,
-    "live_score": 83.8,
+    "live_score": 82.9,
     "retailer_links": [
      {
       "key": "sephora",
@@ -12674,7 +14182,7 @@
     "review": "My hair breaks less all winter. The holiday 2026 hair-repair icon.",
     "review_source": "Sephora verified review",
     "rank": 7,
-    "live_score": 80.8,
+    "live_score": 79.9,
     "retailer_links": [
      {
       "key": "sephora",
@@ -12711,8 +14219,8 @@
      "ulta",
      "amazon"
     ],
-    "image": "real-03.png",
-    "image_source": "clinique.com (official)",
+    "image": "skincare-balm.jpg",
+    "image_source": "Studio product visual",
     "query": "clinique cleansing balm",
     "highlights": [
      "Oil-to-milk balm",
@@ -12724,7 +14232,7 @@
     "review": "First step of my barrier routine. The holiday edition is the gift version.",
     "review_source": "Sephora verified review",
     "rank": 8,
-    "live_score": 77.8,
+    "live_score": 76.9,
     "retailer_links": [
      {
       "key": "sephora",
@@ -12805,8 +14313,8 @@
      "tmall",
      "jd"
     ],
-    "image": "real-05.png",
-    "image_source": "cosrx.com (official)",
+    "image": "skincare-cosrx.jpg",
+    "image_source": "Studio product visual",
     "query": "cosrx snail mucin holiday kit",
     "highlights": [
      "Holiday K-Beauty kit",
@@ -12853,6 +14361,6 @@
   "2026-Q2": "2026-09-24T07:43:58+00:00",
   "2025-Q4": "2026-09-24T07:43:58+00:00",
   "2026-Q1": "2026-09-24T07:43:58+00:00",
-  "2026-Q4": "2026-10-30T13:54:18+00:00"
+  "2026-Q4": "2026-11-28T10:13:52+00:00"
  }
 }

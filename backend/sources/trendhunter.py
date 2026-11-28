@@ -27,8 +27,9 @@ from datetime import datetime, timezone
 
 from bs4 import BeautifulSoup
 
-from ..classify import is_beauty_related, make_item
-from ..config import REQUEST_TIMEOUT
+from ..classify import _norm, is_beauty_related, kw_present, make_item
+from ..config import BEAUTY_KEYWORDS, CATEGORY_KEYWORDS, REQUEST_TIMEOUT
+from .http_client import ascii_ca_bundle
 
 log = logging.getLogger("aura.trendhunter")
 
@@ -72,61 +73,20 @@ _BAD_IMAGE = re.compile(
 
 
 def _category_hits(title, desc):
-    """Return (top_categories, any_real_hit).
-
-    Two-tier category detection for TH filter matching:
-    1. Per-category keyword counter (lipstick, serum, mascara, etc.). Most
-       specific wins. We use word-boundary regex so 'led ' doesn't match
-       'shielded' / 'concealed'.
-    2. If no category keyword matched but the title contains a generic beauty
-       word (beauty / makeup / cosmetic / spa / aesthetic / etc.), treat it
-       as skincare so a clear headline like 'Beauty Horror Campaigns' still
-       makes the cut. TH's editorial titles are usually strong enough on
-       their own — if neither the title nor description mentions beauty
-       vocabulary, the item is genuinely off-topic.
-
-    Note: the global `CATEGORY_KEYWORDS` uses bare substring matching which
-    trips on false positives like `'led '` matching `'shielded '`. For the TH
-    filter we use word-boundary regex on any keyword that doesn't already
-    carry its own separator (whitespace, dot, hyphen, etc.).
-    """
-    from ..config import BEAUTY_KEYWORDS, CATEGORY_KEYWORDS
-    from ..classify import _norm
+    """Two-tier category detection for TrendHunter filter matching."""
     text = _norm((title or "") + " " + (desc or ""))
     hits = []
     for cat, kws in CATEGORY_KEYWORDS.items():
-        score = 0
-        for kw in kws:
-            if _kw_present(kw, text):
-                score += 1
+        score = sum(1 for kw in kws if kw_present(kw, text))
         if score > 0:
             hits.append((score, cat))
     if hits:
         hits.sort(reverse=True)
-        cats = [c for _, c in hits[:2]]
-        return cats, True
-    # Fallback: title-level beauty vocabulary (BEAUTY_KEYWORDS) — these are
-    # word-boundary checked in classify.is_beauty_related so we mirror that.
+        return [c for _, c in hits[:2]], True
     title_norm = _norm(title or "")
-    if any(_kw_present(k.strip(), title_norm) for k in BEAUTY_KEYWORDS
-           if k.strip()):
+    if any(kw_present(k.strip(), title_norm) for k in BEAUTY_KEYWORDS if k.strip()):
         return ["skincare"], True
     return [], False
-
-
-# Whole-word match for short tokens; phrase match for multi-word keywords.
-def _kw_present(kw, text):
-    stripped = kw.strip()
-    has_internal_space = " " in stripped
-    # Multi-word phrases ("beauty tech", "led mask", "tech skincare") need
-    # substring matching so they stay attached to each other. Single-word
-    # keywords — even those with trailing/leading whitespace like 'led ' —
-    # use word boundaries to avoid matching 'led' inside 'shielded' or
-    # 'concealed'.
-    if has_internal_space:
-        return stripped in text
-    return re.search(rf"(?<![a-z0-9]){re.escape(stripped)}(?![a-z0-9])",
-                     text) is not None
 
 _SKIP_ITEM_LIST_NAMES = (
     "Precision Serums",          # editorial widget, not an article
@@ -236,34 +196,27 @@ def collect():
     if creq is None:
         return []
 
-    try:
-        # TH's WAF enforces a coarse per-IP rate limit and reacts differently
-        # to each Chrome version's JA3 fingerprint. We try the fastest,
-        # most stable impersonates first and fall back if the WAF slams the
-        # connection. Empirically (Sep 2026): chrome124/chrome116 are the
-        # most reliable, chrome131 sometimes hits a tighter rule.
-        last_exc = None
-        html = None
-        for impersonate in ("chrome124", "chrome116", "chrome119", "chrome131"):
-            try:
-                resp = creq.get(
-                    _TRENDS_URL,
-                    impersonate=impersonate,
-                    timeout=REQUEST_TIMEOUT + 10,
-                )
-                if resp.status_code == 200:
-                    html = resp.text
-                    break
-                last_exc = RuntimeError(f"HTTP {resp.status_code}")
-            except Exception as exc:
-                last_exc = exc
-                continue
-        if html is None:
-            log.warning("Trend Hunter fetch failed: %s", last_exc)
-            return []
-    except Exception as exc:
-        log.warning("Trend Hunter fetch failed: %s", exc)
-        return []
+    ca_bundle = ascii_ca_bundle()
+    last_exc = None
+    html = None
+    for impersonate in ("chrome124", "chrome116", "chrome119", "chrome131"):
+        try:
+            resp = creq.get(
+                _TRENDS_URL,
+                impersonate=impersonate,
+                verify=ca_bundle,
+                timeout=REQUEST_TIMEOUT + 10,
+            )
+            if resp.status_code == 200:
+                html = resp.text
+                break
+            last_exc = RuntimeError(f"HTTP {resp.status_code}")
+        except Exception as exc:
+            last_exc = exc
+            continue
+    if html is None:
+        log.warning("Trend Hunter fetch failed: %s", last_exc)
+        raise RuntimeError(f"Trend Hunter fetch failed: {last_exc}")
 
     try:
         soup = BeautifulSoup(html, "html.parser")

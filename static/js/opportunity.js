@@ -1,5 +1,6 @@
 "use strict";
 
+const T = (key, fallback, params) => (window.AuraI18n ? window.AuraI18n.t(key, fallback, params) : (fallback || key));
 const form = document.querySelector("#brand-form");
 const profileStatus = document.querySelector("#profile-status");
 const analysisStatus = document.querySelector("#analysis-status");
@@ -98,8 +99,8 @@ function renderProfile(payload) {
     for (const [name, value] of Object.entries(saved)) form.elements.namedItem(name).value = value;
   }
   availability.textContent = configured
-    ? "Generating with AI sends your saved brief and selected market evidence to OpenAI."
-    : "AI requires OPENAI_API_KEY and AURA_OPENAI_MODEL on the server. The rules-based preview is available.";
+    ? T("lab.ai_ready", "Generating with AI sends your saved brief and selected market evidence to OpenAI.")
+    : T("lab.ai_missing", "AI requires OPENAI_API_KEY and AURA_OPENAI_MODEL on the server. The rules-based preview is available.");
   plot(saved, payload.competitors);
 }
 
@@ -107,7 +108,10 @@ function renderResult(payload) {
   const result = payload.result;
   resultBox.append(node("p", `${payload.mode} · ${payload.engine === "ai" ? "AI analysis" : "Rules-based preview"}`, "lab-muted lab-small"),
     node("h3", result.title), node("p", result.opportunity));
-  for (const [label, text] of [["Validation experiment", result.validation], ["Evidence limitation", result.limitation]]) {
+  for (const [label, text] of [
+    [T("lab.validation", "Validation experiment"), result.validation],
+    [T("lab.limitation", "Evidence limitation"), result.limitation],
+  ]) {
     const line = node("p");
     line.append(node("strong", label), " — ", text);
     resultBox.append(line);
@@ -119,8 +123,6 @@ function renderResult(payload) {
     if (item.url) {
       const link = node("a", item.label);
       link.href = item.url;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
       line.append(link);
     } else {
       line.append(item.label);
@@ -128,7 +130,7 @@ function renderResult(payload) {
     line.append(node("p", item.summary, "lab-muted lab-small"));
     list.append(line);
   }
-  resultBox.append(node("h3", "Evidence used"), list);
+  resultBox.append(node("h3", T("lab.evidence_used", "Evidence used")), list);
 }
 
 form.addEventListener("input", () => {

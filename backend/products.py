@@ -404,8 +404,8 @@ Q4_2026 = [
      "review_source": "Sephora verified review"},
     {"brand": "Drunk Elephant", "name": "Protini Polypeptide Firming Cream", "category": "skincare",
      "market": "North America", "price": "$68", "rating": 4.7, "reviews": 39200, "index": 82, "momentum": 24.6,
-     "retailers": ["sephora", "ulta", "amazon"], "image": "real-08.png",
-     "image_source": "drunkelephant.com (official)", "query": "drunk elephant protini",
+     "retailers": ["sephora", "ulta", "amazon"], "image": "skincare-protini.jpg",
+     "image_source": "Studio product visual", "query": "drunk elephant protini",
      "highlights": ["Signal peptide complex", "Amino acids", "Lightweight firming",
                     "Skin cycling compatible", "Barrier-first routine"],
      "review": "Skin cycling nights are noticeably plumper. Protini is the rotation's main pillar.",
@@ -420,8 +420,8 @@ Q4_2026 = [
      "review_source": "Sephora verified review"},
     {"brand": "Clinique", "name": "Take The Day Off Cleansing Balm — Holiday", "category": "skincare",
      "market": "North America", "price": "$36", "rating": 4.7, "reviews": 41800, "index": 76, "momentum": 19.8,
-     "retailers": ["sephora", "ulta", "amazon"], "image": "real-03.png",
-     "image_source": "clinique.com (official)", "query": "clinique cleansing balm",
+     "retailers": ["sephora", "ulta", "amazon"], "image": "skincare-balm.jpg",
+     "image_source": "Studio product visual", "query": "clinique cleansing balm",
      "highlights": ["Oil-to-milk balm", "Barrier-first essential", "Holiday gift staple",
                     "Double-cleanse first step", "Universal makeup removal"],
      "review": "First step of my barrier routine. The holiday edition is the gift version.",
@@ -436,8 +436,8 @@ Q4_2026 = [
      "review_source": "Ulta verified review"},
     {"brand": "COSRX", "name": "Snail Mucin Glass Skin Holiday Kit", "category": "skincare",
      "market": "Asia-Pacific", "price": "$45", "rating": 4.7, "reviews": 8400, "index": 70, "momentum": 16.2,
-     "retailers": ["sephora", "amazon", "tmall", "jd"], "image": "real-05.png",
-     "image_source": "cosrx.com (official)", "query": "cosrx snail mucin holiday kit",
+     "retailers": ["sephora", "amazon", "tmall", "jd"], "image": "skincare-cosrx.jpg",
+     "image_source": "Studio product visual", "query": "cosrx snail mucin holiday kit",
      "highlights": ["Holiday K-Beauty kit", "Glass-skin routine", "Snail mucin core",
                     "Asian beauty favourite", "Gift-set hero"],
      "review": "Best K-Beauty holiday gift kit — every product is the one I would buy anyway.",
@@ -472,40 +472,84 @@ def quarters_available(state=None):
 
 
 # ------------------------------------------------------------------- board --
-def _momentum(product, trends, quarter):
-    """Live score = curated sales index adjusted by matching trend-signal heat."""
-    base = product["index"]
+def _trend_blobs(trends):
+    """Pre-normalize trend text & hot-weight once per board build."""
+    by_cat = {}
+    all_blobs = []
+    for tr in trends:
+        blob = f"{tr.get('title', '')} {tr.get('summary', '')} {tr.get('product', '')}".lower()
+        inc = 2 if tr.get("heat", 0) >= 70 else 1
+        entry = (blob, inc)
+        all_blobs.append(entry)
+        for c in (tr.get("categories") or ()):
+            by_cat.setdefault(c, []).append(entry)
+    return by_cat, all_blobs
+
+
+def _momentum(product, trends, quarter, _pre=None):
+    """Live score = sales index adjusted by trend-signal heat & retail verification."""
+    base = float(product.get("index") or 70)
+    origin = product.get("data_origin", "curated")
+    brand = (product.get("brand") or "").strip()
+    is_obf = "Open Beauty Facts" in (product.get("image_source") or "") or "Open Beauty Facts" in (product.get("review_source") or "")
+    verify_boost = 18.0 if origin == "curated" else (6.0 if not is_obf else (-12.0 if brand in ("Indie Formulation", "OBF Community") else 0.0))
+    if not trends and not _pre:
+        return base + verify_boost
     tokens = [t.lower() for t in
               (product["brand"], product["name"]) +
               tuple(product.get("highlights", []))]
     key = [t for t in tokens if len(t) > 3][:6]
+    if not key:
+        return base + verify_boost
+    if _pre is not None:
+        by_cat, all_blobs = _pre
+        pool = by_cat.get(product.get("category"), all_blobs) if len(all_blobs) > 250 else all_blobs
+    else:
+        pool = [(f"{tr.get('title', '')} {tr.get('summary', '')} {tr.get('product', '')}".lower(),
+                 2 if tr.get("heat", 0) >= 70 else 1) for tr in trends]
     hits = 0
-    for tr in trends:
-        blob = f"{tr.get('title', '')} {tr.get('summary', '')} {tr.get('product', '')}".lower()
-        if any(k in blob for k in key):
-            hits += 1
-            if tr.get("heat", 0) >= 70:
-                hits += 1
-    return base + hits * 0.9
+    for blob, inc in pool:
+        for k in key:
+            if k in blob:
+                hits += inc
+                break
+        if hits >= 8:
+            break
+    return base + verify_boost + min(hits, 8) * 0.9
 
 
-def build_board(quarter=None, trends=None, state=None):
-    """Ranked Top-10 board for *quarter* with live momentum applied."""
+def build_board(quarter=None, trends=None, state=None, members=None):
+    """Ranked board for *quarter* with live momentum applied.
+
+    Prefers live persisted rows in `state["product_boards"][quarter]` (from
+    `radar.sqlite3`), falling back to the curated static `BOARDS` snapshot.
+    """
     quarter = quarter or current_quarter()
     trends = trends or []
-    rows = BOARDS.get(quarter)
+    rows = (state.get("product_boards") or {}).get(quarter) if state else None
     if rows is None:
-        rows = state.get("product_boards", {}).get(quarter) if state else None
+        rows = BOARDS.get(quarter)
     if not rows:
         # New quarter: carry the most recent board forward as provisional.
         latest = max(BOARDS)
         rows = [dict(r) for r in BOARDS[latest]]
-    scored = sorted(rows, key=lambda r: -_momentum(r, trends, quarter))
+    if members is not None:
+        member_set = set(members)
+        rows = [r for r in rows if r.get("category") in member_set]
+    pre = _trend_blobs(trends) if trends else None
+    scored_pairs = sorted(
+        ((_momentum(r, trends, quarter, _pre=pre), r) for r in rows),
+        key=lambda pair: -pair[0],
+    )
     out = []
-    for i, r in enumerate(scored, 1):
+    for i, (live_score, r) in enumerate(scored_pairs, 1):
         item = dict(r)
         item["rank"] = i
-        item["live_score"] = round(_momentum(r, trends, quarter), 2)
+        item["live_score"] = round(live_score, 2)
+        item["metrics_estimated"] = (
+            "Open Beauty Facts" in (item.get("image_source") or "")
+            or "Open Beauty Facts" in (item.get("review_source") or "")
+        )
         item["retailer_links"] = [
             {"key": k, "label": RETAILERS[k]["label"], "region": RETAILERS[k]["region"],
              "url": RETAILERS[k]["search"].format(q=item["query"].replace(" ", "+"))}
@@ -515,8 +559,8 @@ def build_board(quarter=None, trends=None, state=None):
     return out
 
 
-def board_summary(quarter=None, trends=None, state=None):
-    board = build_board(quarter, trends, state)
+def board_summary(quarter=None, trends=None, state=None, members=None):
+    board = build_board(quarter, trends, state, members=members)
     quarter = quarter or current_quarter()
     start, end, year = quarter_range(quarter)
     cats, markets, retailers = {}, {}, {}
@@ -534,6 +578,6 @@ def board_summary(quarter=None, trends=None, state=None):
         "markets": markets,
         "retailers": sorted(retailers),
         "retailer_count": len(RETAILERS),
-        "avg_rating": round(sum(p["rating"] for p in board) / len(board), 2),
+        "avg_rating": round(sum(p["rating"] for p in board) / len(board), 2) if board else None,
         "total_reviews": sum(p["reviews"] for p in board),
     }
