@@ -14,7 +14,7 @@ import requests
 from flask import Blueprint, jsonify, make_response, render_template, request
 
 from . import products, store
-from .config import CATEGORIES, DATA_DIR
+from .config import CATEGORIES, DATA_DIR, USD_TO_CNY_RATE
 from .workspace import GROUPS
 
 MODES = {
@@ -80,9 +80,10 @@ def read_profile(key):
 
 
 def market_map(profile):
-    # Most recent snapshot per product from SQLite (or static BOARDS fallback).
+    # Most recent snapshot per product from SQLite, converted into profile["currency"].
     state = store.load_state()
     boards = state.get("product_boards") or products.BOARDS
+    target_currency = profile["currency"]
     seen, peers = set(), []
     for quarter, rows in sorted(boards.items(), reverse=True):
         for row in rows:
@@ -93,13 +94,19 @@ def market_map(profile):
             rating = row.get("rating")
             if not price or type(rating) not in (int, float) or not 1 <= rating <= 5:
                 continue
-            # Older U.S. board snapshots recorded only the dollar display price.
-            currency = row.get("currency") or ("USD" if price[1] == "$" else None)
-            if currency != profile["currency"]:
+            currency = row.get("currency") or ("USD" if price[1] == "$" else "CNY")
+            raw_price = float(price[2].replace(",", ""))
+            if currency == "USD" and target_currency == "CNY":
+                converted = round(raw_price * USD_TO_CNY_RATE, 2)
+            elif currency == "CNY" and target_currency == "USD":
+                converted = round(raw_price / USD_TO_CNY_RATE, 2)
+            elif currency == target_currency:
+                converted = raw_price
+            else:
                 continue
             seen.add(key)
             peers.append({"name": row["name"], "brand": row["brand"], "quarter": quarter,
-                          "price": float(price[2].replace(",", "")), "rating": rating,
+                          "price": converted, "orig_price": row["price"], "rating": rating,
                           "reviews": row.get("reviews"), "highlights": row.get("highlights", [])[:3]})
     return peers[:12]
 

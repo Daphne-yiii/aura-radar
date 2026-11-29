@@ -57,7 +57,7 @@ function plot(profile, competitors) {
   const caption = document.querySelector("#map-caption");
   region.replaceChildren();
   if (!profile) return;
-  caption.textContent = "Your target versus curated retail observations in the same category and currency.";
+  caption.textContent = T("lab.plot_caption", "Your target versus live & curated retail benchmarks in the same category (FX-converted when needed).");
   const own = { brand: profile.name, price: profile.price, rating: profile.rating };
   const maxPrice = Math.ceil(Math.max(own.price, ...competitors.map((p) => p.price)) / 5) * 5;
   const amount = new Intl.NumberFormat(undefined, { style: "currency", currency: profile.currency });
@@ -76,37 +76,46 @@ function plot(profile, competitors) {
     dot.title = `${product.brand}${product.name ? " / " + product.name : ""} · ${amount.format(product.price)} · ${product.rating}/5`;
     graph.append(dot);
   }
-  chart.append(ratings, graph, prices, node("span", `Price (${profile.currency})`, "lab-axis-x"));
-  frame.append(node("span", "Rating / 5", "lab-axis-y"), chart);
+  chart.append(ratings, graph, prices, node("span", T("lab.axis_price", "Price ({currency})", { currency: profile.currency }), "lab-axis-x"));
+  frame.append(node("span", T("lab.axis_rating", "Rating / 5"), "lab-axis-y"), chart);
   const legend = node("p", undefined, "lab-legend");
-  legend.append(node("strong", `◆ ${profile.name}`), ` target · ${amount.format(profile.price)} · ${profile.rating}/5`);
+  legend.append(node("strong", `◆ ${profile.name}`), ` ${T("lab.target_label", "target")} · ${amount.format(profile.price)} · ${profile.rating}/5`);
   region.append(frame, legend);
   if (!competitors.length) {
-    region.append(node("p", "No products are available for this category and currency.", "lab-muted"));
+    region.append(node("p", T("lab.no_peers", "No products are available for this category and currency."), "lab-muted"));
     return;
   }
   const peers = node("details", undefined, "lab-peers");
   const list = node("ul");
   list.append(...competitors.map((p) => node("li", `${p.brand} / ${p.name} · ${amount.format(p.price)} · ${p.rating}/5 · ${p.quarter}`)));
-  peers.append(node("summary", `● ${competitors.length} retail product snapshots`), list);
+  peers.append(node("summary", T("lab.peers_summary", "● {n} retail product snapshots", { n: competitors.length })), list);
   region.append(peers);
 }
 
+let lastCompetitors = [];
 function renderProfile(payload) {
   saved = payload.profile;
   configured = payload.ai_configured;
+  lastCompetitors = payload.competitors || [];
   if (saved) {
     for (const [name, value] of Object.entries(saved)) form.elements.namedItem(name).value = value;
   }
   availability.textContent = configured
     ? T("lab.ai_ready", "Generating with AI sends your saved brief and selected market evidence to OpenAI.")
     : T("lab.ai_missing", "AI requires OPENAI_API_KEY and AURA_OPENAI_MODEL on the server. The rules-based preview is available.");
-  plot(saved, payload.competitors);
+  plot(saved, lastCompetitors);
 }
+
+window.AuraI18n?.onChange(() => {
+  if (saved) plot(saved, lastCompetitors);
+});
 
 function renderResult(payload) {
   const result = payload.result;
-  resultBox.append(node("p", `${payload.mode} · ${payload.engine === "ai" ? "AI analysis" : "Rules-based preview"}`, "lab-muted lab-small"),
+  const engineLabel = payload.engine === "ai"
+    ? T("lab.engine_ai", "AI analysis")
+    : T("lab.engine_rules", "Rules-based preview");
+  resultBox.append(node("p", `${payload.mode} · ${engineLabel}`, "lab-muted lab-small"),
     node("h3", result.title), node("p", result.opportunity));
   for (const [label, text] of [
     [T("lab.validation", "Validation experiment"), result.validation],
@@ -135,7 +144,7 @@ function renderResult(payload) {
 
 form.addEventListener("input", () => {
   dirty = true;
-  setStatus(profileStatus, "Save your changes to use the updated profile.");
+  setStatus(profileStatus, T("lab.dirty", "Save your changes to use the updated profile."));
   setStatus(analysisStatus, "");
   resultBox.replaceChildren();
   updateControls();
@@ -155,11 +164,11 @@ form.addEventListener("submit", async (event) => {
   });
   saving = true;
   updateControls();
-  setStatus(profileStatus, "Saving…");
+  setStatus(profileStatus, T("lab.saving", "Saving…"));
   try {
     renderProfile(await api("profile", "PUT", data));
     dirty = false;
-    setStatus(profileStatus, "Brand profile saved.");
+    setStatus(profileStatus, T("lab.saved_ok", "Brand profile saved."));
   } catch (error) {
     const errors = Object.entries(error.fields || {});
     for (const [name] of errors) form.elements.namedItem(name).setAttribute("aria-invalid", "true");
@@ -177,7 +186,7 @@ async function generate(preview) {
   updateControls();
   resultBox.replaceChildren();
   form.querySelectorAll("input, select, textarea").forEach((input) => { input.disabled = true; });
-  setStatus(analysisStatus, preview ? "Preparing preview…" : "Generating analysis…");
+  setStatus(analysisStatus, preview ? T("lab.prep_preview", "Preparing preview…") : T("lab.prep_ai", "Generating analysis…"));
   try {
     renderResult(await api("generate", "POST", { mode: direction.value, preview }));
     setStatus(analysisStatus, "");

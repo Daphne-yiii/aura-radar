@@ -22,6 +22,7 @@ const currencySelect = document.querySelector("#currency-filter");
 let products = [];
 let categories = {};
 let categoryGroups = {};
+let fxRate = 7.2;
 let selectedIds = new Set();
 let activeProductId = null;
 
@@ -46,7 +47,26 @@ function currencyFormatter(currency) {
   });
 }
 
+function convertedPrice(product, targetCurrency = currencySelect.value) {
+  const raw = Number(product.price) || 0;
+  const src = product.currency || "USD";
+  if (src === targetCurrency) return raw;
+  if (src === "USD" && targetCurrency === "CNY") return Math.round(raw * fxRate * 100) / 100;
+  if (src === "CNY" && targetCurrency === "USD") return Math.round((raw / fxRate) * 100) / 100;
+  return raw;
+}
+
+function displayPriceLabel(product, targetCurrency = currencySelect.value) {
+  const val = convertedPrice(product, targetCurrency);
+  const formatted = currencyFormatter(targetCurrency).format(val);
+  if ((product.currency || "USD") !== targetCurrency) {
+    return `${formatted} (${T("comp.orig_price", "orig. {orig}", { orig: product.price_label })})`;
+  }
+  return formatted;
+}
+
 function metricValue(product, metric) {
+  if (metric === "price") return convertedPrice(product, currencySelect.value);
   return Number(product[metric]) || 0;
 }
 
@@ -66,16 +86,14 @@ function filteredProducts() {
   const query = document.querySelector("#competitor-search").value.trim().toLocaleLowerCase();
   return products.filter((product) => {
     const categoryMatches = matchesCategory(product);
-    const currencyMatches = product.currency === currencySelect.value;
     const textMatches = !query || (product.brand + " " + product.name).toLocaleLowerCase().includes(query);
-    return categoryMatches && currencyMatches && textMatches;
+    return categoryMatches && textMatches;
   });
 }
 
 function mapProducts() {
   return products.filter((product) =>
     selectedIds.has(product.id) &&
-    product.currency === currencySelect.value &&
     matchesCategory(product)
   );
 }
@@ -116,7 +134,7 @@ function setDetail(product) {
   const marketLabel = window.AuraI18n ? window.AuraI18n.region(product.market, product.market) : product.market;
   [
     catName(product.category) + " · " + marketLabel,
-    product.price_label + " · " + product.rating.toFixed(1) + " / 5",
+    displayPriceLabel(product, currencySelect.value) + " · " + product.rating.toFixed(1) + " / 5",
     T("comp.fact_reviews", "{n} reviews", { n: new Intl.NumberFormat().format(product.reviews) }),
     T("comp.fact_index_mom", "Sales index {index} · momentum {momentum}", { index: product.index, momentum: product.momentum }),
     T("comp.fact_snapshot", "Snapshot {quarter}", { quarter: product.quarter }),
@@ -131,6 +149,44 @@ function setDetail(product) {
     body.append(quote);
   }
   if (product.image_source) body.append(textNode("p", T("retail.packshot", "Image source: ") + product.image_source, "competitive-muted"));
+  if (product.intel) {
+    const isZh = (window.AuraI18n?.getLang() === "zh");
+    const intel = product.intel;
+    const intelBox = textNode("div", undefined, "sku-intel-panel");
+    const head = textNode("div", undefined, "sku-intel-head");
+    head.append(
+      textNode("span", T("detail.intel_heading", "Matched Pain Points & Target Audience"), "detail-subhead"),
+      textNode("span", isZh ? intel.price_tier_zh : intel.price_tier_en, "sku-tier-pill"),
+    );
+    intelBox.append(head);
+    const grid = textNode("div", undefined, "sku-intel-grid");
+    const painCol = textNode("div", undefined, "sku-intel-card");
+    painCol.append(textNode("em", T("detail.solved_pains", "Solved Pain Points")));
+    const painUl = document.createElement("ul");
+    for (const mp of intel.matched_pains || []) {
+      const li = document.createElement("li");
+      li.append(textNode("strong", isZh ? mp.label_zh : mp.label_en), textNode("small", isZh ? mp.reason_zh : mp.reason_en));
+      painUl.append(li);
+    }
+    painCol.append(painUl);
+
+    const persCol = textNode("div", undefined, "sku-intel-card");
+    persCol.append(textNode("em", T("detail.target_personas", "Target Buyer Cohorts")));
+    const persUl = document.createElement("ul");
+    for (const tp of intel.target_personas || []) {
+      const li = document.createElement("li");
+      li.append(
+        textNode("strong", `${isZh ? tp.label_zh : tp.label_en} (${tp.fit}/5)`),
+        textNode("small", isZh ? tp.focus_zh : tp.focus_en),
+      );
+      persUl.append(li);
+    }
+    persCol.append(persUl);
+    grid.append(painCol, persCol);
+    intelBox.append(grid);
+    intelBox.append(textNode("p", `${T("detail.positioning_gap", "Positioning Angle")}: ${isZh ? intel.gap_zh : intel.gap_en}`, "sku-gap-note"));
+    body.append(intelBox);
+  }
   const retailers = textNode("div", undefined, "product-retailers");
   for (const retailer of product.retailer_links || []) {
     const link = textNode("a", T("comp.search_retailer", "Search {label} ↗", { label: retailer.label }));
@@ -154,7 +210,10 @@ function renderMap() {
   document.querySelector("#axis-y-label").textContent = axisLabel(yMetric);
   let summary = T("comp.plotted", "0 plotted · {currency}", { n: 0, currency: currencySelect.value });
   if (items.length) {
+    const hasConverted = items.some((p) => (p.currency || "USD") !== currencySelect.value);
+    const fxTag = hasConverted ? " · " + T("comp.fx_note", "1 USD = {rate} CNY", { rate: fxRate }) : "";
     summary = T("comp.plotted", "{n} plotted · {currency}", { n: items.length, currency: currencySelect.value }) +
+      fxTag +
       " · " + axisLabel(xMetric) + " " +
       formatMetric(Math.min(...items.map((product) => metricValue(product, xMetric))), xMetric) + "–" +
       formatMetric(Math.max(...items.map((product) => metricValue(product, xMetric))), xMetric) +
@@ -276,7 +335,7 @@ function renderCompetitorList() {
     const description = textNode("span", undefined, "competitor-meta");
     description.append(textNode("strong", product.brand + " · " + product.name));
     description.append(textNode("small",
-      catName(product.category) + " · " + product.price_label + " · ★" + product.rating.toFixed(1) + " · " + product.quarter));
+      catName(product.category) + " · " + displayPriceLabel(product, currencySelect.value) + " · ★" + product.rating.toFixed(1) + " · " + product.quarter));
     label.append(checkbox, thumb, description);
     list.append(label);
   }
@@ -308,6 +367,7 @@ async function init() {
     products = payload.products || [];
     categories = payload.categories || {};
     categoryGroups = payload.groups || {};
+    if (payload.fx_rates?.USD_to_CNY) fxRate = Number(payload.fx_rates.USD_to_CNY) || 7.2;
     seedSelection();
     document.querySelector("#market-updated").textContent =
       T("comp.snapshots", "{n} latest product snapshots", { n: products.length }) +
@@ -331,13 +391,40 @@ async function init() {
   }
 }
 
+function syncPresetButtons() {
+  const curX = xSelect.value;
+  const curY = ySelect.value;
+  document.querySelectorAll("[data-map-preset]").forEach((btn) => {
+    const p = btn.dataset.mapPreset;
+    const match =
+      (p === "value" && curX === "price" && curY === "rating") ||
+      (p === "growth" && curX === "reviews" && curY === "momentum") ||
+      (p === "leaders" && curX === "index" && curY === "rating");
+    btn.classList.toggle("is-active", match);
+    btn.setAttribute("aria-pressed", String(match));
+  });
+}
+
+document.querySelectorAll("[data-map-preset]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const p = btn.dataset.mapPreset;
+    if (p === "value") { xSelect.value = "price"; ySelect.value = "rating"; }
+    else if (p === "growth") { xSelect.value = "reviews"; ySelect.value = "momentum"; }
+    else if (p === "leaders") { xSelect.value = "index"; ySelect.value = "rating"; }
+    syncPresetButtons();
+    renderMap();
+  });
+});
+
 for (const select of [xSelect, ySelect]) {
   select.addEventListener("change", () => {
     const previous = select === xSelect ? ySelect.value : xSelect.value;
     keepAxesDistinct(select, previous);
+    syncPresetButtons();
     renderMap();
   });
 }
+syncPresetButtons();
 function seedSelection() {
   filteredProducts().slice(0, 12).forEach((product) => selectedIds.add(product.id));
 }
@@ -353,7 +440,14 @@ categorySelect.addEventListener("change", () => {
   renderCompetitorList();
   renderMap();
 });
-currencySelect.addEventListener("change", () => { renderCompetitorList(); renderMap(); });
+currencySelect.addEventListener("change", () => {
+  renderCompetitorList();
+  renderMap();
+  if (activeProductId) {
+    const cur = products.find((p) => p.id === activeProductId);
+    if (cur) setDetail(cur);
+  }
+});
 document.querySelector("#competitor-search").addEventListener("input", renderCompetitorList);
 document.querySelector("#select-visible").addEventListener("click", () => {
   filteredProducts().forEach((product) => selectedIds.add(product.id));

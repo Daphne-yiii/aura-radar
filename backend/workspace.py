@@ -10,7 +10,13 @@ GROUPS = {
     "body": ("Body Care", ("body",), "Body"),
 }
 
-PAIN_RANKS = {"skincare": (1, 2, 3, 4, 5), "hair": (6,)}
+PAIN_RANKS = {
+    "skincare": (1, 2, 3, 4, 5),
+    "hair": (6, 9, 10, 11, 12),
+    "color-cosmetics": (13, 14, 15, 16, 17),
+    "fragrance": (18, 19, 20, 21, 22),
+    "body": (23, 24, 25, 26, 27),
+}
 PAIN_LIMIT = 5
 
 

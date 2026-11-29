@@ -10,9 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script src="{{ url_for('static', filename='js/theme.js') }}?v=1"></script>
-<script src="{{ url_for('static', filename='js/i18n.js') }}?v=4"></script>
+<script src="{{ url_for('static', filename='js/i18n.js') }}?v=7"></script>
 <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=30">
-<link rel="stylesheet" href="{{ url_for('static', filename='css/workspace.css') }}?v=8">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/workspace.css') }}?v=10">
 </head>
 <body class="sanctuary-body" data-workspace-category="{{ category }}" data-workspace-label="{{ category_label }}">
 
@@ -70,51 +70,9 @@
 
   <div class="sanctuary-shell">
     <!-- Left Floating Vertical Icon Rail -->
-    <aside class="sanctuary-rail" aria-label="Workspace sections">
-      <a class="rail-btn{% if not section %} is-active{% endif %}" href="{{ url_for('index', category=category) }}" title="Sanctuary Overview">
-        <span class="rail-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
-        </span>
-        <span class="rail-label" data-i18n="rail.sanctuary">Sanctuary</span>
-      </a>
-      <a class="rail-btn{% if section == 'trends' %} is-active{% endif %}" href="{{ url_for('index', section='trends', category=category) }}" title="Trends">
-        <span class="rail-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
-        </span>
-        <span class="rail-label" data-i18n="rail.trends">Trends</span>
-      </a>
-      <a class="rail-btn{% if section == 'pain-points' %} is-active{% endif %}" href="{{ url_for('index', section='pain-points', category=category) }}" title="Pain Points">
-        <span class="rail-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l2.5-6 4 12 3-7 2 1H22"/></svg>
-        </span>
-        <span class="rail-label" data-i18n="rail.pain_points">Pain Points</span>
-      </a>
-      <a class="rail-btn{% if section == 'personas' %} is-active{% endif %}" href="{{ url_for('index', section='personas', category=category) }}" title="Consumer Personas">
-        <span class="rail-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
-        </span>
-        <span class="rail-label" data-i18n="rail.personas">Personas</span>
-      </a>
-      <a class="rail-btn{% if section == 'products' %} is-active{% endif %}" href="{{ url_for('index', section='products', category=category) }}" title="Retail Products">
-        <span class="rail-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
-        </span>
-        <span class="rail-label" data-i18n="rail.retail">Retail</span>
-      </a>
-      <span class="rail-sep" aria-hidden="true"></span>
-      <a class="rail-btn" href="{{ url_for('competitive_tool', category=category) }}" title="Competitive Map">
-        <span class="rail-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="14" r="3.5"/><circle cx="16.5" cy="8.5" r="2.5"/><path d="M3 20h18"/></svg>
-        </span>
-        <span class="rail-label" data-i18n="rail.comp_map">Comp Map</span>
-      </a>
-      <a class="rail-btn" href="{{ url_for('opportunity.page', category=category) }}" title="Opportunity Lab">
-        <span class="rail-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v5l-4.5 9a2 2 0 0 0 1.8 3h9.4a2 2 0 0 0 1.8-3L14 8V3"/></svg>
-        </span>
-        <span class="rail-label" data-i18n="rail.opp_lab">Opp Lab</span>
-      </a>
-    </aside>
+    {% set rail_cat = category %}
+    {% set active_page = section if section else 'overview' %}
+    {% include '_rail.html' %}
 
     <main class="sanctuary-main">
       {% if section %}
@@ -125,6 +83,31 @@
       {% endif %}
 
       {% if not section %}
+      <!-- 3-Step Quick Onboarding Strip -->
+      <section class="quickstart-bar" aria-label="Quick start workflow">
+        <a class="quickstart-step" href="{{ url_for('index', section='trends', category=category) }}">
+          <span class="qs-num">01</span>
+          <div>
+            <strong data-i18n="qs.step1_title">Discover Signals</strong>
+            <small data-i18n="qs.step1_desc">Scan media trends &amp; hot ingredients</small>
+          </div>
+        </a>
+        <a class="quickstart-step" href="{{ url_for('index', section='products', category=category) }}">
+          <span class="qs-num">02</span>
+          <div>
+            <strong data-i18n="qs.step2_title">Check Retail Shelf</strong>
+            <small data-i18n="qs.step2_desc">Compare top SKUs, pricing &amp; pain points</small>
+          </div>
+        </a>
+        <a class="quickstart-step" href="{{ url_for('competitive_tool', category=category) }}">
+          <span class="qs-num">03</span>
+          <div>
+            <strong data-i18n="qs.step3_title">Map &amp; Synthesize</strong>
+            <small data-i18n="qs.step3_desc">Plot competitors &amp; test new ideas</small>
+          </div>
+        </a>
+      </section>
+
       <!-- Functional Product & Live Intelligence Showcase Hero -->
       <section class="sanctuary-hero sanctuary-studio" id="heroSpotlight" aria-label="Beauty Research Workspace">
         <div class="studio-aura" aria-hidden="true"></div>
@@ -187,21 +170,12 @@
 
           <div class="hero-glass-formula">
             <span id="spotlightMeta">{{ pain_points|length }} active needs · 6 research modules</span>
-            <em>Aura / {{ category }}</em>
+            <em data-i18n="hero.spot_badge">Quick Shortcuts</em>
           </div>
           <div class="hero-glass-footer">
-            <a class="hero-seal-btn" href="{{ url_for('index', section='trends', category=category) }}" title="Open Trends">A</a>
-            <div class="hero-mini-actions">
-              <a class="mini-pill-btn" href="{{ url_for('index', section='products', category=category) }}" title="Retail Board" data-i18n-title="nav.retail_board">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
-              </a>
-              <a class="mini-pill-btn" href="{{ url_for('competitive_tool', category=category) }}" title="Competitive Map" data-i18n-title="nav.comp_map">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="14" r="3.5"/><circle cx="16.5" cy="8.5" r="2.5"/></svg>
-              </a>
-              <a class="mini-pill-btn" href="{{ url_for('opportunity.page', category=category) }}" title="Opportunity Lab" data-i18n-title="tile.lab.title">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 3h6"/><path d="M10 3v5l-4.5 9a2 2 0 0 0 1.8 3h9.4a2 2 0 0 0 1.8-3L14 8V3"/></svg>
-              </a>
-            </div>
+            <a class="hero-action-chip is-primary" href="{{ url_for('index', section='products', category=category) }}" data-i18n="nav.retail_board">Retail Board</a>
+            <a class="hero-action-chip" href="{{ url_for('competitive_tool', category=category) }}" data-i18n="nav.comp_map">Competitive Map</a>
+            <a class="hero-action-chip" href="{{ url_for('opportunity.page', category=category) }}" data-i18n="tile.lab.title">Opportunity Lab</a>
           </div>
         </aside>
       </section>
@@ -214,18 +188,19 @@
             <h3 data-i18n="modules.heading">Research Spaces</h3>
           </div>
           {% set tiles = [
-            ('tile.trends', 'Market signals', 'Trends', 'Open trends', url_for('index', section='trends', category=category)),
-            ('tile.pains', 'Consumer needs', 'Pain Points', 'View pain points', url_for('index', section='pain-points', category=category)),
-            ('tile.personas', 'Audience segments', 'Consumer Personas', 'Explore personas', url_for('index', section='personas', category=category)),
-            ('tile.products', 'Quarterly snapshots', 'Retail Products', 'Open retail board', url_for('index', section='products', category=category)),
-            ('tile.comp', 'Competitor positioning', 'Competitive Map', 'Open map', url_for('competitive_tool', category=category)),
-            ('tile.lab', 'Product development', 'Opportunity Lab', 'Open lab', url_for('opportunity.page', category=category))
+            ('tile.trends', 'Market signals', 'Trends', 'See rising articles, keywords & shelf buzz', 'Open trends', url_for('index', section='trends', category=category)),
+            ('tile.pains', 'Consumer needs', 'Pain Points', 'Read verified shopper concerns & barriers', 'View pain points', url_for('index', section='pain-points', category=category)),
+            ('tile.personas', 'Audience segments', 'Consumer Personas', 'Compare category affinity across cohorts', 'Explore personas', url_for('index', section='personas', category=category)),
+            ('tile.products', 'Quarterly snapshots', 'Retail Products', 'Browse 100+ ranked SKUs, prices & ratings', 'Open retail board', url_for('index', section='products', category=category)),
+            ('tile.comp', 'Competitor positioning', 'Competitive Map', 'Compare price vs rating in a scatter plot', 'Open map', url_for('competitive_tool', category=category)),
+            ('tile.lab', 'Product development', 'Opportunity Lab', 'Plot your target & synthesize concepts', 'Open lab', url_for('opportunity.page', category=category))
           ] %}
           <nav class="workspace-tiles" aria-label="Research sections">
-            {% for prefix, label, title, action, href in tiles %}
+            {% for prefix, label, title, desc, action, href in tiles %}
             <article class="workspace-tile">
               <p class="eyebrow" data-i18n="{{ prefix }}.eyebrow">{{ label }}</p>
               <h3 data-i18n="{{ prefix }}.title">{{ title }}</h3>
+              <p class="tile-desc" data-i18n="{{ prefix }}.desc">{{ desc }}</p>
               <a href="{{ href }}" data-i18n="{{ prefix }}.action">{{ action }} <span aria-hidden="true">&rarr;</span></a>
             </article>
             {% endfor %}
@@ -245,15 +220,15 @@
               {% for p in pain_points %}
               {% set pct = (p.share|default(78 - loop.index0 * 14))|int %}
               <div class="pulse-row">
-                <span class="pulse-lbl" title="{{ p.label }}" data-i18n="pain_item.{{ p.rank }}.label">{{ p.label }}</span>
+                <span class="pulse-lbl" title="{{ p.label }}" data-zh="{{ p.label_zh or '' }}">{{ p.label }}</span>
                 <span class="pulse-track"><i style="width:{{ [pct, 24]|max }}%"></i></span>
-                <span class="pulse-val">#{{ p.rank }}</span>
+                <span class="pulse-val">#{{ loop.index }}</span>
               </div>
               {% endfor %}
             {% endif %}
             {% if affinity %}
-              {% for pid, plabel in [('gen_z_alpha', 'Gen Z + Alpha'), ('mature_50_plus', 'Mature 50+'), ('mens_grooming', "Men's Grooming")] %}
-              {% set score = affinity.get(pid, 3)|int %}
+              {% for key, pid, plabel in [('genz', 'gen_z_alpha', 'Gen Z + Alpha'), ('mature', 'mature_50_plus', 'Mature 50+'), ('male', 'mens_grooming', "Men's Grooming")] %}
+              {% set score = affinity.get(key, 3)|int %}
               <div class="pulse-row">
                 <span class="pulse-lbl" data-i18n="persona.{{ pid }}">{{ plabel }}</span>
                 <span class="pulse-track"><i style="width:{{ score * 20 }}%"></i></span>
@@ -306,7 +281,11 @@
           {% for p in pain_points %}
           <li>
             <button type="button" data-pain-dialog="pain-{{ p.rank }}" aria-haspopup="dialog">
-              <span data-i18n="pain_item.{{ p.rank }}.label">{{ p.label }}</span><span aria-hidden="true">&rsaquo;</span>
+              <span class="pain-row-title" data-zh="{{ p.label_zh or '' }}">{{ p.label }}</span>
+              <span class="pain-row-meta">
+                <em class="pain-signal-pill" data-zh="关联 {{ p.live_signal_count }} 条实时信号">{{ p.live_signal_count }} live signals</em>
+                <span aria-hidden="true">&rsaquo;</span>
+              </span>
             </button>
           </li>
           {% endfor %}
@@ -334,16 +313,40 @@
         </div>
         {% if affinity %}
         <div class="persona-cards workspace-personas">
-          {% for p in ps.personas %}
+          {% for c in persona_cards %}
           <article class="workspace-persona">
-            <p class="eyebrow" data-i18n="persona_card.{{ p.id }}.tag">{{ p.tag_en if p.tag_en|lower != p.label|lower else p.tag_zh or 'Segment' }}</p>
-            <h3 data-i18n="persona_card.{{ p.id }}.label">{{ p.label }}</h3>
-            <p class="persona-age-tag" data-i18n="persona_card.{{ p.id }}.age">{{ p.age_range }}</p>
-            <p class="persona-affinity-score"><strong>{{ affinity.get(p.id, '—') }} / 5</strong> · <span data-i18n-cat="{{ category }}">{{ category_label }}</span> <span data-i18n="personas.affinity">affinity</span></p>
+            <p class="eyebrow" data-i18n="persona_card.{{ c.id }}.tag">{{ c.tag_en if c.tag_en|lower != c.label|lower else c.tag_zh or 'Segment' }}</p>
+            <h3 data-i18n="persona_card.{{ c.id }}.label">{{ c.label }}</h3>
+            <p class="persona-age-tag" data-i18n="persona_card.{{ c.id }}.age">{{ c.age_range }}</p>
+            <div class="persona-score-row">
+              <p class="persona-affinity-score"><strong>{{ c.score }} / 5</strong> · <span data-i18n-cat="{{ category }}">{{ category_label }}</span> <span data-i18n="personas.affinity">affinity</span></p>
+              <span class="persona-price-pill" data-zh="目标价位 {{ c.price_band }}">Target {{ c.price_band }}</span>
+            </div>
+            <p class="persona-cat-focus">
+              <strong data-zh="在本品类的核心诉求：">In this category:</strong>
+              <span data-zh="{{ c.focus_zh }}">{{ c.focus_en }}</span>
+            </p>
+            <ul class="persona-behavior-list">
+              {% for b_en in c.behaviors_en %}
+              {% set b_zh = c.behaviors_zh[loop.index0] if loop.index0 < c.behaviors_zh|length else '' %}
+              <li data-zh="{{ b_zh }}">{{ b_en }}</li>
+              {% endfor %}
+            </ul>
+            {% if c.recommended_skus %}
+            <div class="persona-skus-block">
+              <span class="persona-sku-head" data-zh="库内高契合代表产品">Matching SKUs in Database</span>
+              <div class="persona-sku-pills">
+                {% for s in c.recommended_skus %}
+                <a class="persona-sku-link" href="{{ url_for('index', section='products', category=category, sku=s.slug) }}">
+                  <strong>{{ s.brand }}</strong> · {{ s.name }} <em>{{ s.price }}</em>
+                </a>
+                {% endfor %}
+              </div>
+            </div>
+            {% endif %}
             <details>
               <summary data-i18n="personas.background">Segment background</summary>
-              <p data-i18n="persona_card.{{ p.id }}.def">{{ p.definition }}</p>
-              <p class="workspace-note"><span data-i18n="personas.source">Source:</span> {{ p.source }}</p>
+              <p class="workspace-note"><span data-i18n="personas.source">Source:</span> {{ c.source }}</p>
             </details>
           </article>
           {% endfor %}
@@ -456,6 +459,6 @@
   </div>
 </div>
 
-<script src="{{ url_for('static', filename='js/app.js') }}?v=28"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}?v=29"></script>
 </body>
 </html>

@@ -8,10 +8,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
   <script src="{{ url_for('static', filename='js/theme.js') }}?v=1"></script>
-  <script src="{{ url_for('static', filename='js/i18n.js') }}?v=3"></script>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=28">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/competitive.css') }}?v=6">
-  <script defer src="{{ url_for('static', filename='js/competitive.js') }}?v=6"></script>
+  <script src="{{ url_for('static', filename='js/i18n.js') }}?v=7"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=30">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/workspace.css') }}?v=10">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/competitive.css') }}?v=8">
+  <script defer src="{{ url_for('static', filename='js/competitive.js') }}?v=9"></script>
 </head>
 <body class="sanctuary-body">
   {% set nav_cat = category if category != 'ALL' else 'skincare' %}
@@ -19,11 +20,11 @@
     <header class="competitive-top">
       <div class="brand">
         <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-        <a id="competitive-home" class="brand-home" href="{{ url_for('index', category=category) if category != 'ALL' else url_for('index') }}">
+        <a class="brand-home" href="{{ url_for('index', category=nav_cat) }}">
           <span class="crescent-mark" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M13.5 5.2A7 7 0 0 0 13.5 18.8"/></svg>
           </span>
-          <span>&larr; Aura Radar</span>
+          <span class="brand-title">AURA <span>RADAR</span></span>
         </a>
       </div>
       <div class="top-notch sub-notch">
@@ -39,18 +40,31 @@
           <button type="button" data-theme-option="light" aria-pressed="false" data-i18n="theme.light" title="White-Pink Light">Light</button>
           <button type="button" data-theme-option="dark" aria-pressed="false" data-i18n="theme.dark" title="Nocturne Dark">Dark</button>
         </div>
+        <a class="nav-pill-link" href="{{ url_for('index', category=nav_cat) }}" data-i18n="rail.sanctuary">Overview</a>
         <a class="nav-pill-link" href="{{ url_for('index', section='products', category=nav_cat) }}" data-i18n="nav.retail_board">Retail Board</a>
         <a class="nav-pill-link is-primary" href="{{ url_for('opportunity.page', category=nav_cat) }}" data-i18n="nav.opp_lab">Opportunity Lab &rarr;</a>
       </div>
     </header>
-    <main class="competitive-shell">
-      <div class="competitive-heading">
-        <div>
-          <p class="eyebrow" data-i18n="comp.eyebrow">Competitive intelligence</p>
-          <h1 data-i18n="comp.title">Market positioning map</h1>
+    <div class="sanctuary-shell">
+      {% set rail_cat = nav_cat %}
+      {% set active_page = 'competitive' %}
+      {% include '_rail.html' %}
+      <main class="sanctuary-main competitive-shell">
+        <div class="section-crumb-bar">
+          <a id="competitive-home" class="workspace-back" href="{{ url_for('index', category=category) if category != 'ALL' else url_for('index') }}" data-i18n="nav.overview_back">&larr; Back to Home</a>
+          <span class="crumb-meta"><span data-i18n="rail.sanctuary">Overview</span> &rsaquo; <span data-i18n="comp.title">Market positioning map</span></span>
         </div>
-        <p id="market-updated" class="competitive-muted" aria-live="polite" data-i18n="comp.loading">Loading market snapshots…</p>
-      </div>
+        <div class="competitive-heading">
+          <div>
+            <p class="eyebrow" data-i18n="comp.eyebrow">Competitive intelligence</p>
+            <h1 data-i18n="comp.title">Market positioning map</h1>
+          </div>
+          <p id="market-updated" class="competitive-muted" aria-live="polite" data-i18n="comp.loading">Loading market snapshots…</p>
+        </div>
+        <div class="map-guide-bar" role="note">
+          <span class="guide-badge" data-i18n="comp.guide_badge">How to read</span>
+          <span class="guide-text" data-i18n="comp.guide_text">1. Check competitors on the right to plot · 2. Bigger bubble = higher sales index · 3. Click any bubble to inspect full specs below</span>
+        </div>
 
       <section class="competitive-controls" aria-label="Map controls">
         <label><span data-i18n="comp.axis_x">Horizontal axis</span>
@@ -95,6 +109,11 @@
               <p id="map-summary" class="competitive-muted" aria-live="polite"></p>
             </div>
             <div class="map-legend-group">
+              <div class="map-presets" role="group" aria-label="Quick view presets">
+                <button type="button" class="is-active" data-map-preset="value" data-i18n="comp.preset_value">Value (Price × Rating)</button>
+                <button type="button" data-map-preset="growth" data-i18n="comp.preset_growth">Buzz (Reviews × Momentum)</button>
+                <button type="button" data-map-preset="leaders" data-i18n="comp.preset_leaders">Leaders (Index × Rating)</button>
+              </div>
               <p class="bubble-key"><span aria-hidden="true"></span> <em style="font-style:normal" data-i18n="comp.bubble_key">Bubble size · sales index</em></p>
               <span class="quadrant-pill" id="sweet-spot-label" data-i18n="comp.sweet_spot">Top-Right · High-Value Zone</span>
             </div>
@@ -134,7 +153,8 @@
           <article id="product-detail" hidden></article>
         </section>
       </div>
-    </main>
+      </main>
+    </div>
   </div>
 </body>
 </html>

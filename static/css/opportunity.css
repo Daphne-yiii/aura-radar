@@ -1,7 +1,7 @@
 /* ================= Opportunity Lab (Porcelain White-Pink & Nocturne Dark) ================= */
 .lab-shell {
-  width: min(calc(100% - clamp(24px, 4vw, 56px)), 1140px);
-  margin: 24px auto 48px;
+  width: 100%;
+  margin: 0 0 32px;
 }
 .lab-shell h1 { font: 700 clamp(32px, 4.5vw, 46px)/1.08 var(--font-serif); margin: 0 0 8px; color: var(--ink); }
 .lab-grid { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 18px; margin-top: 22px; }

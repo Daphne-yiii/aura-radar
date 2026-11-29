@@ -399,6 +399,42 @@ function renderProductDetail(product, data) {
           <div class="q-hl">${hl}</div>
         </div>
 
+        ${(() => {
+          const intel = product.intel;
+          if (!intel) return "";
+          const isZh = (window.AuraI18n?.getLang() === "zh");
+          const tier = isZh ? intel.price_tier_zh : intel.price_tier_en;
+          const painsHtml = (intel.matched_pains || []).map((mp) => `
+            <li>
+              <strong>${esc(isZh ? mp.label_zh : mp.label_en)}</strong>
+              <small>${esc(isZh ? mp.reason_zh : mp.reason_en)}</small>
+            </li>`).join("");
+          const persHtml = (intel.target_personas || []).map((tp) => `
+            <li>
+              <strong>${esc(isZh ? tp.label_zh : tp.label_en)} <span class="sku-fit-pill">${esc(T("detail.fit_score", "Fit {fit}/5", { fit: tp.fit }))}</span></strong>
+              <small>${esc(isZh ? tp.focus_zh : tp.focus_en)}</small>
+            </li>`).join("");
+          const gap = isZh ? intel.gap_zh : intel.gap_en;
+          return `
+          <div class="detail-block sku-intel-panel">
+            <div class="sku-intel-head">
+              <span class="detail-subhead">${esc(T("detail.intel_heading", "Matched Pain Points & Target Audience"))}</span>
+              <span class="sku-tier-pill">${esc(tier)}</span>
+            </div>
+            <div class="sku-intel-grid">
+              <div class="sku-intel-card">
+                <em>${esc(T("detail.solved_pains", "Solved Pain Points"))}</em>
+                <ul>${painsHtml}</ul>
+              </div>
+              <div class="sku-intel-card">
+                <em>${esc(T("detail.target_personas", "Target Buyer Cohorts"))}</em>
+                <ul>${persHtml}</ul>
+              </div>
+            </div>
+            <p class="sku-gap-note"><strong>${esc(T("detail.positioning_gap", "Positioning Angle"))}:</strong> ${esc(gap)}</p>
+          </div>`;
+        })()}
+
         ${product.review ? `
         <div class="q-quote detail-quote">
           <div class="qm">“</div>

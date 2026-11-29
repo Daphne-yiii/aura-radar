@@ -192,6 +192,72 @@ class DatabaseAndQuarterCrawlerTest(unittest.TestCase):
         self.assertFalse(makeup_catalog._image_ok(sess, "https://www.purpicks.com/wp-content/uploads/2018/x.png", cache))
         sess.head.assert_not_called()
 
+    def test_currency_conversion_in_competitive_and_opportunity_map(self):
+        from app import app
+        from backend import config, opportunity
+        fake_state = {
+            "trends": [],
+            "product_boards": {
+                "2026-Q4": [
+                    {"brand": "CeraVe", "name": "Foaming Cleanser", "category": "skincare",
+                     "market": "North America", "price": "$10", "currency": "USD", "rating": 4.8,
+                     "reviews": 1200, "index": 90, "momentum": 12.0, "retailers": ["amazon"],
+                     "image": "real-03.png", "image_source": "cerave.com", "query": "cerave",
+                     "highlights": ["Ceramide"], "data_origin": "curated"},
+                ]
+            },
+        }
+        client = app.test_client()
+        with patch("app.store.load_state", return_value=fake_state), \
+             patch("backend.opportunity.store.load_state", return_value=fake_state):
+            comp = client.get("/api/competitive/products").get_json()
+            self.assertEqual(comp["fx_rates"]["USD_to_CNY"], config.USD_TO_CNY_RATE)
+            peers = opportunity.market_map({"category": "skincare", "currency": "CNY"})
+            self.assertTrue(peers)
+            cerave = next(p for p in peers if p["brand"] == "CeraVe")
+            self.assertEqual(cerave["price"], round(10 * config.USD_TO_CNY_RATE, 2))
+            self.assertEqual(cerave["orig_price"], "$10")
+
+    def test_category_and_product_level_pains_and_personas(self):
+        import json
+        from pathlib import Path
+        from app import app
+        from backend import category_intel, workspace
+
+        insights = json.loads(Path("data/consumer_insights.json").read_text(encoding="utf-8"))
+        personas = json.loads(Path("data/consumer_personas.json").read_text(encoding="utf-8"))
+
+        # Every single research category now gets 5 distinct pain points
+        seen_titles = {}
+        for gkey in workspace.GROUPS:
+            pains = category_intel.category_pain_points(gkey, insights, [], [])
+            self.assertEqual(len(pains), 5)
+            seen_titles[gkey] = [p["label"] for p in pains]
+            cards = category_intel.category_personas(gkey, personas, {"genz": 5, "mature": 4, "male": 3}, [])
+            self.assertEqual(len(cards), 3)
+            self.assertTrue(all(c["focus_zh"] for c in cards))
+        self.assertNotEqual(seen_titles["skincare"], seen_titles["fragrance"])
+        self.assertNotEqual(seen_titles["hair"], seen_titles["color-cosmetics"])
+        self.assertNotEqual(seen_titles["fragrance"], seen_titles["body"])
+
+        # Individual products get different SKU-level pain & audience analysis
+        p1 = category_intel.analyze_product(
+            {"brand": "CeraVe", "name": "Foaming Barrier Cleanser", "category": "skincare",
+             "price": "$15", "rating": 4.8, "highlights": ["Ceramide", "Barrier repair"]},
+            insights,
+        )
+        p2 = category_intel.analyze_product(
+            {"brand": "Sol de Janeiro", "name": "Pistachio Mist", "category": "fragrance",
+             "price": "$44", "rating": 4.8, "highlights": ["Gourmand", "Pistachio", "Mist"]},
+            insights,
+        )
+        self.assertNotEqual(p1["matched_pains"][0]["label_en"], p2["matched_pains"][0]["label_en"])
+        self.assertEqual(p1["price_tier_en"], "Mass / Accessible Hero")
+
+        client = app.test_client()
+        frag_html = client.get("/research/pain-points?category=fragrance").get_data(as_text=True)
+        self.assertIn("data-pain-dialog=", frag_html)
+
 
 if __name__ == "__main__":
     unittest.main()

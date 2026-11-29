@@ -8,6 +8,7 @@ load_dotenv(os.path.join(BASE_DIR, ".env"))
 # ---------------------------------------------------------------- refresh ---
 REFRESH_INTERVAL_HOURS = int(os.getenv("REFRESH_INTERVAL_HOURS", "6"))
 MONTHLY_DIGEST_DAY = int(os.getenv("MONTHLY_DIGEST_DAY", "1"))
+USD_TO_CNY_RATE = float(os.getenv("USD_TO_CNY_RATE", "7.2"))
 
 # ---------------------------------------------------------------- regions ---
 REGIONS = ["USA", "EU", "APAC", "GLOBAL"]

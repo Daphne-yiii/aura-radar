@@ -12,9 +12,9 @@ from pathlib import Path
 import requests
 from flask import Flask, Response, jsonify, render_template, request
 
-from backend import products, scheduler, store, workspace
+from backend import category_intel, products, scheduler, store, workspace
 from backend.config import (CATEGORIES, REGION_LABELS, SOURCES, TIER_COLORS,
-                            USER_AGENT)
+                            USD_TO_CNY_RATE, USER_AGENT)
 from backend.digest import build_digest
 from backend.opportunity import create_lab
 from backend.sources import collect_jobs, refresh, refresh_lock
@@ -78,15 +78,21 @@ def index(section=None):
     if category not in workspace.GROUPS:
         return Response("Select a valid category.", status=422)
     label, _, persona_category = workspace.GROUPS[category]
-    ranks = workspace.PAIN_RANKS.get(category, ())
-    pain_points = [p for p in CONSUMER_INSIGHTS.get("pain_points", [])
-                   if p["rank"] in ranks][:workspace.PAIN_LIMIT]
+    state = store.load_state()
+    q_prods = state.get("product_boards", {}).get(products.current_quarter()) or products.BOARDS.get(products.current_quarter(), [])
+    pain_points = category_intel.category_pain_points(
+        category, CONSUMER_INSIGHTS, state.get("trends", []), q_prods
+    )
     matrix = CONSUMER_PERSONAS.get("affinity_matrix", {}).get("matrix", [])
     affinity = next((row for row in matrix if row["category"] == persona_category), {})
+    persona_cards = category_intel.category_personas(
+        category, CONSUMER_PERSONAS, affinity, q_prods
+    )
     html = render_template("index.html",
                            section=section, sections=sections,
                            insights=CONSUMER_INSIGHTS,
                            personas=CONSUMER_PERSONAS, affinity=affinity,
+                           persona_cards=persona_cards,
                            category=category, category_label=label,
                            groups=workspace.GROUPS, pain_points=pain_points,
                            pain_limit=workspace.PAIN_LIMIT)
@@ -269,6 +275,8 @@ def api_products_top():
         {"key": k, "label": v["label"], "region": v["region"]}
         for k, v in products.RETAILERS.items() if k in retail_keys
     ]
+    for p in data["products"]:
+        p["intel"] = category_intel.analyze_product(p, CONSUMER_INSIGHTS)
     data["image_base"] = "/static/img/"
     return jsonify(data)
 
@@ -328,11 +336,13 @@ def api_competitive_products():
         if cat_seen.get(c, 0) >= per_cat_cap:
             continue
         cat_seen[c] = cat_seen.get(c, 0) + 1
+        item["intel"] = category_intel.analyze_product(item, CONSUMER_INSIGHTS)
         capped.append(item)
     return jsonify(
         products=capped,
         categories=CATEGORIES,
         groups={key: members for key, (_, members, _) in workspace.GROUPS.items()},
+        fx_rates={"USD_to_CNY": USD_TO_CNY_RATE},
         updated_at=state.get("board_updated_at", {}).get(max(boards, default=""))
         or state.get("updated_at"),
     )

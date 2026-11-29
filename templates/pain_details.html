@@ -3,7 +3,7 @@
   <header class="pain-dialog-head">
     <div>
       <p class="eyebrow"><span data-i18n-cat="{{ category }}">{{ category_label }}</span> · <span data-i18n="tile.pains.title">Consumer pain point</span></p>
-      <h2 id="pain-title-{{ p.rank }}" data-i18n="pain_item.{{ p.rank }}.label">{{ p.label }}</h2>
+      <h2 id="pain-title-{{ p.rank }}" data-zh="{{ p.label_zh or '' }}">{{ p.label }}</h2>
     </div>
     <form method="dialog">
       <button class="pain-close" aria-label="Close pain point details" autofocus>&times;</button>
@@ -12,15 +12,15 @@
   <div class="pain-dialog-body">
     <section>
       <h3 data-i18n="pain.analysis">Detailed analysis</h3>
-      <p data-i18n="pain_item.{{ p.rank }}.analysis">{{ p.analysis }}</p>
+      <p data-zh="{{ p.analysis_zh or '' }}">{{ p.analysis }}</p>
     </section>
     <section>
       <h3 data-i18n="pain.evidence">Supporting evidence</h3>
       <div class="pain-summary">
         <strong data-i18n="pain.summary">Research summary</strong>
-        <p data-i18n="pain_item.{{ p.rank }}.evidence">{{ p.evidence }}</p>
+        <p data-zh="{{ p.evidence_zh or '' }}">{{ p.evidence }}</p>
       </div>
-      {% set reports = ins.sources | selectattr('id', 'defined') | selectattr('id', 'in', p.source_ids) | list %}
+      {% set reports = ins.sources | selectattr('id', 'defined') | selectattr('id', 'in', p.source_ids or []) | list %}
       {% for source in reports %}
       <dl class="pain-source">
         <dt data-i18n="pain.report">Report</dt><dd>{{ source.name }}</dd>
@@ -32,24 +32,35 @@
       {% else %}
       <dl class="pain-source">
         <dt data-i18n="pain.report">Report</dt><dd>{{ p.source }}</dd>
-        <dt data-i18n="pain.sample">Sample size</dt><dd>Not available in the current dataset</dd>
-        <dt data-i18n="pain.date">Publication date</dt><dd>Not verified</dd>
-        <dt data-i18n="pain.link">Source link</dt><dd>No verified link for this claim</dd>
       </dl>
       {% endfor %}
-      <h4 data-i18n="pain.comments">Original consumer comments</h4>
-      {% for comment in p.original_comments or [] %}
-      <blockquote class="pain-comment">
-        <p>{{ comment.text }}</p>
-        {% if comment.url %}<a href="{{ comment.url }}" data-i18n="pain.original_comment">Original comment &#8599;</a>{% endif %}
-      </blockquote>
-      {% else %}
-      <p class="pain-note" data-i18n="pain.no_comments">No original consumer comments are available in the current dataset.</p>
-      {% endfor %}
+
+      {% if p.matched_trends %}
+      <h4 data-zh="关联实时趋势报道（{{ p.live_signal_count }} 条匹配信号）">Live Crawled Signals ({{ p.live_signal_count }} matched)</h4>
+      <ul class="pain-live-list">
+        {% for tr in p.matched_trends %}
+        <li>
+          <a href="{{ tr.url }}">{{ tr.title }} &#8599;</a>
+          <span>{{ tr.source }} · 🔥 {{ tr.heat }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+
+      {% if p.matched_products %}
+      <h4 data-zh="在售对应解决产品（点击查看单品详情）">In-Market SKUs Addressing This Concern</h4>
+      <div class="pain-sku-pills">
+        {% for pr in p.matched_products %}
+        <a class="persona-sku-link" href="{{ url_for('index', section='products', category=category, sku=pr.slug) }}">
+          <strong>{{ pr.brand }}</strong> · {{ pr.name }} <em>{{ pr.price }} · ★{{ pr.rating }}</em>
+        </a>
+        {% endfor %}
+      </div>
+      {% endif %}
     </section>
     <section>
       <h3 data-i18n="pain.marketing">Marketing direction</h3>
-      <p data-i18n="pain_item.{{ p.rank }}.marketing">{{ p.marketing_direction }}</p>
+      <p data-zh="{{ p.marketing_direction_zh or '' }}">{{ p.marketing_direction }}</p>
     </section>
   </div>
 </dialog>

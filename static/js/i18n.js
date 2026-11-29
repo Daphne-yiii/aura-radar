@@ -99,6 +99,13 @@
     "hero.spot_sig_sub": "热度 {heat} · {date}",
     "hero.spot_meta": "{reviews} 条评价 · {market}",
     "hero.needs_modules": "{count} 个核心痛点 · 6 个研究模块",
+    "hero.spot_badge": "快捷入口",
+    "qs.step1_title": "洞察趋势信号",
+    "qs.step1_desc": "查看近期热门成分与媒体讨论风向",
+    "qs.step2_title": "拆解热销与痛点",
+    "qs.step2_desc": "对比当季热销单品评分与用户吐槽",
+    "qs.step3_title": "竞品定位与策划",
+    "qs.step3_desc": "散点图看定价空位、生成新品思路",
 
     // Overview Modules & Pulse
     "modules.label": "模块",
@@ -106,21 +113,27 @@
     "modules.heading": "研究空间",
     "tile.trends.eyebrow": "市场信号",
     "tile.trends.title": "市场趋势",
+    "tile.trends.desc": "查看该品类的热门媒体报道、社媒关键词与成分热度",
     "tile.trends.action": "进入趋势",
     "tile.pains.eyebrow": "消费需求",
     "tile.pains.title": "消费痛点",
+    "tile.pains.desc": "聚焦敏肌刺激、成分看不懂等真实消费者购买顾虑",
     "tile.pains.action": "查看痛点",
     "tile.personas.eyebrow": "人群分层",
     "tile.personas.title": "消费人群",
+    "tile.personas.desc": "对比 Z 世代、熟龄 50+ 与男性消费群的品类偏好度",
     "tile.personas.action": "探索画像",
     "tile.products.eyebrow": "季度快照",
     "tile.products.title": "零售产品榜",
+    "tile.products.desc": "按季度和平台浏览百余款热销单品实价、评分与卖点",
     "tile.products.action": "查看榜单",
     "tile.comp.eyebrow": "竞品定位",
     "tile.comp.title": "竞品定位图",
+    "tile.comp.desc": "用散点气泡同屏对照价格、评分、评论量与增长动量",
     "tile.comp.action": "打开地图",
     "tile.lab.eyebrow": "新品开发",
     "tile.lab.title": "新品机会实验室",
+    "tile.lab.desc": "设定目标定价与开发简报，自动匹配市场证据生成方案",
     "tile.lab.action": "进入实验室",
     "pulse.title": "品类脉搏",
     "pulse.sub": "信号状态",
@@ -260,6 +273,11 @@
     "detail.highlights": "产品简介与核心卖点",
     "detail.retailers": "查看零售渠道（同页打开 · 按返回可回此页）",
     "detail.compare_map": "去竞品定位图对比 →",
+    "detail.intel_heading": "适配人群与击中痛点分析",
+    "detail.solved_pains": "击中痛点",
+    "detail.target_personas": "主力适配人群",
+    "detail.positioning_gap": "竞争切入建议",
+    "detail.fit_score": "契合度 {fit}/5",
 
     // Dialogs
     "dialog.evidence_eyebrow": "证据记录",
@@ -315,11 +333,34 @@
     "comp.fact_index_mom": "销售指数 {index} · 增长动量 {momentum}",
     "comp.fact_snapshot": "数据快照 {quarter}",
     "comp.index_short": "指数",
+    "comp.orig_price": "原价 {orig}",
+    "comp.fx_note": "1 USD = {rate} CNY",
+    "comp.guide_badge": "3秒读懂图表",
+    "comp.guide_text": "① 右侧勾选产品即刻上榜 · ② 气泡越大 = 销量指数越高 · ③ 右上角「高价值优势区」= 表现最优 · ④ 点击气泡在下方看详情",
+    "comp.preset_value": "性价比（价格 × 评分）",
+    "comp.preset_growth": "声量增速（评论 × 动量）",
+    "comp.preset_leaders": "霸榜格局（指数 × 评分）",
 
     // Opportunity Lab
     "lab.eyebrow": "产品机会合成",
     "lab.title": "新品机会实验室",
-    "lab.sub": "保存品牌开发简报，对照市场竞品定位，探索新品切入机会。",
+    "lab.sub": "按左侧 1→2→3 步骤操作：保存品牌开发简报，对照市场竞品定位，生成新品切入洞察。",
+    "lab.step_badge_1": "第 1 步 · 设定产品目标",
+    "lab.step_badge_2": "第 2 步 · 对照竞品位置",
+    "lab.step_badge_3": "第 3 步 · 合成机会分析",
+    "lab.plot_caption": "菱形 ◆ 为你的目标新品，圆点为同品类在售竞品基准（跨币种已按汇率折算）。",
+    "lab.axis_rating": "目标评分 / 5",
+    "lab.axis_price": "价格（{currency}）",
+    "lab.target_label": "目标定位",
+    "lab.no_peers": "当前品类与币种下暂无可对比竞品。",
+    "lab.peers_summary": "● 查看对照的 {n} 款竞品快照",
+    "lab.engine_ai": "AI 洞察生成",
+    "lab.engine_rules": "本地规则推演预览",
+    "lab.dirty": "参数已修改，请先点击「保存品牌档案」更新定位图。",
+    "lab.saving": "正在保存品牌档案…",
+    "lab.saved_ok": "品牌档案已保存。",
+    "lab.prep_preview": "正在生成规则预览…",
+    "lab.prep_ai": "正在调用 AI 生成分析…",
     "lab.profile_heading": "品牌档案",
     "lab.brand_name": "品牌名称",
     "lab.brand_ph": "例如：Studio Bloom",
@@ -407,6 +448,12 @@
   function applyStaticDom(lang) {
     document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
     document.documentElement.dataset.lang = lang;
+
+    document.querySelectorAll("[data-zh]").forEach((el) => {
+      if (el.dataset.i18n) return;
+      if (!el.dataset.enText) el.dataset.enText = el.textContent;
+      el.textContent = lang === "zh" && el.dataset.zh ? el.dataset.zh : el.dataset.enText;
+    });
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       if (!el.dataset.enText) el.dataset.enText = el.textContent;
