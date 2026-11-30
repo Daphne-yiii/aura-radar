@@ -13,7 +13,7 @@
 /* ---------- Top Notch Category Pills ---------- */
 .workspace-categories a {
   display: flex; flex-direction: column; align-items: center;
-  padding: 6px 14px; border-radius: 16px;
+  padding: 6px 11px; border-radius: 16px;
   color: var(--ink-soft); text-decoration: none;
   font-family: var(--font-sans); font-weight: 600; font-size: 12.5px;
   letter-spacing: .1px; line-height: 1.2; white-space: nowrap; transition: all .16s ease;
@@ -331,43 +331,57 @@
 .pain-live-list a { color: var(--ink); font-size: 13px; font-weight: 600; text-decoration: none; }
 .pain-live-list a:hover { color: var(--rose-700); text-decoration: underline; }
 .pain-live-list span { font-family: var(--font-mono); font-size: 10.5px; color: var(--rose-700); flex-shrink: 0; }
-.pain-sku-pills, .persona-sku-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+.pain-sku-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+.persona-sku-pills { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
 
 .workspace-persona {
   padding: 18px; border: 1px solid var(--border-glass); border-radius: 20px;
   background: var(--surface-subtle); box-shadow: var(--shadow);
   display: flex; flex-direction: column; gap: 9px;
 }
-.workspace-persona h3 { font-family: var(--font-serif); font-size: 23px; margin-top: 2px; }
-.persona-age-tag { font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-mute); }
+.workspace-persona h3 { font-family: var(--font-serif); font-size: 22px; margin-top: 2px; line-height: 1.2; }
+.persona-age-tag { font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-mute); min-height: 18px; line-height: 1.35; }
 .persona-score-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-.persona-affinity-score { font-size: 13px; color: var(--ink-soft); }
-.persona-affinity-score strong { font-family: var(--font-mono); color: var(--rose-700); }
+.persona-affinity-score { font-size: 12.5px; color: var(--ink-soft); white-space: nowrap; }
+.persona-affinity-score strong { font-family: var(--font-mono); color: var(--rose-700); margin-right: 2px; }
 .persona-price-pill {
   font-family: var(--font-mono); font-size: 11px; font-weight: 600;
   padding: 3px 9px; border-radius: 999px; background: var(--rose-50);
   color: var(--rose-700); border: 1px solid var(--line-strong);
 }
 .persona-cat-focus {
-  padding: 9px 11px; border-radius: 12px; background: var(--surface-elevated);
-  border: 1px solid var(--border-glass); font-size: 12.5px; line-height: 1.45; color: var(--ink);
+  padding: 10px 12px; border-radius: 12px; background: var(--surface-elevated);
+  border: 1px solid var(--border-glass); font-size: 12.5px; line-height: 1.5; color: var(--ink);
+  display: flex; flex-direction: column; gap: 3px;
 }
-.persona-cat-focus strong { color: var(--rose-700); margin-right: 4px; }
+.persona-cat-focus strong {
+  color: var(--rose-700); font-size: 10.5px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .5px;
+}
 .persona-behavior-list {
-  margin: 0; padding-left: 16px; display: grid; gap: 5px;
-  font-size: 12px; line-height: 1.45; color: var(--ink-soft);
+  margin: 0; padding-left: 16px; display: grid; gap: 6px;
+  font-size: 12px; line-height: 1.5; color: var(--ink-soft);
 }
-.persona-skus-block { margin-top: 2px; padding-top: 8px; border-top: 1px dashed var(--line-strong); }
+.persona-skus-block { margin-top: 2px; padding-top: 10px; border-top: 1px dashed var(--line-strong); }
 .persona-sku-head { display: block; font-size: 11px; font-weight: 700; color: var(--ink-mute); text-transform: uppercase; letter-spacing: .6px; }
 .persona-sku-link {
-  display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px;
-  padding: 5px 10px; border-radius: 10px; font-size: 11.5px; text-decoration: none;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 6px 10px; border-radius: 10px; font-size: 11.5px; text-decoration: none;
   background: var(--surface-pill); border: 1px solid var(--line-strong); color: var(--ink);
   transition: border-color .15s, background .15s;
 }
+.pain-sku-pills .persona-sku-link { display: inline-flex; width: auto; }
 .persona-sku-link:hover { border-color: var(--rose-400); background: var(--rose-50); }
-.persona-sku-link strong { color: var(--rose-700); }
-.persona-sku-link em { font-style: normal; font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-soft); }
+.persona-sku-title {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px;
+  min-width: 0; line-height: 1.35;
+}
+.persona-sku-title span {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.persona-sku-link strong { color: var(--rose-700); flex-shrink: 0; }
+.persona-sku-link em { font-style: normal; font-family: var(--font-mono); font-size: 10.5px; color: var(--rose-700); font-weight: 600; flex-shrink: 0; }
 .workspace-persona details { margin-top: auto; padding-top: 6px; }
 .workspace-persona summary { cursor: pointer; color: var(--rose-700); font-weight: 600; font-size: 12.5px; }
 .workspace-persona details p { line-height: 1.5; color: var(--ink-soft); font-size: 12.5px; margin-top: 6px; }

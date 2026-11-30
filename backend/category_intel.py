@@ -5,11 +5,30 @@ Connects static whitepaper research (`consumer_insights.json` /
 each research category and every individual product gets differentiated,
 evidence-backed pain points and target audience intelligence in both EN & ZH.
 """
+import html
 import re
 
 from . import workspace
 
 _PRICE_RE = re.compile(r"\d[\d,]*(?:\.\d+)?")
+_GROUP_ZH = {
+    "skincare": "护肤",
+    "hair": "护发",
+    "color-cosmetics": "彩妆",
+    "fragrance": "香氛",
+    "body": "身体护理",
+}
+
+
+def _clean_sku_name(brand: str, name: str) -> str:
+    """Return unescaped product name without redundant leading brand prefix."""
+    clean = html.unescape(str(name or "")).strip()
+    b = html.unescape(str(brand or "")).strip()
+    if b and clean.lower().startswith(b.lower()):
+        tail = clean[len(b):].lstrip(" ·:-–—|")
+        if len(tail) >= 3:
+            return tail
+    return clean
 
 # ---------------------------------------------------------------------------
 # Category-specific Pain Points (ranks 1..5 are imported from consumer_insights
@@ -305,260 +324,275 @@ _HAIR_RANK6_KW = ("scalp", "loss", "density", "thin", "hair", "follicle", "rosem
 PERSONA_PLAYBOOKS = {
     "skincare": {
         "genz": {
-            "focus_en": "3–5 step skinimalism, barrier serums, viral pimple/glass-skin solutions & INCI checking",
-            "focus_zh": "3–5 步精简护肤（Skinimalism）、玻璃肌精华、祛痘修护与成分透明度核查",
-            "price_band": "$8 – $38",
-            "min_p": 4.0, "max_p": 40.0,
+            "focus_en": "3–5 step skinimalism, barrier repair serums, acne/glass-skin care & INCI checks",
+            "focus_zh": "精简 3–5 步高效护肤、水光屏障精华、祛痘修护与高透明成分配方",
+            "price_band": "$20 – $40",
+            "min_p": 15.0, "max_p": 40.0,
+            "sku_keywords": ("mucin", "snail", "glass", "balm", "serum", "niacinamide", "hydration", "blemish", "tint"),
             "behaviors_en": [
-                "Replaces 10-step routines with hydrating essence + targeted niacinamide/mucin serum + SPF",
-                "Discovers viral textures on TikTok / Rednote before verifying INCI lists",
-                "Favors budget-friendly drugstore heroes & refillable barrier basics",
+                "Replaces 10-step routines with hydrating essence + targeted serum + daily SPF",
+                "Discovers viral textures on TikTok / Rednote before verifying INCI safety lists",
+                "Favors high-value hero basics and measurable hydration or blemish relief",
             ],
             "behaviors_zh": [
-                "用“化妆水/肌底液 + 单一功效精华 + 防晒”替代传统繁琐 10 步叠涂",
-                "在 TikTok/小红书被质感种草后，习惯去查成分表安全度与专利浓度",
-                "偏好高性价比平价口碑爆品，对过度夸张抗老话术持怀疑态度",
+                "常用「精华水 + 单一功效精华 + 防晒」3 步替代繁琐多层叠涂",
+                "先在 TikTok/小红书被肤感种草，下单前习惯核查成分安全度与浓度",
+                "偏爱高性价比平价口碑爆品，对夸大概念持保留态度",
             ],
         },
         "mature": {
-            "focus_en": "Skin longevity, peptide/ceramide barrier creams, hormone-shift hydration & dermatologist testing",
-            "focus_zh": "围绕“肌肤长寿学”、高机能胜肽抗老面霜、熟龄屏障深润与皮肤学实测背书",
-            "price_band": "$42 – $195",
-            "min_p": 35.0, "max_p": 250.0,
+            "focus_en": "Pro-age firming peptide creams, dry/sensitive barrier replenishment & clinical proof",
+            "focus_zh": "紧致抗衰胜肽面霜、熟龄干敏屏障深层润养与温和实证配方",
+            "price_band": "$40 – $120+",
+            "min_p": 38.0, "max_p": 250.0,
+            "sku_keywords": ("peptide", "polypeptide", "firming", "drunk elephant", "leke", "retinol", "anti", "booster", "cream", "vitamin"),
             "behaviors_en": [
-                "Prioritizes pro-age firmness, anti-glycation peptides, and lipid replenishment",
-                "Higher basket value ($45–$190+) when clinical efficacy + low irritation are both shown",
-                "Relies on trusted department-store / derm-grade icons for daily morning & night routines",
+                "Prioritizes firmness, antioxidant protection, and gentle lipid replenishment over harsh peeling",
+                "Steady repeat buyer in the $40–$120+ tier once tolerability and clinical proof are shown",
+                "Values dermatologist-tested heritage and prestige formulations over viral fads",
             ],
             "behaviors_zh": [
-                "从单一“除皱”转向“抗氧化+抗糖+舒缓抗炎”协同维护熟龄肌健康寿命",
-                "只要温和耐受且有临床实证，愿为 ¥300–¥1,300+ 高端面霜/精华稳定复购",
-                "更看重皮肤科测试、经典大牌迭代版本与温和不刺激质感",
+                "抗衰诉求更注重「紧致 + 抗氧 + 维稳修护」协同起效，拒绝拔干与刺激",
+                "只要肤感温和且有皮肤学实证，愿在 $40–$120+ 中高端线长期稳定复购",
+                "看重皮肤科临床测试与经典大牌专业线背书，关注温和长效改善",
             ],
         },
         "male": {
-            "focus_en": "Oil-control foaming cleansers, weightless daily UV moisturizers & friction-free kits",
-            "focus_zh": "控油洁面泡沫、一瓶多效轻薄防晒保湿乳以及不油腻的精简套组",
-            "price_band": "$10 – $45",
-            "min_p": 8.0, "max_p": 48.0,
+            "focus_en": "Oil-control cleansers, lightweight UV moisturizers & zero-sticky daily kits",
+            "focus_zh": "控油洁面、一瓶多效轻薄防晒保湿乳及不粘腻的极简护理套装",
+            "price_band": "$15 – $38",
+            "min_p": 10.0, "max_p": 39.0,
+            "sku_keywords": ("spf", "sun", "aqua", "uv", "foam", "cleanser", "oil", "matte", "nivea", "men", "homme"),
             "behaviors_en": [
-                "Needs clear 2- or 3-step morning routines without sticky residue",
-                "High brand loyalty once a reliable cleanser and mattifying moisturizer work post-shave",
-                "Gen Z men actively add niacinamide/pore serums alongside daily SPF",
+                "Needs a fast 2–3 step routine that dries matte with zero tacky residue",
+                "High brand loyalty once a reliable cleanser and daily SPF work post-shave",
+                "Younger male shoppers increasingly pair pore-care serums with daily UV defense",
             ],
             "behaviors_zh": [
-                "刚需“2–3步快速搞定、涂完立刻哑光干爽不泛油”的简洁日常流程",
-                "极少频繁换牌子，一旦某款洁面或剃须后保湿用着顺手就会长期高频复购",
-                "Z 世代男性正快速加购控油缩毛孔精华与日常通勤防晒",
+                "刚需「洁面 + 保湿防晒」2–3 步快速搞定，涂后即刻哑光干爽不泛油",
+                "很少频繁换品牌，剃须后保湿或防晒一旦用顺手就会长期高频复购",
+                "年轻男性群体正逐步把日常防晒与控油收毛孔纳入固定护理习惯",
             ],
         },
     },
     "hair": {
         "genz": {
-            "focus_en": "Scalp exfoliation & hair gloss oils driven by 'skinification of hair' rituals",
-            "focus_zh": "以“头皮护肤化”为核心：微米净澈控油、高颅顶蓬松喷雾与香氛护发油",
-            "price_band": "$10 – $36",
-            "min_p": 6.0, "max_p": 38.0,
+            "focus_en": "Scalp pre-wash exfoliation, airy root volume & fragrant multi-use hair oils",
+            "focus_zh": "以「头皮护肤化」为核心：微米净澈控油、高颅顶蓬松与香氛护发油",
+            "price_band": "$18 – $32",
+            "min_p": 12.0, "max_p": 32.0,
+            "sku_keywords": ("oil", "gloss", "volume", "scalp", "mist", "curl", "honey", "fresh", "moist"),
             "behaviors_en": [
-                "Uses glycolic/salicylic scalp tonics to boost root lift and extend days between washes",
-                "Treats multi-use hair oils as both frizz tamer and signature fragrance layer",
-                "Experiment-heavy across viral hair masks and curl/gloss styling sprays",
+                "Treats oily scalp roots like facial T-zones with gentle exfoliating tonics",
+                "Chooses scented hair oils that double as shine enhancer and subtle body fragrance",
+                "Experiments actively with trending masks and lightweight root-lift sprays",
             ],
             "behaviors_zh": [
-                "习惯把水杨酸/果酸头皮精华当面部精华一样使用，追求控油高颅顶",
-                "热衷选购带高级蜂蜜/花果调的护发精油，兼顾顺滑光泽与体香氛围",
-                "乐于尝鲜社媒爆款发膜与免洗蓬松定型喷雾",
+                "用面部精华思路护理头皮，习惯用微酸洗护维持发根蓬松与高颅顶感",
+                "青睐自带愉悦香气的多效护发精油，兼顾抚平毛躁与发丝留香",
+                "乐于在平价高频复购区间尝鲜社媒爆款发膜与免洗护发喷雾",
             ],
         },
         "mature": {
-            "focus_en": "Hair density restoration, bond-building repair & gentle sulfate-free strengthening",
-            "focus_zh": "防脱充盈生发护理、漂染脆弱断发深度键合修护与温和低刺激洗护",
-            "price_band": "$26 – $95+",
-            "min_p": 24.0, "max_p": 600.0,
+            "focus_en": "Bond-building breakage repair, hair density support & gentle color-safe care",
+            "focus_zh": "深层键合修护断发、发量密度养护及无硫酸盐温和护色洗护",
+            "price_band": "$32 – $75+",
+            "min_p": 30.0, "max_p": 600.0,
+            "sku_keywords": ("repair", "bond", "olaplex", "treatment", "density", "nourriss", "sensitiv", "dermo", "serum"),
             "behaviors_en": [
-                "Seeks peptide, caffeine, or bond-repair systems for thinning or brittle age-changed hair",
-                "Invests heavily in salon-grade treatments (Olaplex) and low-heat styling tech (Dyson)",
-                "Avoids harsh sulfates that fade silver/colored hair and dry sensitive scalps",
+                "Seeks peptide, caffeine, or bond-repair treatments for thinning and brittle strands",
+                "Willing to invest in salon-grade repair systems and gentle heat-care routines",
+                "Avoids harsh sulfates that strip color-treated or delicate dry scalps",
             ],
             "behaviors_zh": [
-                "关注 30 岁及 50+ 阶段的发量密度保持，偏好多肽/咖啡因/键合防断发方案",
-                "愿意为沙龙级修护（如 Olaplex）和低温不伤发吹风造型工具支付高溢价",
-                "偏好无硫酸盐温和配方，保护染后/银灰发色并防止头皮干燥发痒",
+                "重视中长期发丝韧性与发量密度管理，偏好键合修护、多肽/咖啡因体系",
+                "愿为沙龙级修护单品（如 Olaplex）与低损伤护理支付更高预算",
+                "避开强刺激表活，优先选择呵护染后发色与偏干头皮的温和配方",
             ],
         },
         "male": {
-            "focus_en": "Anti-hairfall daily thickening shampoos, scalp comfort & clean matte styling",
-            "focus_zh": "防脱强韧日常洗发水、净屑舒缓头皮护理与哑光好清洗定型品",
-            "price_band": "$12 – $40",
-            "min_p": 8.0, "max_p": 42.0,
+            "focus_en": "Anti-hairfall daily wash, dandruff-relief scalp care & clean matte styling",
+            "focus_zh": "防脱强韧日常洗发、净屑舒缓头皮护理与易清洗哑光造型品",
+            "price_band": "$18 – $36",
+            "min_p": 14.0, "max_p": 38.0,
+            "sku_keywords": ("head&shoulders", "pellicule", "gras", "gel", "energy", "3 en 1", "men", "sport", "anti"),
             "behaviors_en": [
-                "Early hair-loss concern drives recurring purchase of caffeine/rosemary shampoos",
-                "Prioritizes wash-and-go thickening cleansers that leave zero waxy buildup",
-                "Combines daily scalp wash with quick-rinse styling paste or beard oil",
+                "Early thinning and oiliness drive steady repurchase of scalp-strengthening shampoos",
+                "Prefers wash-and-go formulas that rinse clean without waxy residue",
+                "Pairs anti-dandruff/thickening washes with light matte paste or grooming gel",
             ],
             "behaviors_zh": [
-                "30 岁前脱发焦虑推动对防脱固发洗发水与头皮精华的高频刚性复购",
-                "注重“洗护一步到位、不油腻不沾枕头、易冲净不残蜡”的高效体验",
-                "习惯连带选购须发护理油与清爽哑光发泥",
+                "对出油、头屑与发际线后移较敏感，是防脱去屑洗发水的稳定复购主力",
+                "注重洗感清爽、一冲即净、不起粘腻假滑的实用型日常洗护体验",
+                "常将多效洁面洗发沐浴露与哑光造型凝胶搭配下单",
             ],
         },
     },
     "color-cosmetics": {
         "genz": {
-            "focus_en": "Glazed peptide lip tints, liquid blushes, peel-off lip stains & playful eye looks",
-            "focus_zh": "水光胜肽唇蜜、液体膨膨腮红、撕拉染唇线及高性价比潮流眼妆单品",
-            "price_band": "$6 – $29",
-            "min_p": 4.0, "max_p": 32.0,
+            "focus_en": "Glazed peptide lip tints, liquid blushes & budget-friendly viral dupes",
+            "focus_zh": "水光唇釉唇蜜、液态膨膨腮红及高性价比潮流彩妆单品",
+            "price_band": "$2 – $18",
+            "min_p": 1.5, "max_p": 19.0,
+            "sku_keywords": ("lip", "tint", "gloss", "blush", "wet", "maybelline", "colour", "eyeshadow", "shine"),
             "behaviors_en": [
-                "Mixes drugstore viral dupes (e.l.f., ColourPop, Maybelline) with prestige hero tints (Rhode)",
-                "Buys cream/liquid cheek-and-lip hybrids for fast 5-minute 'clean girl' glow",
-                "Prefers multi-use tubes that clip to bags or fit pockets over bulky palettes",
+                "Mixes drugstore value heroes with hero peptide lip tints for quick daily looks",
+                "Prefers pocket-sized creamy lip-and-cheek sticks over bulky palettes",
+                "Chases fresh dewy finishes and viral shade drops from social creators",
             ],
             "behaviors_zh": [
-                "精明混搭平价宝藏替代品（如 e.l.f./美宝莲/ColourPop）与大热趋势单品（如 Rhode）",
-                "青睐 5 分钟快速拍开的液体腮红与唇颊两用，打造通透自然微光妆效",
-                "更偏爱小巧随身便携支装彩妆，甚于笨重传统大眼影盘",
+                "善于混搭平价口碑单品与趋势新品，5 分钟搞定日常通透清冷/元气妆",
+                "偏爱可随身携带、指腹即可拍匀的膏状/液体唇颊多用产品",
+                "对水光镜面唇效、氛围感眼影与当季限定色号响应极快",
             ],
         },
         "mature": {
-            "focus_en": "Serum foundations that won't crease, hydrating satin lipsticks & clean smudge-proof lashes",
-            "focus_zh": "不卡纹的养肤精华底妆、滋润缎光口红与温水好卸的防晕染睫毛膏",
-            "price_band": "$24 – $68",
-            "min_p": 20.0, "max_p": 90.0,
+            "focus_en": "Crease-free serum foundations, satin hydrating lipsticks & gentle mascara",
+            "focus_zh": "不卡纹的养肤精华底妆、滋润缎光口红与温水易卸防晕睫毛膏",
+            "price_band": "$20 – $60",
+            "min_p": 19.0, "max_p": 90.0,
+            "sku_keywords": ("foundation", "hauschka", "mineral", "satin", "serum", "palette", "bronze", "mistura", "pacifica"),
             "behaviors_en": [
-                "Avoids chalky matte powders that accentuate fine lines; buys luminous cream formulas",
-                "Sticks to classic flattering nude/rose satin lips (e.g., Pillow Talk) with peptide care",
-                "Requires ophthalmologist-tested mascaras that lift without flaking on sensitive eyes",
+                "Avoids heavy chalky powders that settle into fine lines; picks radiant cream bases",
+                "Favors flattering satin rose/nude lip shades infused with nourishing botanical oils",
+                "Prioritizes ophthalmologist-tested eye makeup that removes cleanly without rubbing",
             ],
             "behaviors_zh": [
-                "回避高粉感拔干定妆，重点选购带精华光泽感、不易积线卡粉的底妆与膏体彩妆",
-                "偏爱显气质、不挑皮的经典缎光干枯玫瑰/裸色调，并看重唇部抗干修护",
-                "对眼周温和性与零掉渣抗晕染极其挑剔",
+                "避开高粉感拔干底妆，重点选购轻薄服帖、带精华滋润光泽的底妆单品",
+                "钟爱提升气色、不挑肤色的缎光豆沙/裸粉唇色并兼顾唇纹护理",
+                "对眼周敏感度高，看重防晕染且温水即可轻松卸净的温和配方",
             ],
         },
         "male": {
-            "focus_en": "Zero-detect tinted moisturizers, natural brow control & colorless hydrating lip balms",
-            "focus_zh": "隐形素颜调色保湿、自然定型眉胶以及无色润泽护唇膏",
-            "price_band": "$6 – $30",
-            "min_p": 4.0, "max_p": 32.0,
+            "focus_en": "Undetectable tone-up moisturizers, natural brow gels & matte lip balms",
+            "focus_zh": "零妆感隐形素颜调色、自然定型眉胶与哑光润唇单品",
+            "price_band": "$5 – $28",
+            "min_p": 3.0, "max_p": 32.0,
+            "sku_keywords": ("matte", "conceal", "brow", "balm", "primer", "pencil", "sharpener", "translucent", "natural"),
             "behaviors_en": [
-                "Adopts undetectable blurring primers, matte pore balms, and sheer tone-up creams",
-                "Strongly avoids visible shimmer or heavy pigment; looks for 'second-skin' neutral tubes",
-                "Lip balms and under-eye concealers are the top entry points for male cosmetics",
+                "Wants undetectable pore blurring and under-eye brightening without visible makeup",
+                "Avoids shimmer or bright packaging; looks for matte minimalist neutral tubes",
+                "Starts with colorless lip care, concealer sticks, and translucent blotting powders",
             ],
             "behaviors_zh": [
-                "核心需求是“别人看不出化妆，但毛孔均匀、黑眼圈淡化、气色更精神”",
-                "坚决避开闪粉和粉色系少女外壳，倾向中性极简包装",
-                "从无色护唇膏、遮瑕棒与隐形素颜霜开始逐步扩充至底妆单品",
+                "核心要求是「自然提气色、毛孔均匀、完全看不出化了妆」的素颜修饰效果",
+                "坚决避开珠光亮片与花哨外壳，首选极简中性或全黑磨砂管身设计",
+                "通常以无色哑光润唇膏、黑眼圈遮瑕与透明吸油散粉作为入门组合",
             ],
         },
     },
     "fragrance": {
         "genz": {
-            "focus_en": "Mood-scent wardrobes, cozy gourmand mists (pistachio/vanilla) & travel discovery layers",
-            "focus_zh": "多支场景化情绪“香水衣橱”、开心果/香草奶甜美食调与便携香氛叠涂",
-            "price_band": "$18 – $68",
-            "min_p": 12.0, "max_p": 75.0,
+            "focus_en": "Mood-scent wardrobes, cozy gourmand mists & hair-and-body fragrance layers",
+            "focus_zh": "按心情轮换的「香水衣橱」、奶甜美食调香氛及发丝身体叠喷喷雾",
+            "price_band": "$35 – $65",
+            "min_p": 18.0, "max_p": 65.0,
+            "sku_keywords": ("mist", "gourmand", "hair", "body", "sol", "gisou", "vanilla", "honey", "breeze"),
             "behaviors_en": [
-                "Builds a 5–10 scent rotation across body mists, hair oils, and rollerballs by mood",
-                "Flocks to viral gourmand sweetness and crisp skin musks over classic florals",
-                "Buys discovery kits & travel sprays before committing to $100+ bottles",
+                "Rotates several body mists, hair oils, and travel sprays to match daily moods",
+                "Gravitates toward warm pistachio, vanilla, fruity tea, and cozy skin-musk notes",
+                "Prefers approachable $35–$65 layering formats over blind-buying $150+ flacons",
             ],
             "behaviors_zh": [
-                "习惯备好 5–10 支不同香调的便携装、身体喷雾和发香油按每天心情换着喷",
-                "对温暖开心果焦糖、茶香、牛奶或贴肤麝香等美食/个性香调格外买单",
-                "习惯先入小容量滚珠或试香盒，不轻信大瓶盲买",
+                "喜欢准备多款不同氛围的身体香雾与发香油，按通勤/约会/宅家心情切换",
+                "偏爱暖甜美食调（开心果/香草/蜂蜜茶韵）与清爽体香感小众气息",
+                "更倾向 $35–$65 易入手的香雾与随行装，谨慎评估高单价正装盲买风险",
             ],
         },
         "mature": {
-            "focus_en": "Refined signature extraits, understated floral-woody elegance & alcohol-gentle hair mists",
-            "focus_zh": "高浓度精致沙龙正装、经典高级花木香调以及温和优雅的发丝沙龙香雾",
-            "price_band": "$65 – $185",
-            "min_p": 55.0, "max_p": 250.0,
+            "focus_en": "Refined heritage extraits, classic floral-woody balance & luxury hair perfumes",
+            "focus_zh": "高浓度精致沙龙正装、经典高级花木调与优雅发丝沙龙香雾",
+            "price_band": "$70 – $150",
+            "min_p": 68.0, "max_p": 250.0,
+            "sku_keywords": ("chanel", "no. 5", "extrait", "parfum", "lattafa", "floral", "amber", "luxury"),
             "behaviors_en": [
-                "Values perfumery craftsmanship, long-lasting balanced dry-downs, and iconic heritage houses",
-                "Experiments cautiously with luxury hair-perfume versions of signature classics (Chanel, Gisou)",
-                "Prefers nuanced botanical amber/floral blends over syrupy teenage mists",
+                "Values layered olfactory craftsmanship, smooth dry-down, and iconic fragrance houses",
+                "Collects hair-perfume and body-cream extensions of signature classic scents",
+                "Prefers poised floral, amber, and sandalwood accords over syrupy mists",
             ],
             "behaviors_zh": [
-                "看重前中后调层次质感与高级留香表现，忠诚于精品沙龙香或经典高定香氛线",
-                "乐于入手大牌旗舰香水延伸出的发香雾与香氛身体霜等精致仪容品",
-                "拒绝甜腻廉价果味喷雾，偏爱优雅花木脂香或沉稳茶韵",
+                "重视前中后调过渡层次与优雅耐闻的尾调，忠诚于高定大牌或沙龙香屋",
+                "青睐旗舰经典香水衍生的发香雾与香氛身体护理，减少对秀发与衣物负担",
+                "偏好质感花木调、檀香或龙涎香韵，拒绝过于甜腻的廉价果香感",
             ],
         },
         "male": {
-            "focus_en": "Crisp citrus-woody EDPs, long-lasting workday confidence & clean unisex skin scents",
-            "focus_zh": "干净利落柑橘木质香水、全日通勤高留香表现与无性别极简包装",
-            "price_band": "$35 – $135",
-            "min_p": 28.0, "max_p": 160.0,
+            "focus_en": "Crisp citrus-woody EDTs, all-day commuter projection & clean glass bottles",
+            "focus_zh": "干练柑橘木质调男香、全日通勤留香表现与简约无性别瓶身",
+            "price_band": "$50 – $95",
+            "min_p": 45.0, "max_p": 110.0,
+            "sku_keywords": ("homme", "bottled", "boss", "issey", "cedre", "men", "hoggar", "wood", "aqua"),
             "behaviors_en": [
-                "Fragrance is often the #1 gateway SKU bringing men into full grooming routines",
-                "Prefers woody, aromatic bergamot, vetiver, and clean unisex glass bottles",
-                "Expects crisp all-day longevity from 2 sprays with zero sweet cloyingness",
+                "Fragrance is frequently the #1 entry category bringing men into regular self-care",
+                "Favors crisp bergamot, cedarwood, vetiver, and clean masculine/unisex silhouettes",
+                "Expects reliable workday longevity from two sprays without cloying sweetness",
             ],
             "behaviors_zh": [
-                "香水往往是男性从“不护肤”迈向“完整美妆消费”的第一款入门单品",
-                "偏爱木质、柑橘香柠檬、岩兰草等干净干练的无性别简约玻璃瓶",
-                "看重“早上一喷撑满全天通勤、绝不甜腻发齁”的实用表现",
+                "香水常是男性消费者建立系统日常理容习惯的第一款高频入手单品",
+                "偏爱佛手柑、雪松、岩兰草等干净稳重的木质柑橘或冷冽水生调",
+                "讲究实用效率——早间两喷撑足全日通勤不刺鼻，极简质感玻璃瓶加分",
             ],
         },
     },
     "body": {
         "genz": {
-            "focus_en": "Scent-layered firming body creams, AHA smooth washes & aesthetic bath rituals",
-            "focus_zh": "同款高级留香体乳、身体果酸去鸡皮沐浴露与沉浸式居家沐浴仪式",
-            "price_band": "$10 – $48",
-            "min_p": 6.0, "max_p": 52.0,
+            "focus_en": "Perfumed firming body creams, AHA smooth washes & cozy home-spa rituals",
+            "focus_zh": "自带高级伪体香的润肤乳、果酸净肤沐浴露与沉浸式居家沐浴仪式",
+            "price_band": "$18 – $29",
+            "min_p": 14.0, "max_p": 29.0,
+            "sku_keywords": ("aloe", "douceur", "hydrat", "cream", "glow", "scrub", "vanilla", "soft", "oil"),
             "behaviors_en": [
-                "Applies facial actives (salicylic/niacinamide/glycolic) to arms, shoulders, and legs",
-                "Chases cult scented body creams (Sol de Janeiro) that double as fragrance wear",
-                "Shares 'everything shower' multi-step scrub + wash + oil layering routines on social",
+                "Applies facial actives (niacinamide/AHA) below the neck for smooth glowing skin",
+                "Uses scented body washes & lotions as a subtle fragrance base layer",
+                "Shares multi-step scrub + body wash + lotion home-spa routines online",
             ],
             "behaviors_zh": [
-                "把面部酸类与烟酰胺积极用在手肘、膝盖与肩背痘印平滑护理",
-                "热衷选购自带热门美食/木质大牌级香味的紧致润肤霜来替日常香水打底",
-                "喜欢在社媒跟练“精致洗护日”磨砂+沐浴油+精华乳叠加仪式",
+                "把烟酰胺、果酸等面部护肤思路延伸到手臂与腿部，改善暗沉与粗糙",
+                "偏爱留香持久、吸收不粘腻的香氛沐浴与身体乳搭配，省去额外喷香水",
+                "喜欢在社交平台跟练「精致居家沐浴日」磨砂、沐浴油与体乳叠加护理",
             ],
         },
         "mature": {
-            "focus_en": "Lipid-rich eczema/barrier relief, fast-absorbing peptide firming & gentle shower oils",
-            "focus_zh": "针对干燥起皮的修护级高脂质体霜、颈胸紧致精华及温和沐浴护理油",
-            "price_band": "$18 – $65",
-            "min_p": 15.0, "max_p": 85.0,
+            "focus_en": "Barrier-soothing sensitive body washes, lipid creams & fast-absorbing neck/hand care",
+            "focus_zh": "温和舒缓敏感肌沐浴、高脂修护体霜及颈手部抗皱滋养护理",
+            "price_band": "$24 – $45",
+            "min_p": 24.0, "max_p": 85.0,
+            "sku_keywords": ("sensitive", "nivea", "waterlily", "oil", "ceramide", "repair", "cream", "firming"),
             "behaviors_en": [
-                "Focuses on ceramide/shea barrier repair for thinner mature limb & hand skin",
-                "Favors fragrance-free or soft spa-botanical emulsions that soothe tight winter itch",
-                "Extends retinol/peptide age care downward to neck, décolleté, and hands",
+                "Targets dry winter itch and moisture loss with ceramide-rich gentle washes",
+                "Favors soothing low-irritation formulas that absorb smoothly before sleepwear",
+                "Extends peptide & moisturizing age-care routines to neck, chest, and hands",
             ],
             "behaviors_zh": [
-                "秋冬季节小腿与手背易因皮脂减少出现干痒起屑，重视神经酰胺与高脂修护",
-                "偏好无刺激香精或舒缓植物疗愈精油，强调轻薄不粘被子睡衣",
-                "将多肽、胜肽视黄醇抗老重点向下延展至颈部、前胸与手部抗初老",
+                "换季易出现干痒起屑，偏好低敏舒缓沐浴露与含脂质修护成分的滋润霜",
+                "要求涂抹后迅速渗透不沾睡衣被褥，同时满足整夜深层保湿",
+                "注重将多肽、紧致抗初老护理延伸至颈部、前胸与手部细节部位",
             ],
         },
         "male": {
-            "focus_en": "Long-lasting non-irritating deodorants, crisp cooling body washes & fast dry-touch lotions",
-            "focus_zh": "48小时无刺激净味止汗露、清爽去汗味沐浴凝胶与不粘衣快速保湿乳",
-            "price_band": "$6 – $28",
-            "min_p": 4.0, "max_p": 32.0,
+            "focus_en": "Long-lasting crisp body washes, multi-in-1 gym cleansers & quick-dry deodorants",
+            "focus_zh": "清爽净味运动沐浴露、高效多合一洁肤单品与干爽型无痕护理",
+            "price_band": "$16 – $35",
+            "min_p": 10.0, "max_p": 36.0,
+            "sku_keywords": ("men", "sport", "axe", "black", "alaska", "sanex", "5 en 1", "6-in-1", "active", "fresh"),
             "behaviors_en": [
-                "Top focus on reliable sweat/odor protection without aluminum or white shirt marks",
-                "Buys mint/eucalyptus cooling washes & non-greasy daily hand/body moisture",
-                "Low patience for sticky oils — picks gel textures that vanish within seconds",
+                "Strong focus on post-workout odor control and instant cooling freshness",
+                "Repurchases convenient 3-in-1 or 6-in-1 body-hair-face washes for gym & travel",
+                "Zero tolerance for heavy grease — wants gel textures that rinse completely clean",
             ],
             "behaviors_zh": [
-                "核心刚需是高强度运动与通勤下持久净味、腋下无泛红且不给黑T恤留白印",
-                "青睐薄荷、尤加利等瞬间清爽畅快型的沐浴露及无粘腻护手润体乳",
-                "对油腻感零容忍，只复购 20 秒内速干型轻盈凝露质地",
+                "高频刚需运动与通勤后的持久净味、清爽降温肤感以及腋下舒适无刺激",
+                "偏爱高效率的「洗发/洁面/沐浴多合一」经典大瓶装，健身出差更省心",
+                "讨厌假滑与厚重油感，倾向一冲即净的清爽啫喱与快干轻薄质地",
             ],
         },
     },
 }
 
 _PERSONA_LABELS = {
-    "genz": ("Gen Z + Gen Alpha", "Z 世代与 Alpha 世代"),
-    "mature": ("Mature 50+", "熟龄群体 50+"),
-    "male": ("Men's Grooming", "男性理容消费群"),
+    "genz": ("Gen Z & Young Adults", "Z 世代与年轻消费群"),
+    "mature": ("Mature 45+", "熟龄抗衰群体（45+）"),
+    "male": ("Men's Grooming", "男士日常理容群"),
 }
 
 
@@ -665,43 +699,59 @@ def category_pain_points(category: str, insights: dict, trends: list[dict], prod
     return enriched
 
 
+def _score_persona_sku(product: dict, pb: dict) -> float:
+    """Rank SKUs by price-band fit + persona keyword relevance + rating."""
+    usd = _parse_usd(product)
+    min_p = float(pb.get("min_p", 0))
+    max_p = float(pb.get("max_p", 999))
+    mid_p = (min_p + min(max_p, min_p + 60.0)) / 2.0
+    in_band = min_p <= usd <= max_p
+    price_pts = 100.0 if in_band else max(-80.0, -abs(usd - mid_p) * 2.5)
+    blob = " ".join([
+        str(product.get("brand") or ""),
+        str(product.get("name") or ""),
+        " ".join(product.get("highlights") or []),
+    ]).lower()
+    kw_pts = sum(22.0 for kw in pb.get("sku_keywords", ()) if kw in blob)
+    rating_pts = float(product.get("rating") or 4.5) * 4.0
+    rank_tie = -0.05 * float(product.get("rank") or 50)
+    return price_pts + kw_pts + rating_pts + rank_tie
+
+
 def category_personas(category: str, personas_payload: dict, affinity: dict, products_list: list[dict]) -> list[dict]:
-    """Return 3 personas deeply tailored to `category`, paired with matching SKUs."""
+    """Return 3 personas deeply tailored to `category`, paired with distinct matching SKUs."""
     cat = category if category in workspace.GROUPS else "skincare"
     playbooks = PERSONA_PLAYBOOKS.get(cat, PERSONA_PLAYBOOKS["skincare"])
     members = set(workspace.category_members(cat) or ())
     cat_prods = [p for p in (products_list or []) if p.get("category") in members]
 
+    used_keys: set[tuple] = set()
     cards = []
     for base in personas_payload.get("personas", []):
         pid = base.get("id")
         pb = playbooks.get(pid) or {}
         score = affinity.get(pid, 3)
-        min_p = float(pb.get("min_p", 0))
-        max_p = float(pb.get("max_p", 999))
-        band_hits = [
-            pr for pr in cat_prods
-            if min_p <= _parse_usd(pr) <= max_p
-        ]
-        if not band_hits:
-            band_hits = cat_prods
-        # Spread samples slightly across cohorts so each card features distinct representative SKUs
-        offset = 0 if pid == "genz" else (1 if pid == "mature" else 2)
+
+        ranked = sorted(cat_prods, key=lambda pr: -_score_persona_sku(pr, pb))
         picks = []
         seen_names = set()
-        ordered = band_hits[offset:] + band_hits[:offset]
-        for pr in ordered:
-            key = (pr.get("brand"), pr.get("name"))
-            if key in seen_names:
-                continue
-            seen_names.add(key)
-            picks.append({
-                "brand": pr.get("brand", ""),
-                "name": pr.get("name", ""),
-                "price": pr.get("price", ""),
-                "rating": pr.get("rating", 4.5),
-                "slug": _sku_slug(pr),
-            })
+        for allow_reuse in (False, True):
+            for pr in ranked:
+                key = (pr.get("brand"), pr.get("name"))
+                if key in seen_names or (not allow_reuse and key in used_keys):
+                    continue
+                seen_names.add(key)
+                used_keys.add(key)
+                picks.append({
+                    "brand": pr.get("brand", ""),
+                    "name": pr.get("name", ""),
+                    "display_name": _clean_sku_name(pr.get("brand", ""), pr.get("name", "")),
+                    "price": pr.get("price", ""),
+                    "rating": pr.get("rating", 4.5),
+                    "slug": _sku_slug(pr),
+                })
+                if len(picks) >= 3:
+                    break
             if len(picks) >= 3:
                 break
 
@@ -765,7 +815,7 @@ def analyze_product(product: dict, insights: dict) -> dict:
             "label_zh": pain.get("label_zh") or pain["label"],
             "hits": raw_hits,
             "reason_en": f"Matched formula/listing signals ({kw_note})" if raw_hits else f"Core {cat_group} category demand driver",
-            "reason_zh": f"配方与卖点命中（{kw_note}）" if raw_hits else f"对应{cat_group}品类核心消费顾虑",
+            "reason_zh": f"配方与卖点命中（{kw_note}）" if raw_hits else f"对应{_GROUP_ZH.get(cat_group, '美妆')}品类核心消费痛点",
         })
 
     usd = _parse_usd(product)

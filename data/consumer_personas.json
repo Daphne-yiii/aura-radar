@@ -14,10 +14,10 @@
   "personas": [
     {
       "id": "genz",
-      "tag_zh": "Digital natives · TikTok-first",
-      "tag_en": "Gen Z + Gen Alpha",
-      "label": "Younger generation",
-      "age_range": "Gen Z 14-29 · Gen Alpha 1-15",
+      "tag_zh": "社媒原住民 · 成分尝鲜",
+      "tag_en": "Gen Z · Social-First",
+      "label": "Gen Z & Young Adults",
+      "age_range": "15–28 Core · Early-Adopter Teens 10–14",
       "headline_stat": { "value": "51%", "label": "Gen Alpha beauty & skincare penetration" },
       "definition": "The first beauty-consumer cohort raised entirely inside TikTok / Rednote / Instagram Reels. Gen Z drives 'skinimalism', the ingredient-savvy mindset, and 'fragrance as personality'; Gen Alpha starts full routines at 8-10, as the Sephora Kids phenomenon sweeps North America and APAC.",
       "behaviors": [
@@ -41,10 +41,10 @@
     },
     {
       "id": "mature",
-      "tag_zh": "Pro-age · Skin Longevity",
-      "tag_en": "Mature 50+",
-      "label": "Mature 50+",
-      "age_range": "50+ · with a 40+ perimenopausal sub-segment",
+      "tag_zh": "熟龄奢护 · 实证功效",
+      "tag_en": "Pro-Age · Clinical Barrier",
+      "label": "Mature 45+",
+      "age_range": "45–65+ Core · Dry & Sensitive Recovery",
       "headline_stat": { "value": "$1.5B", "label": "Menopause skincare 2026 market size" },
       "definition": "Late boomers and the tail of Gen X. Navigating perimenopausal and menopausal hormonal shifts, they have spun up menopause skincare as its own category. The narrative moves from 'anti-ageing' to 'skin longevity', favouring derm-cosmetics and peptide/biotech actives.",
       "behaviors": [
@@ -68,10 +68,10 @@
     },
     {
       "id": "male",
-      "tag_zh": "Mainstreaming · Simplified",
-      "tag_en": "Men's Grooming",
-      "label": "Men",
-      "age_range": "All ages · Gen Z men growing fastest",
+      "tag_zh": "高复购 · 极简实用",
+      "tag_en": "Men's Routine · High Loyalty",
+      "label": "Men's Grooming",
+      "age_range": "18–45 Core · Gen Z Men Growing Fastest",
       "headline_stat": { "value": "$67.8B", "label": "Global men's grooming 2026 market size" },
       "definition": "Gen Z men are the inflection point, moving from one-off purchases to a full routine (cleanser + serum + moisturiser + SPF + fragrance). Tier 1/2 Chinese cities lead a ¥21.3B market (2025). Fragrance is often the entry ticket that expands into skincare.",
       "behaviors": [
