@@ -213,7 +213,7 @@ function renderBrief(digest) {
     <div class="stat"><div class="n">${digest.top_category ? catLabel(digest.top_category) : "—"}</div><div class="l">${esc(T("trends.stat_hottest", "Hottest category"))}</div></div>`;
 
   $("headlineList").innerHTML = digest.headline_trends.filter((t) => t.product_image).map((t, i) => `
-    <a class="headline-item" href="${esc(t.url)}">
+    <a class="headline-item" href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">
       <div class="h-rank">${String(i + 1).padStart(2, "0")}</div>
       <img class="h-thumb" src="${proxyImg(t.product_image)}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'h-thumb ph ph-broken',textContent:'img unavailable'}))">
       <div class="h-body">
@@ -233,7 +233,7 @@ function renderRegions(digest) {
     const b = digest.regions[r];
     const tops = (b.top_trends || []).slice(0, 2).map((t) =>
       `<div class="r-top">
-         <a href="${esc(t.url)}">${esc(t.title)}</a>
+         <a href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">${esc(t.title)}</a>
          <span class="src">${esc(t.source)} · heat ${t.heat}</span>
        </div>`).join("");
     const kws = (b.keywords || []).slice(0, 4).map((k) => `<span class="kw">${esc(k)}</span>`).join("");
@@ -316,12 +316,12 @@ function renderTrends(trends) {
           <span class="src">${esc(t.source)}</span>
           <span class="date">${fmtDate(t.published)}</span>
         </div>
-        <div class="t-title"><a data-history-trend="${esc(t.id)}" href="${esc(t.url)}">${esc(t.title)}</a></div>
+        <div class="t-title"><a data-history-trend="${esc(t.id)}" href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">${esc(t.title)}</a></div>
         <div class="t-summary">${esc(t.summary)}</div>
         ${evidence}
         <div class="t-tags">${cats}${regs}</div>
         <div class="t-evidence-actions">
-          <a class="t-link" href="${esc(t.url)}">${esc(T("trends.view_source", "View source ↗"))}</a>
+          <a class="t-link" href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">${esc(T("trends.view_source", "View source ↗"))}</a>
           <button class="evidence-button" type="button" data-evidence-trend="${esc(t.id)}">${esc(T("trends.view_evidence", "View Evidence"))}</button>
           <button class="favorite-toggle" type="button" data-favorite-trend="${esc(t.id)}"
             aria-pressed="${savedState.favorites.some((item) => item.id === t.id)}">
@@ -360,7 +360,7 @@ function renderProductDetail(product, data) {
   const idxPct = Math.min(product.index, 100);
   const hl = (product.highlights || []).map((h) => `<span>${esc(h)}</span>`).join("");
   const rets = (product.retailer_links || []).map((r) =>
-    `<a class="q-ret" href="${esc(r.url)}">${esc(r.label)} ↗</a>`).join("");
+    `<a class="q-ret" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.label)} ↗</a>`).join("");
 
   panel.hidden = false;
   panel.innerHTML = `
@@ -442,7 +442,7 @@ function renderProductDetail(product, data) {
         </div>` : ""}
 
         <div class="detail-block">
-          <span class="detail-subhead">${esc(T("detail.retailers", "Check Retail Listings (Same-Tab · Press Back to Return)"))}</span>
+          <span class="detail-subhead">${esc(T("detail.retailers", "Check Retail Listings (Opens in New Tab)"))}</span>
           <div class="q-ret-row">${rets}</div>
         </div>
 
@@ -450,7 +450,7 @@ function renderProductDetail(product, data) {
           <button class="favorite-toggle" type="button" data-favorite-product="${esc(prodId)}" aria-pressed="${isSaved}">
             ${esc(isSaved ? T("trends.saved", "Saved") : T("retail.save_product", "Save Product"))}
           </button>
-          <a class="nav-pill-link is-primary" href="/competitive-tool?category=${encodeURIComponent(state.category)}">${esc(T("detail.compare_map", "Compare in Competitive Map →"))}</a>
+          <a class="nav-pill-link is-primary" href="/competitive-tool?category=${encodeURIComponent(state.category)}" target="_blank" rel="noopener noreferrer">${esc(T("detail.compare_map", "Compare in Competitive Map →"))}</a>
         </div>
       </div>
     </div>`;
@@ -524,7 +524,7 @@ function renderQuarterly(data) {
     });
     const isSaved = savedState.favorites.some((item) => item.id === prodId);
     const rets = p.retailer_links.map((r) =>
-      `<a class="q-ret" href="${esc(r.url)}">${esc(r.label)} ↗</a>`).join("");
+      `<a class="q-ret" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.label)} ↗</a>`).join("");
     const hl = (p.highlights || []).slice(0, 4).map((h) => `<span>${esc(h)}</span>`).join("");
     const mom = p.momentum >= 0 ? `▲ ${p.momentum}%` : `▼ ${Math.abs(p.momentum)}%`;
     const ratingPct = Math.round((p.rating / 5) * 100);
@@ -687,7 +687,7 @@ async function loadHeroSpotlight() {
         const slug = skuSlug(p);
         const detailHref = `/research/products?category=${encodeURIComponent(state.category)}&quarter=${encodeURIComponent(boardData.quarter || "")}&sku=${encodeURIComponent(slug)}`;
         return `
-        <a class="hero-prod-card${idx === 0 ? " is-selected" : ""}" href="${detailHref}" data-hero-sku="${idx}">
+        <a class="hero-prod-card${idx === 0 ? " is-selected" : ""}" href="${detailHref}" target="_blank" rel="noopener noreferrer" data-hero-sku="${idx}">
           <span class="hero-prod-rank">#${p.rank}</span>
           <div class="hero-prod-thumb"><img src="${esc(productImgUrl(p.image, boardData.image_base || "/static/img/"))}" alt="${esc(p.brand + " " + p.name)}" onerror="this.hidden=true"></div>
           <div class="hero-prod-meta">
@@ -699,7 +699,7 @@ async function loadHeroSpotlight() {
       }).join("");
     } else {
       shelf.innerHTML = trends.slice(0, 3).map((t) => `
-        <a class="hero-prod-card" href="/research/trends?category=${encodeURIComponent(state.category)}">
+        <a class="hero-prod-card" href="/research/trends?category=${encodeURIComponent(state.category)}" target="_blank" rel="noopener noreferrer">
           <span class="hero-prod-rank">${t.heat}</span>
           <div class="hero-prod-thumb"><img src="${proxyImg(t.evidence.product_image)}" alt=""></div>
           <div class="hero-prod-meta">
@@ -722,7 +722,7 @@ async function loadHeroSpotlight() {
     }
     const topKws = [...freq.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k]) => k);
     kwBox.innerHTML = topKws.map((kw) =>
-      `<a class="hero-kw-chip" href="/research/trends?category=${encodeURIComponent(state.category)}&q=${encodeURIComponent(kw)}"># ${esc(kw)}</a>`).join("");
+      `<a class="hero-kw-chip" href="/research/trends?category=${encodeURIComponent(state.category)}&q=${encodeURIComponent(kw)}" target="_blank" rel="noopener noreferrer"># ${esc(kw)}</a>`).join("");
   }
 
   renderSpotlightCard();
@@ -781,6 +781,8 @@ function evidenceLink(parent, label, url) {
   if (url && /^https?:\/\//i.test(url)) {
     const link = document.createElement("a");
     link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
     link.textContent = "Open source ↗";
     detail.append(link);
   } else {
@@ -930,6 +932,10 @@ function renderSavedItems(view = document.querySelector('[data-saved-tab][aria-s
     const details = document.createElement("div");
     const link = document.createElement("a");
     link.href = item.url || "#";
+    if (item.url) {
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+    }
     link.textContent = item.title || "Untitled trend";
     details.append(link);
     const meta = document.createElement("small");

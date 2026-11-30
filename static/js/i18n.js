@@ -271,7 +271,7 @@
     "detail.live_score": "实时综合分",
     "detail.satisfaction": "满意度",
     "detail.highlights": "产品简介与核心卖点",
-    "detail.retailers": "查看零售渠道（同页打开 · 按返回可回此页）",
+    "detail.retailers": "查看零售渠道（新标签页打开，保留当前工作区）",
     "detail.compare_map": "去竞品定位图对比 →",
     "detail.intel_heading": "适配人群与击中痛点分析",
     "detail.solved_pains": "击中痛点",

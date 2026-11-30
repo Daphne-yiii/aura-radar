@@ -132,6 +132,8 @@ function renderResult(payload) {
     if (item.url) {
       const link = node("a", item.label);
       link.href = item.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
       line.append(link);
     } else {
       line.append(item.label);

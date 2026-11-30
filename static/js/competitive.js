@@ -191,6 +191,8 @@ function setDetail(product) {
   for (const retailer of product.retailer_links || []) {
     const link = textNode("a", T("comp.search_retailer", "Search {label} ↗", { label: retailer.label }));
     link.href = retailer.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
     retailers.append(link);
   }
   if (retailers.childElementCount) body.append(retailers);

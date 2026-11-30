@@ -27,7 +27,7 @@
         <dt data-i18n="pain.sample">Sample size</dt><dd>{{ source.sample_size or 'Not available in the current dataset' }}</dd>
         <dt data-i18n="pain.date">Publication date</dt><dd>{{ source.published_at or 'Exact date not verified' }}</dd>
         <dt data-i18n="pain.link">Source link</dt>
-        <dd><a href="{{ source.url }}">{{ source.link_type }} &#8599;</a></dd>
+        <dd><a href="{{ source.url }}" target="_blank" rel="noopener noreferrer">{{ source.link_type }} &#8599;</a></dd>
       </dl>
       {% else %}
       <dl class="pain-source">
@@ -40,7 +40,7 @@
       <ul class="pain-live-list">
         {% for tr in p.matched_trends %}
         <li>
-          <a href="{{ tr.url }}">{{ tr.title }} &#8599;</a>
+          <a href="{{ tr.url }}" target="_blank" rel="noopener noreferrer">{{ tr.title }} &#8599;</a>
           <span>{{ tr.source }} · 🔥 {{ tr.heat }}</span>
         </li>
         {% endfor %}
@@ -51,7 +51,7 @@
       <h4 data-zh="在售对应解决产品（点击查看单品详情）">In-Market SKUs Addressing This Concern</h4>
       <div class="pain-sku-pills">
         {% for pr in p.matched_products %}
-        <a class="persona-sku-link" href="{{ url_for('index', section='products', category=category, sku=pr.slug) }}">
+        <a class="persona-sku-link" href="{{ url_for('index', section='products', category=category, sku=pr.slug) }}" target="_blank" rel="noopener noreferrer">
           <strong>{{ pr.brand }}</strong> · {{ pr.name }} <em>{{ pr.price }} · ★{{ pr.rating }}</em>
         </a>
         {% endfor %}
