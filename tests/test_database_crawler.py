@@ -258,6 +258,75 @@ class DatabaseAndQuarterCrawlerTest(unittest.TestCase):
         frag_html = client.get("/research/pain-points?category=fragrance").get_data(as_text=True)
         self.assertIn("data-pain-dialog=", frag_html)
 
+    def test_opportunity_lab_dual_providers_and_smart_preview(self):
+        import json
+        from unittest.mock import Mock
+        from app import app
+        client = app.test_client()
+        page_html = client.get("/opportunity-lab?category=fragrance").get_data(as_text=True)
+        self.assertIn("DeepSeek API", page_html)
+        self.assertIn("OpenAI API", page_html)
+        self.assertIn("id=\"generate-deepseek\"", page_html)
+        self.assertIn("id=\"generate-openai\"", page_html)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            opp_db = Path(tmp) / "opp.sqlite3"
+            with patch.dict("os.environ", {"AURA_OPPORTUNITY_DB": str(opp_db)}, clear=False):
+                # Initialize workspace cookie
+                client.get("/opportunity-lab?category=skincare")
+                prof_res = client.get("/api/opportunity/profile?category=skincare&currency=USD")
+                self.assertEqual(prof_res.status_code, 200)
+                prof_json = prof_res.get_json()
+                self.assertIn("deepseek", prof_json["ai_providers"])
+                self.assertIn("openai", prof_json["ai_providers"])
+                self.assertTrue(prof_json["competitors"])
+
+                # Save a brief and run smart local preview in ZH
+                put_res = client.put("/api/opportunity/profile", json={
+                    "name": "CalmCell",
+                    "audience": "敏感泛红肌",
+                    "brief": "温和神经酰胺屏障修护精华",
+                    "category": "skincare",
+                    "currency": "USD",
+                    "price": 36,
+                    "rating": 4.7,
+                })
+                self.assertEqual(put_res.status_code, 200)
+                prev_res = client.post("/api/opportunity/generate", json={
+                    "mode": "needs", "preview": True, "lang": "zh",
+                })
+                self.assertEqual(prev_res.status_code, 200)
+                prev_json = prev_res.get_json()
+                self.assertIn("CalmCell", prev_json["result"]["title"])
+                self.assertIn("$36", prev_json["result"]["opportunity"])
+
+                # Mock DeepSeek Chat Completions response
+                mock_resp = Mock()
+                mock_resp.raise_for_status = lambda: None
+                mock_resp.json.return_value = {
+                    "choices": [{"message": {"content": json.dumps({
+                        "title": "DeepSeek 屏障精华切入",
+                        "opportunity": "切入敏感肌温和修护细分",
+                        "validation": "5人盲测",
+                        "limitation": "需临床耐受验证",
+                        "evidence_ids": [prev_json["evidence"][0]["id"]],
+                    })}}]
+                }
+                with patch("backend.opportunity.requests.post", return_value=mock_resp) as post_mock:
+                    ds_res = client.post("/api/opportunity/generate", json={
+                        "mode": "needs",
+                        "preview": False,
+                        "provider": "deepseek",
+                        "base_url": "https://relay.example.com/v1",
+                        "api_key": "sk-test-deepseek-123456",
+                        "model": "deepseek-ai/DeepSeek-V3",
+                        "wire_api": "chat_completions",
+                        "lang": "zh",
+                    })
+                self.assertEqual(ds_res.status_code, 200)
+                self.assertEqual(ds_res.get_json()["engine"], "deepseek")
+                self.assertEqual(post_mock.call_args[0][0], "https://relay.example.com/v1/chat/completions")
+
 
 if __name__ == "__main__":
     unittest.main()

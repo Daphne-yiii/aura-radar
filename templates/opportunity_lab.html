@@ -8,11 +8,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
   <script src="{{ url_for('static', filename='js/theme.js') }}?v=1"></script>
-  <script src="{{ url_for('static', filename='js/i18n.js') }}?v=8"></script>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=30">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/workspace.css') }}?v=10">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/opportunity.css') }}?v=7">
-  <script defer src="{{ url_for('static', filename='js/opportunity.js') }}?v=4"></script>
+  <script src="{{ url_for('static', filename='js/i18n.js') }}?v=14"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=32">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/workspace.css') }}?v=12">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/opportunity.css') }}?v=13">
+  <script defer src="{{ url_for('static', filename='js/opportunity.js') }}?v=9"></script>
 </head>
 <body class="sanctuary-body">
   <div class="sanctuary-window">
@@ -59,6 +59,12 @@
           <section class="lab-panel" aria-labelledby="profile-heading">
             <p class="eyebrow" data-i18n="lab.step_badge_1">Step 1 · Define Target</p>
             <h2 id="profile-heading" data-i18n="lab.profile_heading">Brand profile</h2>
+            <div class="lab-presets" id="lab-presets">
+              <span class="lab-preset-label" data-i18n="lab.presets_label">Quick examples:</span>
+              <button type="button" class="lab-preset-btn" data-preset="barrier" data-i18n="lab.preset_barrier">Sensitive Barrier Serum</button>
+              <button type="button" class="lab-preset-btn" data-preset="gourmand" data-i18n="lab.preset_gourmand">Gourmand Hair Mist</button>
+              <button type="button" class="lab-preset-btn" data-preset="men_spf" data-i18n="lab.preset_men">Men's Matte SPF</button>
+            </div>
           <form id="brand-form">
             <label><span data-i18n="lab.brand_name">Brand name</span><input name="name" maxlength="80" required data-i18n-ph="lab.brand_ph" placeholder="e.g. Studio Bloom"></label>
             <label><span data-i18n="lab.audience">Target audience</span><input name="audience" maxlength="180" required data-i18n-ph="lab.audience_ph" placeholder="e.g. Sensitive-skin shoppers"></label>
@@ -96,14 +102,120 @@
         <section class="lab-panel lab-analysis" aria-labelledby="analysis-heading">
           <p class="eyebrow" data-i18n="lab.step_badge_3">Step 3 · Synthesize Insights</p>
           <h2 id="analysis-heading" data-i18n="lab.explore_heading">Explore an opportunity</h2>
+          <div class="lab-api-grid" aria-label="AI API configuration">
+            <div class="lab-api-card" data-provider="deepseek">
+              <div class="lab-api-head">
+                <strong>DeepSeek API</strong>
+                <span class="lab-api-badge" id="status-deepseek" data-i18n="lab.api_need_key">Key needed</span>
+              </div>
+              <div class="lab-api-fields">
+                <label class="lab-api-span2"><span data-i18n="lab.preset_label">Provider preset (Auto-fills URL &amp; protocol)</span>
+                  <select id="preset-deepseek">
+                    <option value="official" data-i18n="lab.preset_ds_official">DeepSeek Official (Auto-configured)</option>
+                    <option value="siliconflow" data-i18n="lab.preset_ds_sf">SiliconFlow (Auto-configured)</option>
+                    <option value="custom" data-i18n="lab.preset_custom">Custom Relay / Endpoint…</option>
+                  </select>
+                </label>
+                <label class="lab-api-span2"><span data-i18n="lab.api_key_only">API Key (Only required field)</span>
+                  <div class="lab-input-with-btn">
+                    <input id="key-deepseek" type="password" autocomplete="off" placeholder="sk-...">
+                    <button type="button" class="lab-mini-btn" data-toggle-key="deepseek" data-i18n="lab.show_key">Show</button>
+                  </div>
+                </label>
+              </div>
+              <p class="lab-api-summary" id="summary-deepseek"></p>
+              <details class="lab-api-advanced" id="adv-deepseek">
+                <summary data-i18n="lab.adv_toggle">Advanced settings (auto-configured · edit if needed)</summary>
+                <div class="lab-api-fields lab-api-adv-body">
+                  <label class="lab-api-span2"><span data-i18n="lab.base_url_label">Base URL</span>
+                    <div class="lab-input-with-btn">
+                      <input id="base-deepseek" type="url" autocomplete="off" value="https://api.deepseek.com/v1" placeholder="https://api.deepseek.com/v1">
+                      <button type="button" class="lab-mini-btn" data-reset-base="deepseek" data-i18n="lab.reset_url">Default</button>
+                    </div>
+                  </label>
+                  <label><span data-i18n="lab.model_label">Model ID</span>
+                    <input id="model-deepseek" type="text" list="models-deepseek" value="deepseek-chat" data-i18n-ph="lab.model_ph" placeholder="Enter or pick model ID">
+                    <datalist id="models-deepseek">
+                      <option value="deepseek-chat"></option>
+                      <option value="deepseek-reasoner"></option>
+                      <option value="deepseek-v3"></option>
+                      <option value="deepseek-r1"></option>
+                      <option value="deepseek-ai/DeepSeek-V3"></option>
+                      <option value="deepseek-ai/DeepSeek-R1"></option>
+                    </datalist>
+                  </label>
+                  <label><span data-i18n="lab.wire_api_label">Wire API</span>
+                    <select id="wire-deepseek">
+                      <option value="chat_completions">Chat Completions (/chat/completions)</option>
+                      <option value="responses">Responses API (/responses)</option>
+                    </select>
+                  </label>
+                </div>
+              </details>
+            </div>
+            <div class="lab-api-card" data-provider="openai">
+              <div class="lab-api-head">
+                <strong>OpenAI API</strong>
+                <span class="lab-api-badge" id="status-openai" data-i18n="lab.api_need_key">Key needed</span>
+              </div>
+              <div class="lab-api-fields">
+                <label class="lab-api-span2"><span data-i18n="lab.preset_label">Provider preset (Auto-fills URL &amp; protocol)</span>
+                  <select id="preset-openai">
+                    <option value="official" data-i18n="lab.preset_oa_official">OpenAI Official (Auto-configured)</option>
+                    <option value="openrouter" data-i18n="lab.preset_oa_or">OpenRouter (Auto-configured)</option>
+                    <option value="custom" data-i18n="lab.preset_custom">Custom Relay / Endpoint…</option>
+                  </select>
+                </label>
+                <label class="lab-api-span2"><span data-i18n="lab.api_key_only">API Key (Only required field)</span>
+                  <div class="lab-input-with-btn">
+                    <input id="key-openai" type="password" autocomplete="off" placeholder="sk-...">
+                    <button type="button" class="lab-mini-btn" data-toggle-key="openai" data-i18n="lab.show_key">Show</button>
+                  </div>
+                </label>
+              </div>
+              <p class="lab-api-summary" id="summary-openai"></p>
+              <details class="lab-api-advanced" id="adv-openai">
+                <summary data-i18n="lab.adv_toggle">Advanced settings (auto-configured · edit if needed)</summary>
+                <div class="lab-api-fields lab-api-adv-body">
+                  <label class="lab-api-span2"><span data-i18n="lab.base_url_label">Base URL</span>
+                    <div class="lab-input-with-btn">
+                      <input id="base-openai" type="url" autocomplete="off" value="https://api.openai.com/v1" placeholder="https://api.openai.com/v1">
+                      <button type="button" class="lab-mini-btn" data-reset-base="openai" data-i18n="lab.reset_url">Default</button>
+                    </div>
+                  </label>
+                  <label><span data-i18n="lab.model_label">Model ID</span>
+                    <input id="model-openai" type="text" list="models-openai" value="gpt-4o" data-i18n-ph="lab.model_ph" placeholder="Enter or pick model ID">
+                    <datalist id="models-openai">
+                      <option value="gpt-5"></option>
+                      <option value="gpt-5-mini"></option>
+                      <option value="gpt-4o"></option>
+                      <option value="gpt-4o-mini"></option>
+                      <option value="gpt-4.1"></option>
+                      <option value="gpt-4.1-mini"></option>
+                      <option value="o3"></option>
+                      <option value="o4-mini"></option>
+                    </datalist>
+                  </label>
+                  <label><span data-i18n="lab.wire_api_label">Wire API</span>
+                    <select id="wire-openai">
+                      <option value="responses">Responses API (/responses)</option>
+                      <option value="chat_completions">Chat Completions (/chat/completions)</option>
+                    </select>
+                  </label>
+                </div>
+              </details>
+            </div>
+          </div>
+          <p class="lab-muted lab-small" data-i18n="lab.api_note">Keys entered above are stored only in your browser (localStorage) and sent per request without saving to the server.</p>
           <div class="lab-actions">
             <label><span data-i18n="lab.direction">Analysis direction</span><select id="lab-direction">
               <option value="needs" data-i18n="lab.dir_needs">Consumer needs</option>
               <option value="gaps" data-i18n="lab.dir_gaps">Market gaps</option>
               <option value="concept" data-i18n="lab.dir_concept">Product concept</option>
             </select></label>
-            <button type="button" class="lab-button" id="generate-ai" disabled data-i18n="lab.btn_ai">Generate with AI</button>
-            <button type="button" class="lab-button lab-secondary" id="generate-preview" disabled data-i18n="lab.btn_preview">Run rules-based preview</button>
+            <button type="button" class="lab-button" id="generate-deepseek" disabled data-i18n="lab.btn_deepseek">Generate with DeepSeek</button>
+            <button type="button" class="lab-button" id="generate-openai" disabled data-i18n="lab.btn_openai">Generate with OpenAI</button>
+            <button type="button" class="lab-button lab-secondary" id="generate-preview" disabled data-i18n="lab.btn_preview">Smart local preview (No key)</button>
           </div>
           <p class="lab-muted lab-small" id="ai-availability" data-i18n="lab.checking_ai">Checking AI configuration…</p>
           <p class="lab-status" id="analysis-status" role="status"></p>
