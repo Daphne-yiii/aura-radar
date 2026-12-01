@@ -24,11 +24,6 @@ _TIKTOK_QUERIES = (
     "\"tiktok\" beauty trend skincare ingredient viral 2026",
 )
 
-_REDNOTE_QUERIES = (
-    "site:xiaohongshu.com \u7f8e\u5986 \u62a4\u80a4 \u8d8b\u52bf",
-    "\"\u5c0f\u7ea2\u4e66\" \u7f8e\u5986 \u62a4\u80a4 \u8d8b\u52bf \u62a5\u544a",
-)
-
 _RESULT = re.compile(
     r'class="result__a"[^>]*href="([^"]+)"[^>]*>(.*?)</a>.*?'
     r'class="result__snippet"[^>]*>(.*?)</a>', re.S)
@@ -184,26 +179,3 @@ def collect_tiktok():
         except (requests.RequestException, ValueError):
             pass
     return _collect_social("TikTok", _TIKTOK_QUERIES)
-
-
-def collect_rednote():
-    cookie = os.getenv("REDNOTE_COOKIE")
-    if cookie:
-        try:
-            r = get_session().get(
-                "https://edith.xiaohongshu.com/api/sns/web/v1/search/notes",
-                params={"keyword": "\u7f8e\u5986\u8d8b\u52bf", "page": 1},
-                headers={"Cookie": cookie, "User-Agent": USER_AGENT},
-                timeout=REQUEST_TIMEOUT)
-            if r.status_code == 200:
-                items = []
-                for n in r.json().get("data", {}).get("notes", [])[:10]:
-                    items.append(make_item(
-                        n.get("title", "\u5c0f\u7ea2\u4e66\u7f8e\u5986\u8d8b\u52bf"), n.get("desc", ""),
-                        "Rednote", f"https://www.xiaohongshu.com/explore/{n.get('note_id', '')}",
-                        _recent_iso(0), evidence={}))
-                if items:
-                    return items
-        except (requests.RequestException, ValueError):
-            pass
-    return _collect_social("Rednote", _REDNOTE_QUERIES)

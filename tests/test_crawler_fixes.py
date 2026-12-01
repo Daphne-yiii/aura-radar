@@ -55,11 +55,14 @@ class CrawlerAndSecurityFixesTest(unittest.TestCase):
             self.assertTrue(http_client.is_safe_public_url("https://cdn.trendhunterstatic.com/a.jpg"))
 
     def test_social_collectors_have_queries_and_report_failures(self):
+        from backend import config, products
         self.assertTrue(social._TIKTOK_QUERIES)
-        self.assertTrue(social._REDNOTE_QUERIES)
+        self.assertFalse(hasattr(social, "collect_rednote"))
+        self.assertNotIn("Rednote", config.SOURCES)
+        for cn in ("tmall", "taobao", "jd"):
+            self.assertNotIn(cn, products.RETAILERS)
         with patch.object(social, "_ddg", return_value=[]):
             self.assertEqual(social.collect_tiktok(), [])
-            self.assertEqual(social.collect_rednote(), [])
 
 
 if __name__ == "__main__":

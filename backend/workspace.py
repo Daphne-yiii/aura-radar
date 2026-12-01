@@ -4,16 +4,24 @@ from .config import CATEGORIES
 
 GROUPS = {
     "skincare": ("Skin Care", ("skincare",), "Skincare"),
-    "hair": ("Hair Care", ("hair",), "Hair/Scalp"),
-    "color-cosmetics": ("Color Cosmetics", ("lips", "eyes", "face", "nails"), "Makeup"),
+    "suncare": ("Sun Care & SPF", ("suncare",), "Skincare"),
+    "face": ("Face & Base", ("face",), "Makeup"),
+    "lips": ("Lip Color & Care", ("lips",), "Makeup"),
+    "eyes": ("Eyes & Brows", ("eyes",), "Makeup"),
+    "nails": ("Nail Care", ("nails",), "Makeup"),
+    "hair": ("Hair & Scalp", ("hair",), "Hair/Scalp"),
     "fragrance": ("Fragrance", ("fragrance",), "Fragrance"),
-    "body": ("Body Care", ("body",), "Body"),
+    "body": ("Body & Bath", ("body",), "Body"),
 }
 
 PAIN_RANKS = {
     "skincare": (1, 2, 3, 4, 5),
+    "suncare": (28, 29, 30, 31, 32),
+    "face": (33, 34, 35, 36, 37),
+    "lips": (38, 39, 40, 41, 42),
+    "eyes": (43, 44, 45, 46, 47),
+    "nails": (48, 49, 50, 51, 52),
     "hair": (6, 9, 10, 11, 12),
-    "color-cosmetics": (13, 14, 15, 16, 17),
     "fragrance": (18, 19, 20, 21, 22),
     "body": (23, 24, 25, 26, 27),
 }

@@ -22,7 +22,7 @@ def collect_jobs():
         "Mintel", "Allure", "Vogue Beauty", "Elle Beauty", "Fashionista",
         "Popsugar", "Refinery29", "WWD", "Happi", "Cosmetics Business",
         "Manufacturing Chemist", "NielsenIQ", "Google Trends", "TikTok",
-        "Rednote", "TrendHunter", "Open Beauty Facts", "Makeup Catalog",
+        "TrendHunter", "Open Beauty Facts", "Makeup Catalog",
     )
 
 
@@ -42,7 +42,7 @@ def collect_all(on_progress=None, run_offset=None, include_products=False):
     prod_lock = threading.Lock()
 
     def run_obf():
-        tr, pr = openbeauty.collect(target_per_group=105, run_offset=offset)
+        tr, pr = openbeauty.collect(target_per_group=65, run_offset=offset)
         with prod_lock:
             product_items.extend(pr)
         return tr
@@ -68,7 +68,6 @@ def collect_all(on_progress=None, run_offset=None, include_products=False):
         "NielsenIQ": nielsen.collect,
         "Google Trends": gtrends.collect,
         "TikTok": social.collect_tiktok,
-        "Rednote": social.collect_rednote,
         "TrendHunter": trendhunter.collect,
         "Open Beauty Facts": run_obf,
         "Makeup Catalog": run_makeup,

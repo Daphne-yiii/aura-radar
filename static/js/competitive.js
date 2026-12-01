@@ -26,6 +26,69 @@ let fxRate = 7.2;
 let selectedIds = new Set();
 let activeProductId = null;
 
+const SAVED_STORAGE_KEY = "aura_radar_saved_v1";
+
+function skuSlug(p) {
+  return `${p.brand || ""}-${p.name || ""}`.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+function fuzzyMatch(haystack, query) {
+  const q = String(query || "").trim().toLowerCase();
+  if (!q) return true;
+  const hay = String(haystack || "").toLowerCase();
+  const tokens = q.split(/\s+/).filter(Boolean);
+  return tokens.every((tok) => {
+    if (hay.includes(tok)) return true;
+    let hi = 0;
+    for (let ti = 0; ti < tok.length; ti++) {
+      hi = hay.indexOf(tok[ti], hi);
+      if (hi === -1) return false;
+      hi += 1;
+    }
+    return true;
+  });
+}
+
+function readSavedState() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(SAVED_STORAGE_KEY) || "{}");
+    return {
+      favorites: Array.isArray(raw.favorites) ? raw.favorites : [],
+      history: Array.isArray(raw.history) ? raw.history : [],
+    };
+  } catch {
+    return { favorites: [], history: [] };
+  }
+}
+
+function toggleFavoriteProduct(product) {
+  const prodId = `prod-${product.quarter || ""}-${product.brand}-${product.name}`.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  const st = readSavedState();
+  const exists = st.favorites.some((item) => item.id === prodId);
+  if (exists) {
+    st.favorites = st.favorites.filter((item) => item.id !== prodId);
+  } else {
+    st.favorites.unshift({
+      id: prodId,
+      title: `${product.brand} — ${product.name}`,
+      source: `${product.market || product.category} · ${displayPriceLabel(product)} · ${product.rating}★`,
+      published: product.quarter || "",
+      url: `/research/products?category=${encodeURIComponent(categorySelect.value !== "ALL" ? categorySelect.value : product.category)}&sku=${encodeURIComponent(skuSlug(product))}`,
+    });
+  }
+  try {
+    localStorage.setItem(SAVED_STORAGE_KEY, JSON.stringify(st));
+  } catch {
+    // ignore
+  }
+  return !exists;
+}
+
+function isProductSaved(product) {
+  const prodId = `prod-${product.quarter || ""}-${product.brand}-${product.name}`.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  return readSavedState().favorites.some((item) => item.id === prodId);
+}
+
 function textNode(tag, text, className) {
   const element = document.createElement(tag);
   element.textContent = text ?? "";
@@ -83,10 +146,11 @@ function matchesCategory(product) {
 }
 
 function filteredProducts() {
-  const query = document.querySelector("#competitor-search").value.trim().toLocaleLowerCase();
+  const query = document.querySelector("#competitor-search").value.trim();
   return products.filter((product) => {
     const categoryMatches = matchesCategory(product);
-    const textMatches = !query || (product.brand + " " + product.name).toLocaleLowerCase().includes(query);
+    const hay = `${product.brand || ""} ${product.name || ""} ${(product.highlights || []).join(" ")}`;
+    const textMatches = fuzzyMatch(hay, query);
     return categoryMatches && textMatches;
   });
 }
@@ -188,6 +252,15 @@ function setDetail(product) {
     body.append(intelBox);
   }
   const retailers = textNode("div", undefined, "product-retailers");
+  const saveBtn = textNode("button", isProductSaved(product) ? T("trends.saved", "Saved") : T("retail.save_product", "Save Product"), "favorite-toggle");
+  saveBtn.type = "button";
+  saveBtn.setAttribute("aria-pressed", String(isProductSaved(product)));
+  saveBtn.addEventListener("click", () => {
+    const nowSaved = toggleFavoriteProduct(product);
+    saveBtn.setAttribute("aria-pressed", String(nowSaved));
+    saveBtn.textContent = nowSaved ? T("trends.saved", "Saved") : T("retail.save_product", "Save Product");
+  });
+  retailers.append(saveBtn);
   for (const retailer of product.retailer_links || []) {
     const link = textNode("a", T("comp.search_retailer", "Search {label} ↗", { label: retailer.label }));
     link.href = retailer.url;
@@ -370,12 +443,23 @@ async function init() {
     categories = payload.categories || {};
     categoryGroups = payload.groups || {};
     if (payload.fx_rates?.USD_to_CNY) fxRate = Number(payload.fx_rates.USD_to_CNY) || 7.2;
+    const sp = new URLSearchParams(window.location.search);
+    const urlQ = (sp.get("q") || "").trim();
+    const urlSku = (sp.get("sku") || "").trim();
+    const searchEl = document.querySelector("#competitor-search");
+    if (urlQ && searchEl) searchEl.value = urlQ;
     seedSelection();
+    let targetProd = null;
+    if (urlSku) {
+      targetProd = products.find((p) => skuSlug(p) === urlSku) || null;
+      if (targetProd) selectedIds.add(targetProd.id);
+    }
     document.querySelector("#market-updated").textContent =
       T("comp.snapshots", "{n} latest product snapshots", { n: products.length }) +
       (payload.updated_at ? " · " + new Date(payload.updated_at).toLocaleDateString() : "");
     renderCompetitorList();
     renderMap();
+    if (targetProd) setDetail(targetProd);
     window.AuraI18n?.onChange(() => {
       document.querySelector("#market-updated").textContent =
         T("comp.snapshots", "{n} latest product snapshots", { n: products.length }) +

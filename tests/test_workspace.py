@@ -1,4 +1,5 @@
 import unittest
+from html import escape
 from unittest.mock import patch
 
 from backend import scheduler, workspace
@@ -27,7 +28,7 @@ class WorkspaceTest(unittest.TestCase):
                 self.assertEqual(response.status_code, 200)
                 page = response.get_data(as_text=True)
                 self.assertIn(f'data-workspace-category="{key}"', page)
-                self.assertIn(f'aria-current="page">{label}</a>', page)
+                self.assertIn(f'aria-current="page">{escape(label)}</a>', page)
                 self.assertEqual(page.count('class="workspace-tile"'), 6)
                 for path in ("research/trends", "research/pain-points", "research/personas",
                              "research/products", "competitive-tool", "opportunity-lab"):
@@ -59,20 +60,20 @@ class WorkspaceTest(unittest.TestCase):
 
     def test_trends_and_digest_use_same_group(self):
         rows = [signal("hair-signal", "hair"), signal("eye-signal", "eyes"),
-                signal("nail-signal", "nails"), signal("skin-signal", "skincare")]
+                signal("nail-signal", "nails"), signal("lip-signal", "lips")]
         with patch("app.store.load_state", return_value={"trends": rows}):
-            query = {"category": "color-cosmetics"}
+            query = {"category": "lips"}
             trends = self.client.get("/api/trends", query_string=query).get_json()["trends"]
             digest = self.client.get("/api/digest/2026-11", query_string=query).get_json()
-            self.assertEqual({p["id"] for p in trends}, {"eye-signal", "nail-signal"})
-            self.assertEqual({p["id"] for p in digest["headline_trends"]}, {"eye-signal", "nail-signal"})
+            self.assertEqual({p["id"] for p in trends}, {"lip-signal"})
+            self.assertEqual({p["id"] for p in digest["headline_trends"]}, {"lip-signal"})
 
     def test_retail_is_filtered_and_does_not_fill_empty_category(self):
         with patch("app.store.load_state", return_value={"trends": []}):
-            query = {"quarter": "2026-Q4", "category": "color-cosmetics"}
+            query = {"quarter": "2026-Q4", "category": "lips"}
             board = self.client.get("/api/products/top", query_string=query).get_json()
             self.assertTrue(board["products"])
-            self.assertTrue(all(p["category"] in workspace.GROUPS["color-cosmetics"][1]
+            self.assertTrue(all(p["category"] in workspace.GROUPS["lips"][1]
                                 for p in board["products"]))
             self.assertEqual([p["rank"] for p in board["products"]], list(range(1, len(board["products"]) + 1)))
             board = self.client.get("/api/products/top?quarter=2026-Q4&category=body").get_json()
@@ -84,7 +85,7 @@ class WorkspaceTest(unittest.TestCase):
         for path in ("/", "/api/trends", "/api/digest/2026-11", "/api/products/top", "/competitive-tool"):
             self.assertEqual(self.client.get(path, query_string={"category": "invalid"}).status_code, 422)
         html = self.client.get("/competitive-tool?category=hair").get_data(as_text=True)
-        self.assertIn('<option value="hair" selected>Hair Care</option>', html)
+        self.assertIn('<option value="hair" selected>Hair &amp; Scalp</option>', html)
 
 
 if __name__ == "__main__":

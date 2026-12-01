@@ -29,7 +29,12 @@ _TAG_PLAN = {
     "skincare": [
         ("skin-care", "skincare"),
         ("face-creams", "skincare"),
-        ("sunscreens", "skincare"),
+        ("facial-cleansers", "skincare"),
+        ("serums", "skincare"),
+    ],
+    "suncare": [
+        ("sunscreens", "suncare"),
+        ("after-sun", "suncare"),
     ],
     "hair": [
         ("shampoos", "hair"),
@@ -37,12 +42,24 @@ _TAG_PLAN = {
         ("hair-conditioners", "hair"),
         ("hairsprays", "hair"),
     ],
-    "color-cosmetics": [
+    "face": [
+        ("foundations", "face"),
+        ("blushes", "face"),
+        ("concealers", "face"),
+    ],
+    "lips": [
         ("lip-balms", "lips"),
         ("lipsticks", "lips"),
-        ("nail-polishes", "nails"),
+        ("lip-glosses", "lips"),
+    ],
+    "eyes": [
         ("mascaras", "eyes"),
-        ("foundations", "face"),
+        ("eye-shadows", "eyes"),
+        ("eyeliners", "eyes"),
+    ],
+    "nails": [
+        ("nail-polishes", "nails"),
+        ("nail-care", "nails"),
     ],
     "fragrance": [
         ("fragrances", "fragrance"),
@@ -59,6 +76,7 @@ _TAG_PLAN = {
 
 _MARKET_ESTIMATES = {
     "skincare": ("$28", "USD"),
+    "suncare": ("$24", "USD"),
     "hair": ("$22", "USD"),
     "lips": ("$18", "USD"),
     "eyes": ("$21", "USD"),
@@ -69,13 +87,14 @@ _MARKET_ESTIMATES = {
 }
 
 _CAT_RETAILERS = {
-    "skincare": ["sephora", "amazon", "target", "tmall"],
+    "skincare": ["sephora", "amazon", "target", "ulta"],
+    "suncare": ["sephora", "ulta", "amazon", "target"],
     "hair": ["ulta", "amazon", "target", "walmart"],
     "lips": ["sephora", "ulta", "amazon"],
     "eyes": ["ulta", "amazon", "target", "walmart"],
     "face": ["sephora", "ulta", "target"],
     "nails": ["ulta", "amazon", "target"],
-    "fragrance": ["sephora", "ulta", "amazon", "tmall"],
+    "fragrance": ["sephora", "ulta", "amazon"],
     "body": ["amazon", "target", "walmart", "ulta"],
 }
 

@@ -31,32 +31,37 @@ REGION_KEYWORDS = {
     ],
     "APAC": [
         "asia", "asian", "china", "chinese", "japan", "japanese", "korea", "korean",
-        "k-beauty", "k-beauty", "c-beauty", "j-beauty", "australia", "southeast asia",
-        "india", "singapore", "shanghai", "seoul", "tokyo", "xiaohongshu", "rednote",
-        "apac",
+        "k-beauty", "c-beauty", "j-beauty", "australia", "southeast asia",
+        "india", "singapore", "seoul", "tokyo", "apac",
     ],
 }
 
 # ------------------------------------------------------------- categories ---
 CATEGORIES = {
     "skincare": "Skin Care",
-    "lips": "Lips",
-    "eyes": "Eyes",
-    "face": "Face & Cheeks",
-    "hair": "Hair",
+    "suncare": "Sun Care & SPF",
+    "face": "Face & Base",
+    "lips": "Lip Color & Care",
+    "eyes": "Eyes & Brows",
+    "nails": "Nail Care",
+    "hair": "Hair & Scalp",
     "fragrance": "Fragrance",
-    "body": "Body & Wellness",
-    "nails": "Nails",
+    "body": "Body & Bath",
     "beauty-tech": "Beauty Tech",
 }
 
 CATEGORY_KEYWORDS = {
     "skincare": [
         "skincare", "skin care", "serum", "moisturizer", "moisturiser", "cleanser",
-        "retinol", "niacinamide", "peptide", "hyaluronic", "spf", "sunscreen",
+        "retinol", "niacinamide", "peptide", "hyaluronic",
         "anti-aging", "antiageing", "anti-ageing", "barrier", "exosome", "collagen",
         "brightening", "hyperpigmentation", "acne", "derm", "glazed", "glass skin",
         "essence", "toner", "lotion", "cream", "facial",
+    ],
+    "suncare": [
+        "sunscreen", "sunscreens", "spf", "uv", "uva", "uvb", "pa++++",
+        "broad spectrum", "sunblock", "sun fluid", "sun stick", "after sun",
+        "after-sun", "fotoprotector",
     ],
     "lips": [
         "lip", "lips", "lipstick", "lip gloss", "lipgloss", "lip liner", "lipliner",
@@ -126,7 +131,6 @@ SOURCES = {
     "Mintel":         {"tier": "paid", "weight": 10, "default_region": "GLOBAL"},
     "NielsenIQ":      {"tier": "paid", "weight": 10, "default_region": "USA"},
     "TikTok":         {"tier": "live", "weight": 8,  "default_region": "GLOBAL"},
-    "Rednote":        {"tier": "live", "weight": 8,  "default_region": "APAC"},
     "Allure":         {"tier": "live", "weight": 7,  "default_region": "USA"},
     "WWD":            {"tier": "live", "weight": 7,  "default_region": "USA"},
     "TrendHunter":    {"tier": "live", "weight": 7,  "default_region": "GLOBAL"},

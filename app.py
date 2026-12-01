@@ -88,11 +88,13 @@ def index(section=None):
     persona_cards = category_intel.category_personas(
         category, CONSUMER_PERSONAS, affinity, q_prods
     )
+    tier_cards = category_intel.spending_tier_personas(category, q_prods)
     html = render_template("index.html",
                            section=section, sections=sections,
                            insights=CONSUMER_INSIGHTS,
                            personas=CONSUMER_PERSONAS, affinity=affinity,
                            persona_cards=persona_cards,
+                           tier_cards=tier_cards,
                            category=category, category_label=label,
                            groups=workspace.GROUPS, pain_points=pain_points,
                            pain_limit=workspace.PAIN_LIMIT)

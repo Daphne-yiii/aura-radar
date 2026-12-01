@@ -6,24 +6,29 @@
   const listeners = new Set();
 
   const CATEGORIES_ZH = {
-    skincare: "护肤",
-    hair: "护发",
-    "color-cosmetics": "彩妆",
-    fragrance: "香氛",
-    body: "身体护理",
-    lips: "唇部彩妆",
-    eyes: "眼部彩妆",
+    skincare: "面部护肤",
+    suncare: "防晒隔离",
     face: "面部底妆",
+    lips: "唇部彩妆",
+    eyes: "眼眉彩妆",
     nails: "美甲护甲",
+    hair: "护发头皮",
+    fragrance: "香氛香水",
+    body: "身体洗护",
+    "color-cosmetics": "彩妆",
     "beauty-tech": "美容科技",
   };
 
   const CAT_SUBS_ZH = {
-    skincare: "屏障 · 功效",
+    skincare: "精华 · 屏障",
+    suncare: "SPF · 水感",
+    face: "粉底 · 腮红",
+    lips: "唇釉 · 润唇",
+    eyes: "睫毛 · 眼影",
+    nails: "甲油 · 光疗",
     hair: "头皮 · 修护",
-    "color-cosmetics": "色彩 · 光泽",
-    fragrance: "香调 · 小众",
-    body: "仪式 · 焕亮",
+    fragrance: "沙龙 · 留香",
+    body: "沐浴 · 润肤",
   };
 
   const REGIONS_ZH = {
@@ -85,8 +90,10 @@
     "hero.kpi_signals": "趋势信号",
     "hero.kpi_skus": "热销单品",
     "hero.kpi_pains": "核心痛点",
-    "hero.search_ph": "搜索 {cat} 趋势、成分或热销单品…",
+    "hero.search_ph": "模糊搜索 {cat} 单品、品牌或成分（如：cerave、胜肽、防晒）…",
     "hero.search_btn": "探索趋势 →",
+    "hero.search_products": "搜产品 →",
+    "hero.search_trends": "搜趋势",
     "hero.shelf_title": "热销榜首单品",
     "hero.full_board": "查看完整榜单 →",
     "hero.loading_shelf": "正在加载商品货架…",
@@ -136,8 +143,8 @@
     "tile.lab.desc": "设定目标定价与开发简报，自动匹配市场证据生成方案",
     "tile.lab.action": "进入实验室",
     "pulse.title": "品类脉搏",
-    "pulse.sub": "信号状态",
-    "pulse.foot": "品类遥测",
+    "pulse.sub": "痛点与客群概览",
+    "pulse.foot": "实时货盘 + 调研信号",
     "pulse.launch": "进入实验室 →",
     "persona.gen_z_alpha": "Z 世代与年轻群",
     "persona.mature_50_plus": "熟龄 45+",
@@ -172,7 +179,7 @@
     "trends.load_more": "展开更多趋势 · 已显示 {shown} / {total}",
     "trends.heat_legend": "热度 = 来源权重 + 时效性 + 关键词密度",
     "trends.sources_note": "实时数据源：{sources} + 精选研究情报。",
-    "trends.footer_copy": "Aura Radar · 聚合 Mintel · NielsenIQ · TikTok · Rednote · Allure · Vogue · Elle · WWD · Trend Hunter · Open Beauty Facts 等情报",
+    "trends.footer_copy": "Aura Radar · 聚合 Mintel · NielsenIQ · TikTok · Allure · Vogue · Elle · WWD · Trend Hunter · Open Beauty Facts 等情报",
 
     // Pain Points & Personas (including complete bilingual content)
     "pains.title": "消费者痛点洞察",
@@ -257,6 +264,8 @@
     "retail.packshot": "包装图：",
     "retail.reviews": "条评价",
     "retail.save_product": "收藏商品",
+    "retail.search_ph": "模糊搜索当前品类单品（支持品牌 / 产品名 / 成分，如：cerave cleanser、spf）…",
+    "retail.comp_btn": "竞品图 ↗",
     "retail.load_more": "展开更多单品 · 已显示 {shown} / {total}",
     "retail.est_badge": "参考估算（社区扫码/品类推算）",
     "retail.est_short": "参考估算",

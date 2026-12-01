@@ -25,12 +25,6 @@ RETAILERS = {
                 "search": "https://www.target.com/s?searchTerm={q}"},
     "walmart": {"label": "Walmart", "region": "US",
                 "search": "https://www.walmart.com/search?q={q}"},
-    "tmall":   {"label": "Tmall", "region": "CN",
-                "search": "https://list.tmall.com/search_product.htm?q={q}"},
-    "taobao":  {"label": "Taobao", "region": "CN",
-                "search": "https://s.taobao.com/search?q={q}"},
-    "jd":      {"label": "JD.com", "region": "CN",
-                "search": "https://search.jd.com/Search?keyword={q}"},
 }
 
 # ------------------------------------------------------------------ boards --

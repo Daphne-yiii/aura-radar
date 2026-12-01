@@ -2,18 +2,35 @@
 "use strict";
 
 const CAT_COLORS = {
-  skincare: "#BD5678", lips: "#A8496B", eyes: "#C96D8C", face: "#8F3D5E",
-  hair: "#B25374", fragrance: "#9B4A68", body: "#C26A88", nails: "#7A3A54",
-  "beauty-tech": "#6E4E5E",
+  skincare: "#BD5678", suncare: "#D97B48", lips: "#A8496B", eyes: "#C96D8C",
+  face: "#8F3D5E", hair: "#B25374", fragrance: "#9B4A68", body: "#C26A88",
+  nails: "#7A3A54", "beauty-tech": "#6E4E5E",
 };
 const CAT_EMOJI = {
-  skincare: "🧴", lips: "💄", eyes: "👁", face: "🌺", hair: "💇",
-  fragrance: "🌸", body: "🛁", nails: "💅", "beauty-tech": "⚡",
+  skincare: "🧴", suncare: "☀️", lips: "💄", eyes: "👁", face: "🌺",
+  hair: "💇", fragrance: "🌸", body: "🛁", nails: "💅", "beauty-tech": "⚡",
 };
 const T = (key, fallback, params) => (window.AuraI18n ? window.AuraI18n.t(key, fallback, params) : (fallback || key));
 const REGION_LABELS = { USA: "United States", EU: "Europe", APAC: "Asia-Pacific", GLOBAL: "Global" };
 const regionLabel = (r) => (window.AuraI18n ? window.AuraI18n.region(r, REGION_LABELS[r] || r) : (REGION_LABELS[r] || r));
 const wsCatLabel = () => (window.AuraI18n ? window.AuraI18n.cat(state.category, workspaceLabel) : workspaceLabel);
+
+function fuzzyMatch(haystack, query) {
+  const q = String(query || "").trim().toLowerCase();
+  if (!q) return true;
+  const hay = String(haystack || "").toLowerCase();
+  const tokens = q.split(/\s+/).filter(Boolean);
+  return tokens.every((tok) => {
+    if (hay.includes(tok)) return true;
+    let hi = 0;
+    for (let ti = 0; ti < tok.length; ti++) {
+      hi = hay.indexOf(tok[ti], hi);
+      if (hi === -1) return false;
+      hi += 1;
+    }
+    return true;
+  });
+}
 
 const urlParams = new URLSearchParams(window.location.search);
 const state = {
@@ -450,7 +467,7 @@ function renderProductDetail(product, data) {
           <button class="favorite-toggle" type="button" data-favorite-product="${esc(prodId)}" aria-pressed="${isSaved}">
             ${esc(isSaved ? T("trends.saved", "Saved") : T("retail.save_product", "Save Product"))}
           </button>
-          <a class="nav-pill-link is-primary" href="/competitive-tool?category=${encodeURIComponent(state.category)}" target="_blank" rel="noopener noreferrer">${esc(T("detail.compare_map", "Compare in Competitive Map →"))}</a>
+          <a class="nav-pill-link is-primary" href="/competitive-tool?category=${encodeURIComponent(state.category)}&sku=${encodeURIComponent(skuSlug(product))}&q=${encodeURIComponent(product.brand + " " + product.name)}" target="_blank" rel="noopener noreferrer">${esc(T("detail.compare_map", "Compare in Competitive Map →"))}</a>
         </div>
       </div>
     </div>`;
@@ -470,9 +487,14 @@ function renderQuarterly(data) {
     selectedRetailer = "ALL";
   }
 
-  const visibleProducts = selectedRetailer === "ALL"
-    ? allProducts
-    : allProducts.filter((p) => (p.retailer_links || []).some((r) => r.label === selectedRetailer));
+  const prodQuery = ($("productSearchInput")?.value ?? state.q ?? "").trim();
+  const visibleProducts = allProducts.filter((p) => {
+    const retOk = selectedRetailer === "ALL" || (p.retailer_links || []).some((r) => r.label === selectedRetailer);
+    if (!retOk) return false;
+    if (!prodQuery) return true;
+    const hay = `${p.brand || ""} ${p.name || ""} ${(p.highlights || []).join(" ")} ${p.review || ""}`;
+    return fuzzyMatch(hay, prodQuery);
+  });
 
   $("qSub").textContent = T("retail.sub", "{period} · {visible} of {total} products shown", {
     period: data.period, visible: visibleProducts.length, total: allProducts.length,
@@ -544,9 +566,12 @@ function renderQuarterly(data) {
             <div class="q-brand">${esc(p.brand)}</div>
             <div class="q-name">${esc(p.name)}</div>
           </div>
-          <button class="favorite-toggle q-save-btn" type="button" data-favorite-product="${esc(prodId)}" aria-pressed="${isSaved}">
-            ${esc(isSaved ? T("trends.saved", "Saved") : T("trends.save", "Save"))}
-          </button>
+          <div class="q-card-btns">
+            <a class="q-map-link" href="/competitive-tool?category=${encodeURIComponent(state.category)}&sku=${encodeURIComponent(slug)}&q=${encodeURIComponent(p.brand + " " + p.name)}" target="_blank" rel="noopener noreferrer">${esc(T("retail.comp_btn", "Map ↗"))}</a>
+            <button class="favorite-toggle q-save-btn" type="button" data-favorite-product="${esc(prodId)}" aria-pressed="${isSaved}">
+              ${esc(isSaved ? T("trends.saved", "Saved") : T("trends.save", "Save"))}
+            </button>
+          </div>
         </div>
         <div class="q-credit">${esc(T("retail.packshot", "Packshot:"))} ${esc(p.image_source || "official brand site")}${p.metrics_estimated ? `<span class="q-est-badge">${esc(T("retail.est_short", "Est."))}</span>` : ""}</div>
         <div class="q-stats">
@@ -1226,15 +1251,32 @@ $("retryRefresh").addEventListener("click", () => retryAction());
 $("heroSearchForm")?.addEventListener("submit", (e) => {
   e.preventDefault();
   const q = ($("heroSearchInput")?.value || "").trim();
+  const target = new URL(`/research/products`, window.location.origin);
+  target.searchParams.set("category", state.category);
+  if (q) target.searchParams.set("q", q);
+  window.location.href = target.toString();
+});
+
+$("heroSearchTrendsBtn")?.addEventListener("click", () => {
+  const q = ($("heroSearchInput")?.value || "").trim();
   const target = new URL(`/research/trends`, window.location.origin);
   target.searchParams.set("category", state.category);
   if (q) target.searchParams.set("q", q);
   window.location.href = target.toString();
 });
 
+$("productSearchInput")?.addEventListener("input", () => {
+  state.q = ($("productSearchInput")?.value || "").trim();
+  state.productsLimit = 24;
+  if (lastQuarterlyData) renderQuarterly(lastQuarterlyData);
+});
+
 (async function init() {
   if ($("searchInput") && state.q) {
     $("searchInput").value = state.q;
+  }
+  if ($("productSearchInput") && state.q) {
+    $("productSearchInput").value = state.q;
   }
   if ($("regionTabs") && state.region && state.region !== "ALL") {
     document.querySelectorAll("#regionTabs button").forEach((b) =>

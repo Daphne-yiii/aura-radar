@@ -236,8 +236,11 @@ class DatabaseAndQuarterCrawlerTest(unittest.TestCase):
             cards = category_intel.category_personas(gkey, personas, {"genz": 5, "mature": 4, "male": 3}, [])
             self.assertEqual(len(cards), 3)
             self.assertTrue(all(c["focus_zh"] for c in cards))
+        self.assertEqual(len(workspace.GROUPS), 9)
         self.assertNotEqual(seen_titles["skincare"], seen_titles["fragrance"])
-        self.assertNotEqual(seen_titles["hair"], seen_titles["color-cosmetics"])
+        self.assertNotEqual(seen_titles["hair"], seen_titles["lips"])
+        self.assertNotEqual(seen_titles["suncare"], seen_titles["skincare"])
+        self.assertNotEqual(seen_titles["face"], seen_titles["eyes"])
         self.assertNotEqual(seen_titles["fragrance"], seen_titles["body"])
 
         # Individual products get different SKU-level pain & audience analysis
@@ -257,6 +260,19 @@ class DatabaseAndQuarterCrawlerTest(unittest.TestCase):
         client = app.test_client()
         frag_html = client.get("/research/pain-points?category=fragrance").get_data(as_text=True)
         self.assertIn("data-pain-dialog=", frag_html)
+
+        tiers = category_intel.spending_tier_personas("face", [
+            {"brand": "A", "name": "Cheap", "category": "face", "price": "$6", "rating": 4.2, "rank": 1},
+            {"brand": "B", "name": "Mid", "category": "face", "price": "$22", "rating": 4.6, "rank": 2},
+            {"brand": "C", "name": "Lux", "category": "face", "price": "$52", "rating": 4.9, "rank": 3},
+            {"brand": "D", "name": "Cheap2", "category": "face", "price": "$8", "rating": 4.1, "rank": 4},
+            {"brand": "E", "name": "Mid2", "category": "face", "price": "$26", "rating": 4.5, "rank": 5},
+            {"brand": "F", "name": "Lux2", "category": "face", "price": "$58", "rating": 4.8, "rank": 6},
+        ])
+        self.assertEqual([t["id"] for t in tiers], ["prestige", "masstige", "budget"])
+        self.assertNotEqual(tiers[0]["recommended_skus"][0]["brand"], tiers[2]["recommended_skus"][0]["brand"])
+        pers_html = client.get("/research/personas?category=face").get_data(as_text=True)
+        self.assertIn("By Spending Tier", pers_html)
 
     def test_opportunity_lab_dual_providers_and_smart_preview(self):
         import json
