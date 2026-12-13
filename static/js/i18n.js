@@ -261,6 +261,8 @@
     "retail.empty": "当前筛选下暂无 {cat} 产品。",
     "retail.sales_index": "销售指数",
     "retail.rating": "评分",
+    "retail.brand": "品牌",
+    "retail.brand_unknown": "未知品牌",
     "retail.packshot": "包装图：",
     "retail.reviews": "条评价",
     "retail.save_product": "收藏商品",

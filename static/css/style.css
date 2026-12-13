@@ -620,6 +620,16 @@ h2 {
 .q-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
 .q-body-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
 .q-save-btn { min-height: 30px; padding: 4px 11px; font-size: 11.5px; flex-shrink: 0; }
+.q-brand-row { display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; }
+.q-brand-tag {
+  display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 999px;
+  background: var(--rose-50); border: 1px solid var(--line-strong);
+  color: var(--rose-700); font-size: 10px; font-weight: 700; letter-spacing: .3px;
+  text-transform: uppercase; flex-shrink: 0; line-height: 1.3;
+}
+.q-brand-tag.is-compact { padding: 1px 6px; font-size: 9px; }
+.hero-prod-brand-line { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.hero-prod-brand-line strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .q-brand { font-family: var(--font-serif); font-size: 23px; font-weight: 700; color: var(--ink); line-height: 1.15; }
 .q-name { font-size: 13px; color: var(--ink-soft); line-height: 1.35; margin-top: 2px; }
 .q-credit { font-family: var(--font-mono); font-size: 10px; color: var(--ink-mute); letter-spacing: .2px; }

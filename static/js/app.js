@@ -393,7 +393,10 @@ function renderProductDetail(product, data) {
       </div>
       <div class="detail-info">
         <p class="eyebrow">${esc(T("detail.snapshot", "{cat} · {quarter} Retail Snapshot", { cat: catLabel(product.category), quarter: q }))}</p>
-        <h3 class="detail-brand">${esc(product.brand)}</h3>
+        <div class="q-brand-row">
+          <span class="q-brand-tag">${esc(T("retail.brand", "Brand"))}</span>
+          <h3 class="detail-brand">${esc(product.brand || T("retail.brand_unknown", "Unknown Brand"))}</h3>
+        </div>
         <p class="detail-name">${esc(product.name)}</p>
         <p class="detail-credit">${esc(T("retail.packshot", "Visual:"))} ${esc(product.image_source || "studio packshot")}${product.metrics_estimated ? `<span class="q-est-badge">${esc(T("retail.est_badge", "Estimated retail metrics"))}</span>` : ""}</p>
 
@@ -563,7 +566,10 @@ function renderQuarterly(data) {
       <div class="q-body">
         <div class="q-body-top">
           <div class="q-title-click" data-open-sku="${esc(slug)}" role="button" tabindex="0">
-            <div class="q-brand">${esc(p.brand)}</div>
+            <div class="q-brand-row">
+              <span class="q-brand-tag">${esc(T("retail.brand", "Brand"))}</span>
+              <div class="q-brand">${esc(p.brand || T("retail.brand_unknown", "Unknown Brand"))}</div>
+            </div>
             <div class="q-name">${esc(p.name)}</div>
           </div>
           <div class="q-card-btns">
@@ -716,7 +722,10 @@ async function loadHeroSpotlight() {
           <span class="hero-prod-rank">#${p.rank}</span>
           <div class="hero-prod-thumb"><img src="${esc(productImgUrl(p.image, boardData.image_base || "/static/img/"))}" alt="${esc(p.brand + " " + p.name)}" onerror="this.hidden=true"></div>
           <div class="hero-prod-meta">
-            <strong>${esc(p.brand)}</strong>
+            <div class="hero-prod-brand-line">
+              <span class="q-brand-tag is-compact">${esc(T("retail.brand", "Brand"))}</span>
+              <strong>${esc(p.brand || T("retail.brand_unknown", "Unknown Brand"))}</strong>
+            </div>
             <small>${esc(p.name)}</small>
             <span>${esc(p.price)} · ★${p.rating}</span>
           </div>
